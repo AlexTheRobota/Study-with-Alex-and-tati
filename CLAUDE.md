@@ -4,8 +4,15 @@ Every lesson is its own folder with an `index.html` (for example `subirane/`, `r
 
 ## Making a website or page
 
-**Every time you make a new website, page or lesson, use the `web-animation` skill** (`.claude/skills/web-animation/`). Load it first, before writing any HTML, and follow it: build with GSAP + ScrollTrigger, Lenis smooth scrolling and React Bits–style effects, at the pinned versions it gives.
+**Every time you make or redesign a website, page or lesson, use the design skills in `.claude/skills/`**, loaded before writing any HTML:
 
+1. **`impeccable`** leads the design: read its `reference/new-work.md`, `new-work-world.md` and `craft-floor.md`. Derive a visual world from the child's own world, offer the user 3 directions with AskUserQuestion and build the one they pick. Obey the craft floor's bans (no gradient text, no glass, no eyebrow labels, no neon-on-black default, no emoji icons). Its launcher program may be blocked here; then follow its "Launcher unavailable" rule and use the written references.
+2. **`taste-skill`** for the finish details: hover lifts, button press, one hero entrance and one signature moment, equal edges.
+3. **`web-animation`** for the code: GSAP + ScrollTrigger and Lenis at its pinned versions, three.js r128 for 3D.
+4. **`design-md`** when a strong ready-made system helps (or the user names a brand style); borrow the system, never the brand's name or logo.
+5. **`web-design-guidelines`** for the final accessibility and UX review.
+
+- The user rejected a dark "neon + glow + glass" React Bits look as ugly. `svoistva/` (building-set booklet, chosen by the user) is the current example of the right approach; see `svoistva/DESIGN.md`.
 - Pick a different look from the lessons already in the repo, so they don't all look the same.
 - Lessons are for a 5th grader, in Bulgarian. Make them interactive and fun, and make sure they work on a phone and an iPad.
 
