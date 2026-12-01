@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Събиране на смесени числа · Учене с Алекс и тати</title>
+<meta name="description" content="Урок 44 по математика, 5. клас: събиране на смесени числа в пицарията на Алекс, с 3D пици и игри.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23E2A55E'/%3E%3Ccircle cx='32' cy='32' r='23' fill='%23D93A1F'/%3E%3Ccircle cx='24' cy='26' r='5' fill='%23FFF1C9'/%3E%3Ccircle cx='40' cy='38' r='5' fill='%23FFF1C9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Manrope:wght@500;700;800&family=Rubik+Mono+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css">
+<style>
+:root{
+  --tile:#FBFBF8;--ink:#231A14;--mute:#5E5248;--line:#E3DCD2;
+  --kraft:#C89B6A;--kraft-d:#A87A4A;--kraft-l:#E2C49E;
+  --tom:#D93A1F;--tom-d:#A82812;--basil:#2E7D32;--crust:#E2A55E;--cheese:#F6D06B;--paper:#FFFFFF;
+  --no:#B3261E;
+  --sign:"Oswald","Arial Narrow",sans-serif;--body:"Manrope","Segoe UI",system-ui,sans-serif;--stamp:"Rubik Mono One","Arial Black",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;background:var(--tile)}
+body{margin:0;color:var(--ink);font:500 clamp(1rem,.96rem + .25vw,1.13rem)/1.6 var(--body);overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px);
+  background:var(--tile);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 32px;background-position:-1px -1px}
+::selection{background:var(--cheese);color:var(--ink)}
+input{caret-color:var(--tom)}
+h1,h2,h3{font-family:var(--sign);font-weight:700;margin:0;line-height:1.02;letter-spacing:.005em;text-wrap:balance}
+p{text-wrap:pretty}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--tom);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+b{font-weight:800}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+
+/* corrugated kraft cardboard: the colour field that carries sections */
+.kraft{background-color:var(--kraft);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 3px,rgba(0,0,0,.05) 3px 6px),radial-gradient(rgba(90,55,20,.18) 1px,transparent 1.5px);background-size:auto,9px 9px}
+
+/* numbers */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .08em;font-variant-numeric:tabular-nums;font-weight:800}
+.fr>i{font-style:normal;padding:0 .15em}
+.fr>i:first-child{border-bottom:.09em solid currentColor;padding-bottom:.08em}
+.fr>i:last-child{padding-top:.08em}
+.wh{font-weight:800;margin:0 .06em}
+.mx{display:inline-flex;align-items:center;gap:.04em;white-space:nowrap}
+.mx>b{font-size:1.15em}
+.ex{font-size:1.2em;display:inline-flex;align-items:center;flex-wrap:wrap;gap:.08em .22em}
+.ex .op{font-weight:800;color:var(--tom);padding:0 .05em}
+.inl .ex{font-size:1em}
+.ni{width:2.5em;height:1.75em;text-align:center;font:800 1em var(--body);border:2px solid var(--ink);border-radius:7px;background:#fff;color:var(--ink);padding:0;-moz-appearance:textfield;transition:background .2s,border-color .2s}
+.ni::-webkit-outer-spin-button,.ni::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.ni:focus{outline:none;border-color:var(--tom);box-shadow:0 0 0 4px rgba(217,58,31,.18)}
+.ni.ok{background:#E3F1E2;border-color:var(--basil);color:var(--basil)}
+.ni.no{background:#FBE3DE;border-color:var(--no)}
+.ni.w{width:2.3em;height:2.2em;font-size:1.15em}
+.fin{display:inline-flex;flex-direction:column;align-items:center;gap:4px;vertical-align:middle;margin:0 .1em}
+.fin hr{width:100%;border:0;border-top:.12em solid currentColor;margin:0}
+.mix{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+
+/* top bar: delivered boxes */
+.bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;background:var(--ink);color:#FFF6E6;
+  padding:8px max(16px,4vw,env(safe-area-inset-right,0px)) 8px max(16px,4vw,env(safe-area-inset-left,0px));padding-top:calc(8px + env(safe-area-inset-top,0px))}
+.bar a{color:#FFF6E6;text-decoration:none;font-weight:800;font-size:.92rem;white-space:nowrap;text-underline-offset:4px}
+@media (hover:hover){.bar a:hover{text-decoration:underline}}
+.bar .nm{margin-left:auto;font:700 .95rem var(--sign);letter-spacing:.04em;color:var(--kraft-l);white-space:nowrap}
+.tix{display:flex;gap:3px}
+.tk{width:18px;height:18px;border-radius:3px;border:2px dashed rgba(255,246,230,.35)}
+.tk.on{border:0;background:var(--kraft);box-shadow:inset 0 -3px 0 var(--kraft-d)}
+.tk.on::after{content:"";display:block;width:8px;height:8px;margin:4px auto 0;border-radius:50%;background:var(--tom)}
+.bar .cnt{font:400 .8rem var(--stamp);min-width:3.4em;text-align:right}
+@media (max-width:600px){.bar .nm{display:none}.tix{margin-left:auto;gap:2px}.tk{width:13px;height:13px}.tk.on::after{width:5px;height:5px;margin-top:3px}}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);opacity:0;visibility:hidden;z-index:60;background:var(--paper);color:var(--ink);
+  font-weight:800;padding:12px 18px;border-radius:4px;border-top:6px solid var(--tom);max-width:calc(100% - 32px);text-align:center;box-shadow:0 12px 30px -10px rgba(40,20,0,.45);transition:transform .45s var(--ease),opacity .3s,visibility 0s .45s}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .45s var(--ease),opacity .3s}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 20px;border:0;border-radius:999px;background:var(--tom);color:#fff;font:700 1.05rem var(--sign);letter-spacing:.03em;
+  box-shadow:0 4px 0 var(--tom-d),0 8px 16px -8px rgba(80,20,0,.5);transition:transform .15s var(--ease),box-shadow .15s}
+@media (hover:hover){.btn:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--tom-d),0 12px 18px -8px rgba(80,20,0,.5)}}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tom-d)}
+.btn.w{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink),0 4px 0 var(--ink)}
+.btn.w:active{box-shadow:inset 0 0 0 2px var(--ink),0 1px 0 var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.sm{min-height:42px;padding:6px 16px;font-size:.95rem}
+.hintb{border:0;background:none;color:var(--tom-d);font-weight:800;text-decoration:underline;text-underline-offset:4px;font-size:.92rem;padding:6px 0}
+
+/* order tickets (paper with a torn bottom edge) */
+.ticket{position:relative;background:var(--paper);padding:20px 20px 30px;box-shadow:0 14px 26px -18px rgba(60,30,0,.55)}
+.ticket::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(135deg,var(--paper) 50%,transparent 50%) 0 -8px/16px 16px repeat-x,linear-gradient(-135deg,var(--paper) 50%,transparent 50%) 0 -8px/16px 16px repeat-x}
+.fb{margin:10px 0 0;font-weight:800;min-height:1.5em}
+.fb.ok{color:var(--basil)}.fb.no{color:var(--no)}
+.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+/* section heads: stamped order number beside the heading */
+.sec{padding-block:clamp(56px,7vw,100px);position:relative}
+.sec.kraft{padding-block:clamp(48px,6vw,84px)}
+.shead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;align-items:center;margin-bottom:clamp(22px,3vw,34px)}
+.stamp.sm{font-size:clamp(.85rem,.7rem + .5vw,1.1rem)}
+.stamp{display:grid;place-items:center;width:clamp(76px,9vw,104px);aspect-ratio:1;border:4px solid var(--tom);border-radius:50%;color:var(--tom);font:400 clamp(1.3rem,1rem + 1.2vw,1.9rem) var(--stamp);transform:rotate(-8deg);background:rgba(255,255,255,.55)}
+.kraft .stamp{background:rgba(255,255,255,.35)}
+.shead h2{font-size:clamp(2rem,1.3rem + 3vw,3.8rem)}
+.shead p{grid-column:2;margin:4px 0 0;color:var(--mute);max-width:62ch}
+.kraft .shead p{color:#3D2A18}
+@media (max-width:560px){.shead{grid-template-columns:1fr}.shead p{grid-column:1}.stamp{width:72px}}
+
+/* HERO */
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto;gap:18px clamp(20px,3vw,44px);padding-block:clamp(24px,4vw,56px) clamp(36px,5vw,64px)}
+.htxt{grid-column:1;grid-row:1;align-self:end}.hinfo{grid-column:1;grid-row:2;align-self:start}.stage{grid-column:2;grid-row:1/3;align-self:center}
+@media (max-width:900px){.hgrid{grid-template-columns:1fr;grid-template-rows:none}.htxt,.hinfo,.stage{grid-column:auto;grid-row:auto}}
+.htxt{container-type:inline-size}
+.sign{display:inline-block;font:400 clamp(.85rem,.7rem + .5vw,1.05rem) var(--stamp);color:#fff;background:var(--tom);padding:8px 14px;border-radius:4px;transform:rotate(-2deg);box-shadow:0 4px 0 var(--tom-d)}
+.hero h1{font-size:12vw;font-size:min(5.6rem,15cqi);line-height:.95;margin:18px 0 0;text-transform:uppercase}
+.hero h1 span{display:block;width:max-content}
+.hero h1 .c2{color:var(--tom)}
+.hero .intro{color:var(--mute);max-width:40ch;margin:0 0 18px;font-size:1.06em}
+.hero .ticket{display:inline-block;padding:14px 18px 24px}
+.hero .ticket .k{font:700 .85rem var(--sign);letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+#hres{font-size:1.35rem;margin-top:4px}
+.hrule{margin:22px 0 0;max-width:42ch;min-height:3.2em}
+.hrule b{color:var(--tom)}
+.stage{position:relative;height:clamp(340px,46vw,560px);border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#F6EEE3 0%,#FBF7F1 60%);box-shadow:0 22px 44px -26px rgba(60,30,0,.6)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.stage .hint{position:absolute;left:14px;top:14px;font-weight:800;font-size:.85rem;background:#fff;border-radius:999px;padding:7px 12px;box-shadow:0 4px 10px -4px rgba(60,30,0,.35);pointer-events:none;max-width:calc(100% - 28px)}
+.stage .ctl{position:absolute;left:14px;right:14px;bottom:14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;pointer-events:none}
+.stage .ctl>*{pointer-events:auto}
+@media (max-width:560px){.stage .ctl{gap:8px}.stage .ctl .btn{flex:1 1 0;min-height:46px;padding:8px 10px;font-size:.92rem}}
+.plabel{position:absolute;left:0;top:0;transform:translate(-50%,-50%);background:#fff;border-radius:6px;padding:4px 10px;font-size:1.05rem;pointer-events:none;box-shadow:0 6px 12px -6px rgba(60,30,0,.5);border-top:4px solid var(--tom)}
+.plabel.res{border-top-color:var(--basil)}
+.hs{position:absolute;left:0;top:0;width:30px;height:30px;padding:0;border-radius:50%;border:2.5px solid #fff;background:var(--ink);color:#fff;font:800 .85rem var(--body);display:grid;place-items:center;transform:translate(-50%,-50%);z-index:2;box-shadow:0 4px 10px -3px rgba(60,30,0,.5)}
+.hs.seen{background:var(--mute)}
+.tip{position:absolute;z-index:3;left:14px;right:14px;top:56px;background:#fff;border-top:5px solid var(--tom);border-radius:6px;padding:12px 40px 12px 14px;font-size:.95rem;box-shadow:0 10px 24px -12px rgba(60,30,0,.5)}
+.tip button{position:absolute;right:6px;top:4px;border:0;background:none;font-size:1.4rem;line-height:1;padding:4px 10px}
+.nogl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-weight:800}
+
+/* small drawn pizzas and boxes */
+.viz{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px;margin:10px 0}
+.viz svg{display:block}
+.viz .plus{font:700 1.6rem var(--sign);color:var(--tom);align-self:center;padding:0 4px}
+
+/* №1 cats */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.way h3{font-size:1.5rem;margin-bottom:6px}
+.way p{margin:0 0 8px;color:var(--mute)}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:1.08em}
+.rulebox{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;margin-top:26px;padding:20px;border-radius:6px;background:var(--ink);color:#FFF6E6}
+.rulebox h3{grid-column:1/-1;text-align:center;font-size:1.4rem;color:var(--cheese)}
+.rulebox .or{font:700 1.3rem var(--sign);color:var(--kraft-l)}
+.rulebox p{margin:0}
+@media (max-width:700px){.rulebox{grid-template-columns:1fr;text-align:center}}
+
+/* №2 quick round */
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.quick{grid-template-columns:1fr}}
+.quick .ticket{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.quick .lb{font:700 1.2rem var(--sign);color:var(--tom);width:1.4em}
+.timer{display:inline-flex;align-items:center;gap:10px;margin-bottom:16px;font:400 1rem var(--stamp);background:#fff;padding:8px 14px;border-radius:999px;box-shadow:0 4px 10px -6px rgba(60,30,0,.45)}
+
+/* №3 worked */
+.wgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px;align-items:start}
+@media (max-width:900px){.wgrid{grid-template-columns:1fr}}
+.seg{display:inline-flex;gap:4px;padding:4px;margin-bottom:14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px var(--line)}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 16px;font:700 .98rem var(--sign);letter-spacing:.02em;min-height:42px;color:var(--mute)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.wsteps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.wsteps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:6px;background:#fff;border-left:0;box-shadow:0 6px 14px -10px rgba(60,30,0,.45)}
+.wsteps .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--tom);color:#fff;font:400 .8rem var(--stamp)}
+.wsteps small{display:block;color:var(--mute);font-size:.88rem;margin-top:2px}
+.chef{position:relative;margin-top:18px;padding:16px 18px 16px 74px;border-radius:6px;background:var(--cheese);font-weight:800}
+.chef svg{position:absolute;left:14px;top:50%;transform:translateY(-50%)}
+
+/* kitchen: order tickets for tasks 4-12 */
+.kitchen{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:start}
+@media (max-width:900px){.kitchen{grid-template-columns:1fr}}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tabs button{min-height:44px;padding:6px 14px;border:0;border-radius:999px;background:rgba(255,255,255,.6);font:700 1rem var(--sign);letter-spacing:.02em}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.tabs button.dn::after{content:"";display:inline-block;width:5px;height:10px;margin-left:8px;border:solid var(--basil);border-width:0 3px 3px 0;transform:rotate(45deg) translateY(-2px)}
+.tabs button[aria-pressed="true"].dn::after{border-color:#9FE09F}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips button{min-width:46px;min-height:44px;border:2px solid var(--ink);background:#fff;border-radius:8px;font-weight:800}
+.chips button[aria-current="true"]{background:var(--tom);border-color:var(--tom);color:#fff}
+.chips button.dn{box-shadow:inset 0 -4px 0 var(--basil)}
+.kt h3{font:400 1.05rem var(--stamp);color:var(--tom);margin-bottom:8px}
+.kt .q{margin-bottom:10px}
+.kline{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:8px 12px;align-items:start;padding:10px 0;border-top:2px dashed var(--line)}
+.kline .w{padding-top:.7em;font:700 1rem var(--sign);letter-spacing:.03em;color:var(--mute);text-transform:uppercase}
+.kline .v{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.kline.lock{opacity:.35;pointer-events:none}
+@media (max-width:520px){.kline{grid-template-columns:1fr}}
+.carry{margin:4px 0 0;padding:10px 12px;border-radius:6px;background:#FFF1C9;font-weight:700}
+.side h3{font-size:1.5rem;margin-bottom:10px}
+.side ol{margin:0;padding-left:1.2em;color:#3D2A18}
+.side li{margin:0 0 8px}
+
+/* №6 puzzle */
+.puz{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:24px;align-items:start}
+@media (max-width:900px){.puz{grid-template-columns:1fr}}
+.puz svg{width:100%;height:auto;display:block}
+.puz svg text{font:800 17px var(--body);fill:var(--ink)}
+.puz svg .node{fill:#fff;stroke:var(--ink);stroke-width:3}
+.puz svg .node.ok{fill:#E3F1E2;stroke:var(--basil)}
+.puz svg .arr{stroke:var(--tom);stroke-width:3;fill:none;marker-end:url(#ah)}
+.year{margin-top:14px;padding:18px;border-radius:6px;background:var(--ink);color:#FFF6E6;text-align:center}
+.year b{display:block;font:400 clamp(2.4rem,1.6rem + 3vw,3.6rem)/1 var(--stamp);color:var(--cheese);margin:6px 0}
+
+/* №10 bus */
+.road{margin:16px 0;display:grid;gap:8px}
+.road .seg2{height:48px;border-radius:4px;display:flex;align-items:center;padding:0 12px;color:#fff;font-weight:800;white-space:nowrap;width:0;overflow:hidden}
+.road .walk{background:var(--basil)}.road .bus{background:var(--tom)}
+.road .lbl{font-weight:800;font-size:.95rem}
+
+/* №13 */
+.avals{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.avals button{min-height:52px;padding:6px 14px;border:2px solid var(--ink);background:#fff;border-radius:8px;font-size:1.1rem}
+.avals button.pick{background:var(--cheese)}
+.avals button.ok{background:#E3F1E2;border-color:var(--basil)}
+.avals button.no{background:#FBE3DE;border-color:var(--no)}
+
+/* creative: own order */
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.menu button{display:flex;align-items:center;gap:10px;padding:10px 12px;border:0;border-radius:6px;background:#fff;text-align:left;font-size:1.05rem;box-shadow:0 6px 14px -10px rgba(60,30,0,.5);transition:transform .15s var(--ease)}
+@media (hover:hover){.menu button:hover{transform:translateY(-2px)}}
+.menu button.on{box-shadow:inset 0 0 0 3px var(--tom),0 6px 14px -10px rgba(60,30,0,.5)}
+.menu button small{display:block;color:var(--mute);font-size:.8rem;font-weight:700}
+
+/* quiz */
+.quiz{max-width:820px}
+.qbar{display:flex;gap:4px;margin-bottom:14px}
+.qbar i{flex:1;height:10px;border-radius:2px;background:rgba(255,255,255,.55)}
+.qbar i.d{background:var(--basil)}.qbar i.r{background:var(--tom)}
+.qn{font:700 .9rem var(--sign);letter-spacing:.05em;color:#3D2A18;text-transform:uppercase}
+.qcard h3{font:800 clamp(1.3rem,1.05rem + 1.2vw,1.9rem)/1.25 var(--body);margin:8px 0 16px}
+.qo{display:grid;gap:10px}
+.qo button{display:flex;align-items:center;gap:14px;text-align:left;min-height:58px;padding:10px 14px;border:0;border-radius:6px;background:#fff;font-size:1.02em;font-weight:700;box-shadow:0 6px 14px -10px rgba(60,30,0,.5);transition:transform .15s var(--ease)}
+@media (hover:hover){.qo button:not(:disabled):hover{transform:translateY(-2px)}}
+.qo button .k{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--tom);color:#fff;font:400 .8rem var(--stamp)}
+.qo button.ok{box-shadow:inset 0 0 0 3px var(--basil)}.qo button.no{box-shadow:inset 0 0 0 3px var(--no);background:#FBE3DE}
+.qo button:disabled{cursor:default}
+.qnext{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:14px}
+.qnext p{margin:0;color:#3D2A18;flex:1 1 280px}
+.qend{text-align:center}.qend .big{font:400 clamp(3.4rem,2.6rem + 4vw,6rem)/1 var(--stamp)}
+
+/* remember + close */
+.rem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:900px){.rem{grid-template-columns:1fr}}
+.rem .ticket h3{font-size:1.4rem;margin-bottom:8px}
+.rem .ticket p{margin:0;color:var(--mute)}
+footer{padding-block:clamp(56px,7vw,96px);text-align:center}
+footer h2{font-size:clamp(2.2rem,1.4rem + 4vw,4.4rem);text-transform:uppercase}
+.stack{display:flex;flex-direction:column-reverse;align-items:center;margin:22px auto 18px;min-height:30px}
+.stack i{position:relative;display:block;width:150px;height:24px;margin-top:3px;border-radius:3px;background:var(--kraft-l);border:2px solid var(--ink);box-shadow:inset 0 -5px 0 var(--kraft-d)}
+.stack i::after{content:"";position:absolute;left:50%;top:4px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--tom)}
+.stack i:nth-child(even){width:146px}
+footer p{color:#3D2A18;font-weight:700;margin:0}
+footer a{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Доставени поръчки">
+  <a href="../">← Начало</a>
+  <span class="nm">ДОСТАВЕНИ КУТИИ</span>
+  <div class="tix" id="tix"></div>
+  <span class="cnt" id="cnt">0/12</span>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<main>
+<!-- HERO -->
+<header class="hero" id="top">
+ <div class="wrap hgrid">
+  <div class="htxt">
+    <span class="sign">Пицария „При Алекс“</span>
+    <h1><span>Събиране на</span><span class="c2">смесени числа</span></h1>
+  </div>
+  <div class="stage" id="stage" data-lenis-prevent>
+    <div class="hint" id="hhint">Върти с пръст</div>
+    <div class="nogl" id="nogl" hidden>3D пиците не можаха да се заредят. Провери интернета и презареди страницата.</div>
+    <div class="ctl"><button class="btn" type="button" id="bake">Изпечи поръчката</button><button class="btn w" type="button" id="nextOrd">Друга поръчка</button></div>
+    <div class="tip" id="tip" hidden><button type="button" id="tipX" aria-label="Затвори">×</button><div id="tipT"></div></div>
+  </div>
+  <div class="hinfo">
+    <p class="intro">Урок 44. Смесеното число е като поръчка от пицария: няколко цели пици в кутии и една пица с няколко парчета. Кутиите се събират с кутиите, парчетата с парчетата.</p>
+    <div class="ticket"><div class="k" id="hk">Поръчка 1</div><div id="hres"></div></div>
+    <p class="hrule" id="hrule">Натисни „Изпечи поръчката“ и гледай какво става с кутиите и с парчетата.</p>
+  </div>
+ </div>
+</header>
+
+<!-- №1 -->
+<section class="sec kraft" id="z1">
+ <div class="wrap">
+  <div class="shead"><span class="stamp">№1</span><h2>Колко тежат Рик и Роксана?</h2><p class="inl">Котаракът Рик тежи <span class="ex" id="rik"></span> kg, а котката Роксана тежи <span class="ex" id="rox"></span> kg. Колко килограма тежат общо?</p></div>
+  <div class="two">
+    <div class="ticket way"><h3>I начин: неправилни дроби</h3><p>Записваме всяко число като неправилна дроб, събираме и връщаме към смесено число.</p><div id="w1a"></div></div>
+    <div class="ticket way"><h3>II начин: цели и дробни части</h3><p>Смесеното число е сбор от цялата и дробната си част. Прилагаме свойствата на събирането.</p><div id="w1b"></div></div>
+  </div>
+  <div class="rulebox"><h3>Смесени числа се събират</h3><p>като се запишат като неправилни дроби и се съберат. Резултатът се записва със смесено число</p><span class="or">или</span><p>като се съберат целите им части, съберат се и дробните им части и получените резултати се съберат.</p></div>
+ </div>
+</section>
+
+<!-- №2 -->
+<section class="sec" id="z2">
+ <div class="wrap">
+  <div class="shead"><span class="stamp">№2</span><h2>Бърза поръчка: наум</h2><p>Извършете устно събирането. Часовникът мери колко бързо готвиш.</p></div>
+  <div class="timer" id="timer">00:00</div>
+  <div class="quick" id="quick"></div>
+ </div>
+</section>
+
+<!-- №3 -->
+<section class="sec kraft" id="z3">
+ <div class="wrap">
+  <div class="shead"><span class="stamp">№3</span><h2>Когато парчетата правят цяла пица</h2><p class="inl">Пресметнете по два начина сбора <span class="ex" id="z3e"></span>.</p></div>
+  <div class="wgrid">
+    <div>
+      <div class="seg"><button type="button" data-m="0" aria-pressed="true">I начин</button><button type="button" data-m="1" aria-pressed="false">II начин</button></div>
+      <ol class="wsteps" id="wsteps"></ol>
+      <button class="btn" type="button" id="wnext" style="margin-top:16px">Следваща стъпка</button>
+    </div>
+    <div>
+      <div class="ticket"><h3 style="font-size:1.4rem;margin-bottom:4px">На масата</h3><div class="viz" id="z3viz"></div><p class="fb" id="z3t" style="color:var(--mute)">Дробните части: <span class="ex inl" style="font-size:1em" id="z3p"></span></p></div>
+      <div class="chef"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M10 22c-4 0-7-3-7-7s3-7 7-7c1-4 6-7 12-7s11 3 12 7c4 0 7 3 7 7s-3 7-7 7v14H10z" fill="#fff" stroke="#231A14" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 31h24" stroke="#231A14" stroke-width="2.5"/></svg>Ако сборът от дробните части е неправилна дроб, първо я запиши като смесено число и после продължи събирането!</div>
+      <p style="margin:14px 0 0" id="z3done"></p>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- KITCHEN -->
+<section class="sec" id="kitchen">
+ <div class="wrap">
+  <div class="shead"><span class="stamp">№4</span><h2>Кухнята: готви поръчките</h2><p>Задачи 4, 5, 7, 8, 9, 11 и 12. Всяка бележка е поръчка: събери целите части, после дробните, и ако дробните правят цяло, пренеси го.</p></div>
+  <div class="kitchen">
+    <div>
+      <div class="tabs" id="ktabs"></div>
+      <div class="chips" id="kchips"></div>
+      <div class="ticket kt" id="kt"></div>
+    </div>
+    <div class="ticket side">
+      <h3>Как се готви поръчка</h3>
+      <ol>
+        <li>Събери <b>целите части</b>: това са кутиите.</li>
+        <li>Събери <b>дробните части</b>: намери НОЗ на знаменателите.</li>
+        <li>Ако дробните части дават <b>неправилна дроб</b>, запиши я като смесено число и прибави цялото към кутиите.</li>
+        <li>Запиши отговора като смесено число с <b>несъкратима</b> дробна част.</li>
+      </ol>
+      <p style="margin:12px 0 0;color:var(--mute)">В задача 9 първо събери дробите с еднакъв знаменател: така е по-бързо.</p>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- №6 -->
+<section class="sec kraft" id="z6">
+ <div class="wrap">
+  <div class="shead"><span class="stamp">№6</span><h2>Тайната година</h2><p>Открийте числата a, b, c и d в схемата. Увеличете сбора c + d с 1950 и ще научите през коя година е премиерата на първия филм „Междузвездни войни“.</p></div>
+  <div class="puz">
+    <div class="ticket"><svg id="puzsvg" viewBox="0 0 420 300" role="img" aria-label="Схема с числата a, b, c и d"></svg></div>
+    <div class="ticket" id="puzq"></div>
+  </div>
+ </div>
+</section>
+
+<!-- №10 -->
+<section class="sec" id="z10">
+ <div class="wrap">
+  <div class="shead"><span class="stamp">№10</span><h2>Доставка с автобус</h2><p class="inl">Туристи вървели пеша <span class="ex" id="z10w"></span> km, а след това пропътували с <span class="ex" id="z10b"></span> km повече с автобус. Колко километра общо са изминали?</p></div>
+  <div class="two">
+    <div class="ticket" id="busq"></div>
+    <div class="ticket"><h3 style="font-size:1.4rem">Маршрутът</h3><div class="road" id="road"><span class="lbl">Пеша</span><div class="seg2 walk" id="rw"></div><span class="lbl">С автобус</span><div class="seg2 bus" id="rb"></div></div><p style="margin:0;color:var(--mute)">Лентите растат, когато пресметнеш разстоянията.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- №13 -->
+<section class="sec kraft" id="z13">
+ <div class="wrap">
+  <div class="shead"><span class="stamp">№13</span><h2>Най-малката и най-голямата поръчка</h2><p class="inl">Намерете най-малката и най-голямата стойност на сбора <span class="ex" id="z13e"></span>, ако a е едно от числата отдолу.</p></div>
+  <div class="ticket" id="z13q"></div>
+ </div>
+</section>
+
+<!-- creative -->
+<section class="sec" id="own">
+ <div class="wrap">
+  <div class="shead"><span class="stamp sm">ТВОЯ</span><h2>Твоята поръчка</h2><p>Творческа задача. Избери поне 3 неща от менюто, така че общо да станат <b>цял брой пици</b>, без нито едно излишно парче.</p></div>
+  <div class="two">
+    <div><div class="menu" id="menu"></div></div>
+    <div class="ticket"><h3 style="font-size:1.4rem">Твоята бележка</h3><div id="ownsum" style="margin:8px 0"></div><div class="viz" id="ownviz"></div><p class="fb" id="ownfb">Избери от менюто.</p><button class="btn w sm" type="button" id="ownclr">Изчисти</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- quiz -->
+<section class="sec kraft" id="quiz">
+ <div class="wrap">
+  <div class="shead"><span class="stamp sm">ТЕСТ</span><h2>Изпит за готвач</h2><p>8 въпроса. С поне 6 верни отговора получаваш последната кутия.</p></div>
+  <div class="quiz"><div class="qbar" id="qbar"></div><div class="qcard" id="qcard"></div></div>
+ </div>
+</section>
+
+<!-- remember -->
+<section class="sec" id="rem">
+ <div class="wrap">
+  <div class="shead"><span class="stamp">!</span><h2>Запомни</h2><p>Смесените числа се събират по два начина. Избирай по-удобния.</p></div>
+  <div class="rem">
+    <div class="ticket"><h3>I начин</h3><p>Записваме ги като неправилни дроби, събираме ги и записваме резултата като смесено число.</p></div>
+    <div class="ticket"><h3>II начин</h3><p>Събираме целите части, после дробните части, и събираме двата резултата.</p></div>
+    <div class="ticket"><h3>Пренасяне</h3><p>Ако дробните части дават неправилна дроб, записваме я като смесено число и цялото го прибавяме към целите части.</p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="kraft">
+ <div class="wrap">
+  <h2 id="fcount">Доставени: 0 от 12 кутии</h2>
+  <div class="stack" id="stack"></div>
+  <p>Учене с Алекс и тати · Математика, 5. клас · Урок 44, учебник стр. 81–82 · <a href="../">Начало</a></p>
+ </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var G=window.gsap||null,REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches,FX=!!G&&!REDUCE;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function shake(el){if(FX)G.to(el,{keyframes:{x:[0,-8,8,-5,5,0]},duration:.4,ease:'none'});else{el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}}
+/* the page's one motion grammar: a slice sliding onto the plate */
+function slide(el){if(FX&&el)G.fromTo(el,{x:-18,rotate:-6,opacity:.4},{x:0,rotate:0,opacity:1,duration:.45,ease:'back.out(2)'})}
+
+/* ---------- numbers ---------- */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1}
+function lcm(a,b){return a/gcd(a,b)*b}
+function F(n,d){d=d||1;var g=gcd(n,d);return {n:n/g,d:d/g}}
+function M(w,n,d){return F(w*d+n,d)}
+function add(a,b){return F(a.n*b.d+b.n*a.d,a.d*b.d)}
+function eq(a,b){return a.n*b.d===b.n*a.d}
+function Hr(n,d){return '<span class="fr"><i>'+n+'</i><i>'+d+'</i></span>'}
+function Hm(f){var w=Math.floor(f.n/f.d),r=f.n%f.d;if(r===0)return '<b class="wh">'+w+'</b>';if(w===0)return Hr(r,f.d);return '<span class="mx"><b>'+w+'</b>'+Hr(r,f.d)+'</span>'}
+function exM(s){return '<span class="ex">'+s.replace(/([+−=])/g,'<span class="op">$1</span>').replace(/(\d+) (\d+)\/(\d+)/g,function(_,w,n,d){return '<span class="mx"><b>'+w+'</b>'+Hr(n,d)+'</span>'}).replace(/(\d+)\/(\d+)/g,function(_,n,d){return Hr(n,d)})+'</span>'}
+function ms(w,n,d){return (w?w+' ':'')+n+'/'+d}
+function simple(f,raw){return raw.n%raw.d!==0?(raw.n%raw.d<raw.d&&gcd(raw.n%raw.d,raw.d)===1):true}
+
+/* ---------- drawn pizzas and boxes (SVG) ---------- */
+function pizzaSVG(n,d,s){s=s||70;var r=s/2-3,c=s/2,h='<svg width="'+s+'" height="'+s+'" viewBox="0 0 '+s+' '+s+'" aria-hidden="true"><circle cx="'+c+'" cy="'+c+'" r="'+r+'" fill="none" stroke="#C9B9A6" stroke-width="2" stroke-dasharray="4 4"/>';
+  for(var i=0;i<d;i++){var a0=i/d*Math.PI*2-Math.PI/2,a1=(i+1)/d*Math.PI*2-Math.PI/2,x0=c+r*Math.cos(a0),y0=c+r*Math.sin(a0),x1=c+r*Math.cos(a1),y1=c+r*Math.sin(a1),big=a1-a0>Math.PI?1:0;
+    if(i<n){h+='<path d="M'+c+' '+c+'L'+x0+' '+y0+'A'+r+' '+r+' 0 '+big+' 1 '+x1+' '+y1+'Z" fill="#E2A55E" stroke="#fff" stroke-width="1.5"/>';
+      var r2=r-5,xa=c+r2*Math.cos(a0),ya=c+r2*Math.sin(a0),xb=c+r2*Math.cos(a1),yb=c+r2*Math.sin(a1);h+='<path d="M'+c+' '+c+'L'+xa+' '+ya+'A'+r2+' '+r2+' 0 '+big+' 1 '+xb+' '+yb+'Z" fill="#D93A1F"/>';
+      var am=(a0+a1)/2;h+='<circle cx="'+(c+r*.55*Math.cos(am))+'" cy="'+(c+r*.55*Math.sin(am))+'" r="'+Math.max(2,r/(d>6?7:5))+'" fill="#FFF1C9"/>'}}
+  return h+'</svg>'}
+function boxSVG(s){s=s||44;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="10" width="40" height="30" rx="3" fill="#C89B6A"/><rect x="2" y="10" width="40" height="7" fill="#A87A4A"/><circle cx="22" cy="28" r="7" fill="#D93A1F"/></svg>'}
+function vizMixed(f,s){var w=Math.floor(f.n/f.d),r=f.n%f.d,h='';for(var i=0;i<Math.min(w,12);i++)h+=boxSVG(s?s*.65:40);if(w>12)h+='<b style="align-self:center">…'+w+' кутии</b>';if(r)h+=pizzaSVG(r,f.d,s||60);return h}
+
+/* ---------- delivered boxes ---------- */
+var TIX=[['hero','Първата поръчка'],['z1','Рик и Роксана'],['z2','Бързата поръчка'],['z3','Пренасянето'],['k45','Задачи 4 и 5'],['k789','Задачи 7, 8 и 9'],['k1112','Задачи 11 и 12'],['z6','Тайната година'],['z10','Автобусът'],['z13','Мин. и макс.'],['own','Твоята поръчка'],['quiz','Изпита']];
+var got={};try{got=JSON.parse(localStorage.getItem('smeseni-boxes'))||{}}catch(e){got={}}
+TIX.forEach(function(t){var d=document.createElement('span');d.className='tk'+(got[t[0]]?' on':'');d.id='tk-'+t[0];d.title=t[1];$('tix').appendChild(d)});
+function count(){var n=TIX.filter(function(t){return got[t[0]]}).length;$('cnt').textContent=n+'/12';$('fcount').textContent=n===12?'Всички поръчки са доставени!':'Доставени: '+n+' от 12 кутии';
+  $('stack').innerHTML=new Array(n+1).join('<i></i>');return n}
+count();
+var tt;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},2800)}
+function deliver(id){if(got[id])return;got[id]=1;try{localStorage.setItem('smeseni-boxes',JSON.stringify(got))}catch(e){}
+  var el=$('tk-'+id);el.classList.add('on');if(FX)G.fromTo(el,{y:-14,rotate:-20},{y:0,rotate:0,duration:.5,ease:'back.out(2)'});
+  var n=count();toast(n===12?'Всички 12 кутии са доставени! Ти си главен готвач.':'Доставена кутия: '+TIX.filter(function(t){return t[0]===id})[0][1]+' ('+n+'/12)')}
+
+/* ---------- inputs ---------- */
+function numIn(ans,onOk){var i=document.createElement('input');i.className='ni';i.type='text';i.inputMode='numeric';i.autocomplete='off';i.setAttribute('aria-label','число');
+  i.addEventListener('input',function(){if(i.readOnly)return;i.value=i.value.replace(/\D/g,'').slice(0,5);var v=+i.value;i.classList.remove('no');
+    if(i.value!==''&&v===ans){i.classList.add('ok');i.readOnly=true;slide(i);if(onOk)onOk()}
+    else if(i.value.length>=String(ans).length){i.classList.add('no');shake(i)}});return i}
+function fracSlot(ans,d,onOk){var s=document.createElement('span');s.className='fin';s.appendChild(numIn(ans,onOk));s.insertAdjacentHTML('beforeend','<hr><b>'+d+'</b>');return s}
+function mixIn(){var w=document.createElement('span');w.className='mix';w.innerHTML='<input class="ni w" inputmode="numeric" aria-label="цели"><span class="fin"><input class="ni" inputmode="numeric" aria-label="числител"><hr><input class="ni" inputmode="numeric" aria-label="знаменател"></span>';
+  $$('input',w).forEach(function(i){i.addEventListener('input',function(){i.value=i.value.replace(/\D/g,'').slice(0,5);$$('input',w).forEach(function(x){x.classList.remove('no')})})});return w}
+function readMix(w){var a=$$('input',w),W=a[0].value===''?0:parseInt(a[0].value,10),n=a[1].value===''?0:parseInt(a[1].value,10),d=a[2].value===''?1:parseInt(a[2].value,10);
+  if(a[0].value===''&&a[1].value==='')return null;if(!d)return null;return {f:F(W*d+n,d),proper:n<d,red:n===0||gcd(n,d)===1}}
+function markMix(w,ok){$$('input',w).forEach(function(x){x.classList.toggle('ok',ok);x.classList.toggle('no',!ok);if(ok)x.readOnly=true})}
+/* one "check" control: mixed answer, needs the simplest mixed form when strict */
+function checker(ans,strict,onOk){var box=document.createElement('span');box.style.cssText='display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px';var mi=mixIn();box.appendChild(mi);
+  var b=document.createElement('button');b.className='btn sm';b.type='button';b.textContent='Провери';box.appendChild(b);var fb=document.createElement('p');fb.className='fb';fb.style.margin='0';box.appendChild(fb);
+  b.addEventListener('click',function(){var r=readMix(mi);if(!r){fb.className='fb no';fb.textContent='Попълни отговора.';return}
+    if(eq(r.f,ans)){if(strict&&(!r.proper||!r.red)){fb.className='fb no';fb.textContent=!r.proper?'Вярно, но дробната част е неправилна дроб: пренеси цялото.':'Вярно, но съкрати дробната част.';return}
+      markMix(mi,true);b.hidden=true;fb.className='fb ok';fb.textContent='Вярно!';slide(mi);if(onOk)onOk()}
+    else{markMix(mi,false);shake(box);fb.className='fb no';fb.textContent='Не е вярно. Провери целите и дробните части.'}});return box}
+
+/* keep the big title inside its column */
+(function(){var h=document.querySelector('.hero h1'),box=h.parentNode;
+  function fit(){h.style.fontSize='';var cs=parseFloat(getComputedStyle(h).fontSize),w=box.clientWidth,m=0;$$('span',h).forEach(function(x){m=Math.max(m,x.scrollWidth)});if(m>w)h.style.fontSize=Math.floor(cs*w/m*.97)+'px'}
+  fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit)})();
+
+/* ================= HERO: 3D pizza counter ================= */
+var ORDERS=[{a:[2,1],b:[1,2],d:5},{a:[3,3],b:[1,4],d:5}],oi=0,baked=false;
+function oText(o,done){var A=M(o.a[0],o.a[1],o.d),B=M(o.b[0],o.b[1],o.d);return exM(ms(o.a[0],o.a[1],o.d)+' + '+ms(o.b[0],o.b[1],o.d)+' = ').replace('</span>','')+(done?Hm(add(A,B)):'<b class="wh">?</b>')+'</span>'}
+function heroUI(done){var o=ORDERS[oi];$('hk').textContent='Поръчка '+(oi+1);$('hres').innerHTML=oText(o,done);
+  if(!done)$('hrule').innerHTML=oi===0?'Натисни „Изпечи поръчката“ и гледай какво става с кутиите и с парчетата.':'Тази поръчка има повече парчета. Какво става, когато парчетата станат повече от една пица?';
+  else{var s=o.a[1]+o.b[1],W=o.a[0]+o.b[0];$('hrule').innerHTML=s<o.d?'Кутиите: '+o.a[0]+' + '+o.b[0]+' = <b>'+W+'</b>. Парчетата: '+o.a[1]+' + '+o.b[1]+' = <b>'+s+'</b> от '+o.d+'.':
+    'Парчетата са '+s+', а в една пица има '+o.d+'. Пет парчета стават <b>цяла пица</b> и отиват в нова кутия: '+W+' + 1 = <b>'+(W+1)+'</b> кутии и '+(s-o.d)+' парчета.'}}
+heroUI(false);
+var bakeHero=function(){baked=true;heroUI(true);deliver('hero')},resetHero=function(){};
+$('bake').addEventListener('click',function(){if(!baked)bakeHero()});
+$('nextOrd').addEventListener('click',function(){oi=(oi+1)%ORDERS.length;baked=false;heroUI(false);resetHero()});
+$('tipX').addEventListener('click',function(){$('tip').hidden=true});
+if(typeof THREE==='undefined'){$('nogl').hidden=false}else{try{initPizza()}catch(err){console.error(err);$('nogl').hidden=false}}
+
+function initPizza(){
+  var T=THREE,stage=$('stage');
+  var R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+  stage.insertBefore(R.domElement,stage.firstChild);
+  var scene=new T.Scene(),cam=new T.PerspectiveCamera(34,1,.1,200);
+  var ctl=new T.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.enablePan=false;ctl.minPolarAngle=.3;ctl.maxPolarAngle=1.2;ctl.minAzimuthAngle=-.8;ctl.maxAzimuthAngle=.8;ctl.minDistance=6;ctl.maxDistance=22;ctl.target.set(0,.5,.5);
+  ctl.addEventListener('start',function(){$('hhint').hidden=true});
+  scene.add(new T.HemisphereLight(0xFFF8EE,0x8C6A4A,.9));
+  var sun=new T.DirectionalLight(0xFFF3DE,.8);sun.position.set(-4,10,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);var sc=sun.shadow.camera;sc.left=-9;sc.right=9;sc.top=7;sc.bottom=-7;scene.add(sun);
+  var M3=function(c,r){return new T.MeshStandardMaterial({color:c,roughness:r==null?.8:r})};
+  // counter: wooden top
+  var wood=new T.Mesh(new T.BoxGeometry(16,.3,12),M3(0xB98656,.7));wood.position.set(0,-.15,2);wood.receiveShadow=true;scene.add(wood);
+  for(var p=-7;p<=7;p+=1.6){var plank=new T.Mesh(new T.BoxGeometry(.03,.01,12),M3(0x8E6038));plank.position.set(p,.005,2);scene.add(plank)}
+  var mCrust=M3(0xE2A55E,.75),mSauce=M3(0xC9361C,.6),mCheese=M3(0xF4CF6A,.55),mPep=M3(0x9E2014,.5),mPlate=M3(0xFFFFFF,.35),mKraft=M3(0xC89B6A,.85),mKraftD=M3(0xA87A4A,.85),mRed=M3(0xD93A1F,.6);
+  var PR=.9;
+  function slice(d){var g=new T.Group(),th=Math.PI*2/d;
+    var c=new T.Mesh(new T.CylinderGeometry(PR,PR,.12,24,1,false,0,th),mCrust);c.position.y=.06;c.castShadow=true;g.add(c);
+    var s=new T.Mesh(new T.CylinderGeometry(PR*.86,PR*.86,.03,24,1,false,0,th),mSauce);s.position.y=.135;g.add(s);
+    var ch=new T.Mesh(new T.CylinderGeometry(PR*.8,PR*.8,.03,24,1,false,0,th),mCheese);ch.position.y=.15;g.add(ch);
+    [[.55,.5],[.3,.28],[.62,.8]].forEach(function(q){var pp=new T.Mesh(new T.CylinderGeometry(.09,.09,.03,16),mPep);var a=th*q[1];pp.position.set(Math.sin(a)*PR*q[0],.17,Math.cos(a)*PR*q[0]);g.add(pp)});
+    return g}
+  function plate(){var m=new T.Mesh(new T.CylinderGeometry(1.08,1.0,.06,40),mPlate);m.position.y=.03;m.receiveShadow=true;m.castShadow=true;return m}
+  function box(){var g=new T.Group(),b=new T.Mesh(new T.BoxGeometry(2.1,.26,2.1),mKraft);b.position.y=.13;b.castShadow=b.receiveShadow=true;g.add(b);
+    var lip=new T.Mesh(new T.BoxGeometry(2.12,.04,.4),mKraftD);lip.position.set(0,.27,-.85);g.add(lip);var logo=new T.Mesh(new T.CylinderGeometry(.42,.42,.01,32),mRed);logo.position.y=.265;g.add(logo);return g}
+  var objs=[],labels=[];
+  function clear(){objs.forEach(function(o){scene.remove(o)});objs=[];labels.forEach(function(l){l.el.remove()});labels=[]}
+  function label(html,pos,cls){var l=document.createElement('div');l.className='plabel'+(cls?' '+cls:'');l.innerHTML=html;stage.appendChild(l);var o={el:l,v:new T.Vector3(pos[0],pos[1],pos[2])};labels.push(o);return o}
+  var state=null;
+  function build(){clear();var o=ORDERS[oi],d=o.d,X=3.4;
+    var st={boxes:[],slices:[],o:o,plates:[]};
+    function side(sx,w,n){for(var i=0;i<w;i++){var b=box();b.position.set(sx,i*.27,-1.4);b.rotation.y=i%2?.07:-.05;scene.add(b);objs.push(b);st.boxes.push(b)}
+      var pl=plate();pl.position.set(sx,0,1.25);scene.add(pl);objs.push(pl);
+      for(var j=0;j<n;j++){var s=slice(d);s.position.set(sx,.06,1.25);s.rotation.y=j*Math.PI*2/d;scene.add(s);objs.push(s);st.slices.push(s)}}
+    side(-X,o.a[0],o.a[1]);side(X,o.b[0],o.b[1]);
+    var cp=plate();cp.position.set(0,0,1.25);scene.add(cp);objs.push(cp);st.plates.push(cp);
+    var cp2=plate();cp2.position.set(0,0,3.1);cp2.visible=false;scene.add(cp2);objs.push(cp2);st.plates.push(cp2);
+    label(Hm(M(o.a[0],o.a[1],d)),[-X,2.2,-1.4]);label(Hm(M(o.b[0],o.b[1],d)),[X,2.2,-1.4]);st.res=label('<b class="wh">?</b>',[0,2.6,-1.4],'res');
+    if(FX){st.boxes.concat(st.slices).forEach(function(m,i){var y=m.position.y;m.position.y=y+3;G.to(m.position,{y:y,duration:.7,ease:'bounce.out',delay:.2+i*.06})})}
+    state=st}
+  build();
+  resetHero=function(){build()};
+  function bake(){var st=state,o=st.o,d=o.d,W=o.a[0]+o.b[0],S=o.a[1]+o.b[1],tl=FX?G.timeline():null;
+    // boxes to the middle stack
+    st.boxes.forEach(function(b,i){var to={x:0,y:i*.27,z:-1.4};if(tl)tl.to(b.position,{keyframes:[{y:b.position.y+1.2,duration:.25},{x:0,z:-1.4,duration:.35,ease:'power2.inOut'},{y:to.y,duration:.3,ease:'bounce.out'}]},i*.12);else b.position.set(0,to.y,to.z)});
+    // slices to the middle plate; overflow onto a second plate
+    var at=tl?tl.duration()+.1:0;
+    st.slices.forEach(function(s,i){var onSecond=i>=d,pz=onSecond?3.1:1.25,idx=onSecond?i-d:i;if(onSecond)st.plates[1].visible=true;
+      if(tl)tl.to(s.position,{keyframes:[{y:1,duration:.2},{x:0,z:pz,duration:.3,ease:'power2.inOut'},{y:.06+(onSecond?0:0),duration:.25,ease:'power2.in'}]},at+i*.12),tl.to(s.rotation,{y:idx*Math.PI*2/d,duration:.3},at+i*.12+.2);
+      else{s.position.set(0,.06,pz);s.rotation.y=idx*Math.PI*2/d}});
+    var finish=function(){st.res.el.innerHTML=Hm(add(M(o.a[0],o.a[1],d),M(o.b[0],o.b[1],d)));slide(st.res.el)};
+    if(S>=d){// a whole pizza gets boxed and joins the stack
+      var nb=box();nb.rotation.y=W%2?.07:-.05;nb.position.set(0,4,1.25);scene.add(nb);objs.push(nb);
+      var full=st.slices.slice(0,d),hide=function(){full.forEach(function(s){s.visible=false});st.plates[0].visible=false};
+      if(tl){tl.to(nb.position,{y:.07,duration:.45,ease:'power2.in'},'+=.3').add(hide).to(nb.position,{keyframes:[{y:1.4,duration:.3},{z:-1.4,duration:.4,ease:'power2.inOut'},{y:W*.27,duration:.35,ease:'bounce.out'}]}).add(function(){
+          st.slices.slice(d).forEach(function(s,i){G.to(s.position,{z:1.25,duration:.4,delay:i*.08})});G.to(st.plates[1].position,{z:1.25,duration:.4});st.plates[0].visible=false}).add(finish,'+=.4')}
+      else{hide();nb.position.set(0,W*.27,-1.4);st.slices.slice(d).forEach(function(s){s.position.z=1.25});st.plates[1].position.z=1.25;finish()}}
+    else{if(tl)tl.add(finish,'+=.1');else finish()}}
+  bakeHero=function(){if(baked)return;baked=true;heroUI(true);bake();deliver('hero')};
+  var ray=new T.Raycaster(),pt=new T.Vector2(),down=null;
+  R.domElement.addEventListener('pointerdown',function(e){down={x:e.clientX,y:e.clientY}});
+  R.domElement.addEventListener('pointerup',function(e){if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>8){down=null;return}down=null;
+    var r=R.domElement.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pt,cam);
+    if(ray.intersectObjects(objs,true).length&&!baked)bakeHero()});
+  var HS=[{p:[-3.4,.75,-1.4],t:'Кутия = 1 цяла пица',d:'Кутиите са <b>цялата част</b> на смесеното число. В 2 1/5 има 2 кутии.'},{p:[3.4,.4,1.9],t:'Парче = 1/5 от пицата',d:'Парчетата са <b>дробната част</b>. Пицата е нарязана на 5 парчета, затова всяко е 1/5.'}];
+  var hsEls=HS.map(function(h,i){var b=document.createElement('button');b.type='button';b.className='hs';b.textContent=i+1;b.setAttribute('aria-label',h.t);
+    b.addEventListener('click',function(){b.classList.add('seen');$('tipT').innerHTML='<b>'+h.t+'</b><br>'+h.d;$('tip').hidden=false});stage.appendChild(b);return {el:b,v:new T.Vector3(h.p[0],h.p[1],h.p[2])}});
+  function resize(){var w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+    var dist=Math.max(9,5.4/(Math.tan(17*Math.PI/180)*cam.aspect));cam.position.set(0,dist*.5,dist*.86);ctl.update()}
+  resize();addEventListener('resize',resize);
+  var vis=true;new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(stage);
+  var tmp=new T.Vector3();
+  function place(el,v,w,h){tmp.copy(v).project(cam);el.style.display=tmp.z>1?'none':'';el.style.left=((tmp.x+1)/2*w)+'px';el.style.top=((1-tmp.y)/2*h)+'px'}
+  (function loop(){requestAnimationFrame(loop);if(!vis)return;ctl.update();R.render(scene,cam);var w=stage.clientWidth,h=stage.clientHeight;labels.concat(hsEls).forEach(function(o){place(o.el,o.v,w,h)})})();
+}
+
+/* ================= №1 Рик и Роксана ================= */
+$('rik').innerHTML=Hm(M(2,1,5));$('rox').innerHTML=Hm(M(1,2,5));
+(function(){var a=$('w1a'),done=0,need=6;
+  function fin(){if(++done===need)deliver('z1')}
+  var r1=document.createElement('div');r1.className='row';r1.innerHTML=exM('2 1/5 + 1 2/5 = ');r1.appendChild(fracSlot(11,5,fin));r1.insertAdjacentHTML('beforeend','<span class="ex"><span class="op">+</span></span>');r1.appendChild(fracSlot(7,5,fin));a.appendChild(r1);
+  var r2=document.createElement('div');r2.className='row';r2.innerHTML=exM('= ');r2.appendChild(fracSlot(18,5,fin));r2.insertAdjacentHTML('beforeend','<span class="ex"><span class="op">=</span></span>');
+  var w=numIn(3,fin);w.classList.add('w');r2.appendChild(w);r2.appendChild(fracSlot(3,5,fin));a.appendChild(r2);
+  var b=$('w1b'),r3=document.createElement('div');r3.className='row';r3.innerHTML=exM('(2 + 1) + (1/5 + 2/5) = ');
+  var w2=numIn(3,fin);w2.classList.add('w');r3.appendChild(w2);r3.insertAdjacentHTML('beforeend','<span class="ex"><span class="op">+</span></span>');r3.appendChild(fracSlot(3,5,function(){fin();var p=document.createElement('p');p.className='fb ok';p.innerHTML='Рик и Роксана тежат общо '+Hm(M(3,3,5))+' kg.';b.appendChild(p);slide(p)}));b.appendChild(r3);
+  b.insertAdjacentHTML('beforeend','<div class="viz">'+vizMixed(M(2,1,5),56)+'<span class="plus">+</span>'+vizMixed(M(1,2,5),56)+'</div>');
+  need=7;})();
+
+/* ================= №2 quick ================= */
+var QK=[{l:'а)',e:'2 1/5 + 2 2/5',a:M(4,3,5)},{l:'б)',e:'17 1/25 + 3 6/25',a:M(20,7,25)},{l:'в)',e:'4 8/17 + 2/17',a:M(4,10,17)},{l:'г)',e:'10 7/90 + 5',a:M(15,7,90)}];
+var qkDone=0,t0=null,tInt=null;
+function tick(){var s=Math.floor((Date.now()-t0)/1000);$('timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+QK.forEach(function(q){var t=document.createElement('div');t.className='ticket';t.innerHTML='<span class="lb">'+q.l+'</span>'+exM(q.e+' =');
+  t.appendChild(checker(q.a,true,function(){if(++qkDone===4){clearInterval(tInt);deliver('z2');toast('Готово за '+$('timer').textContent+'!')}}));
+  t.addEventListener('focusin',function(){if(!t0){t0=Date.now();tInt=setInterval(tick,500)}});$('quick').appendChild(t)});
+
+/* ================= №3 worked ================= */
+$('z3e').innerHTML=Hm(M(9,1,2))+' <span class="op" style="color:var(--tom);font-weight:800">+</span> '+Hm(M(8,2,3));
+$('z3viz').innerHTML=vizMixed(M(9,1,2),46)+'<span class="plus">+</span>'+vizMixed(M(8,2,3),46);
+$('z3p').innerHTML=exM('1/2 + 2/3 = 3/6 + 4/6 = 7/6 = 1 1/6').replace('class="ex"','class="ex" style="font-size:1em"');
+var WS=[[['9 1/2 + 8 2/3 = 19/2 + 26/3','Записваме двете числа като неправилни дроби.'],['19/2 + 26/3 = 57/6 + 52/6','НОЗ на 2 и 3 е 6.'],['57/6 + 52/6 = 109/6 = 18 1/6','Събираме и записваме като смесено число.']],
+        [['9 1/2 + 8 2/3 = (9 + 8) + (1/2 + 2/3)','Събираме отделно целите и дробните части.'],['(1/2 + 2/3) = 3/6 + 4/6 = 7/6','Дробните части дават неправилна дроб.'],['17 + 7/6 = 17 + 1 1/6 = 18 1/6','Записваме 7/6 като 1 1/6 и прибавяме цялото към 17.']]];
+var wm=0,wi=0;
+function wrender(){var ol=$('wsteps');ol.innerHTML='';WS[wm].slice(0,wi+1).forEach(function(s,i){var li=document.createElement('li');li.innerHTML='<span class="n">'+(i+1)+'</span><div>'+exM(s[0])+'<small>'+s[1]+'</small></div>';ol.appendChild(li)});
+  slide(ol.lastElementChild);$('wnext').textContent=wi<2?'Следваща стъпка':'Отначало';
+  if(wi===2){var seen=wm===0?'m0':'m1';z3seen[seen]=1;if(z3seen.m0&&z3seen.m1){$('z3done').innerHTML='<b style="color:var(--basil)">Видя и двата начина: '+Hm(M(18,1,6))+'.</b>';deliver('z3')}}}
+var z3seen={};
+$('wnext').addEventListener('click',function(){wi=wi<2?wi+1:0;wrender()});
+$$('#z3 .seg button').forEach(function(b){b.addEventListener('click',function(){wm=+b.dataset.m;wi=0;$$('#z3 .seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});wrender()})});
+wrender();
+
+/* ================= KITCHEN: tasks 4,5,7,8,9,11,12 ================= */
+function S(){return {ad:Array.prototype.slice.call(arguments)}}
+var K={
+ '4':{g:'k45',t:'Пресметнете сбора по два начина.',it:[S([1,2,8],[1,1,2]),S([4,2,3],[2,1,4]),S([2,1,20],[0,2,15])]},
+ '5':{g:'k45',t:'Пресметнете и запишете сбора като смесено число с несъкратима дробна част.',it:[S([5,1,12],[2,5,12]),S([3,5,18],[4,1,2]),S([0,2,3],[2,7,12]),S([6,3,4],[5,2,3])]},
+ '7':{g:'k789',t:'Пресметнете сбора.',it:[S([3,5,9],[1,1,3],[2,1,2]),S([1,5,12],[2,1,8],[5,2,3]),S([0,9,10],[4,3,5],[1,1,15])]},
+ '8':{g:'k789',t:'Пресметнете сбора.',it:[S([2,3,5],[5,2,7]),S([13,5,9],[2,1,3]),S([12,7,25],[5,9,10]),S([4,2,3],[0,8,9])]},
+ '9':{g:'k789',t:'Пресметнете. Първо събери дробите с еднакъв знаменател.',it:[S([0,7,9],[8,8,37],[0,2,9]),S([4,3,7],[5,11,19],[6,4,7]),S([13,1,6],[5,3,8],[6,5,6],[0,1,8])]},
+ '11':{g:'k1112',t:'Пресметнете стойността на израза.',it:[S([3,5,6],[1,1,4],[8,7,12]),S([45,0,1],[3,11,36],[1,17,24]),S([5,2,9],[1,3,5],[2,4,15]),
+   {e:'(23/56 − 2/7) + 5 11/12',a:M(6,1,24),h:'Първо скобите: 23/56 − 2/7 = 23/56 − 16/56 = 7/56 = 1/8. После 1/8 + 5 11/12.'},
+   {e:'8 4/5 + (17/20 − 1/4)',a:M(9,2,5),h:'Първо скобите: 17/20 − 1/4 = 17/20 − 5/20 = 12/20 = 3/5. После 8 4/5 + 3/5.'},
+   {e:'15 4/7 + (1 − 1/3) + 1/7',a:M(16,8,21),h:'1 − 1/3 = 2/3, а 4/7 + 1/7 = 5/7. После 15 5/7 + 2/3.'}]},
+ '12':{g:'k1112',t:'Към разликата на числата 2 и 3/7 прибавете сбора на числата 5 9/14 и 2 17/21.',it:[{e:'(2 − 3/7) + (5 9/14 + 2 17/21)',a:M(10,1,42),h:'2 − 3/7 = 1 4/7. После 5 9/14 + 2 17/21 = 8 19/42. Накрая събери двата резултата.'}]}};
+var LET='абвгде',kTab='4',kI=0,kDone={};
+function itemSum(it){return it.ad.reduce(function(s,a){return add(s,M(a[0],a[1],a[2]))},F(0,1))}
+function itemExpr(it){return it.e||it.ad.map(function(a){return a[1]===0?String(a[0]):ms(a[0],a[1],a[2])}).join(' + ')}
+function ktabs(){var t=$('ktabs');t.innerHTML='';Object.keys(K).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent='Задача '+k;b.setAttribute('aria-pressed',k===kTab);
+  if(K[k].it.every(function(_,i){return kDone[k+'-'+i]}))b.classList.add('dn');b.addEventListener('click',function(){kTab=k;kI=0;kload()});t.appendChild(b)})}
+function kchips(){var c=$('kchips');c.innerHTML='';K[kTab].it.forEach(function(_,i){var b=document.createElement('button');b.type='button';b.textContent=LET[i]+')';b.setAttribute('aria-current',i===kI);if(kDone[kTab+'-'+i])b.classList.add('dn');
+  b.addEventListener('click',function(){kI=i;kload()});c.appendChild(b)})}
+function kSolved(){kDone[kTab+'-'+kI]=1;ktabs();kchips();var g=K[kTab].g;
+  var all=Object.keys(K).filter(function(k){return K[k].g===g}).every(function(k){return K[k].it.every(function(_,i){return kDone[k+'-'+i]})});if(all)deliver(g);
+  var nx=document.createElement('button');nx.className='btn w sm';nx.type='button';nx.textContent='Следваща поръчка';nx.style.marginTop='10px';
+  nx.addEventListener('click',function(){var list=K[kTab].it;for(var k=1;k<=list.length;k++){var j=(kI+k)%list.length;if(!kDone[kTab+'-'+j]){kI=j;return kload()}}var keys=Object.keys(K),ti=keys.indexOf(kTab);kTab=keys[(ti+1)%keys.length];kI=0;kload()});$('kt').appendChild(nx)}
+function kload(){ktabs();kchips();var it=K[kTab].it[kI],box=$('kt');
+  box.innerHTML='<h3>Поръчка '+kTab+LET[kI]+'</h3><p class="q" style="margin:0 0 6px;color:var(--mute)">'+K[kTab].t.replace(/(\d+) (\d+)\/(\d+)|(\d+)\/(\d+)/g,function(m){return exM(m).replace('class="ex"','class="ex" style="font-size:1em"')})+'</p><div class="q">'+exM(itemExpr(it))+'</div>';
+  if(it.e){var l=document.createElement('div');l.className='kline';l.innerHTML='<span class="w">Отговор</span>';var v=document.createElement('div');v.className='v';v.appendChild(checker(it.a,true,kSolved));l.appendChild(v);box.appendChild(l);
+    var hb=document.createElement('button');hb.className='hintb';hb.type='button';hb.textContent='Подсказка';var sm=document.createElement('p');sm.style.cssText='margin:6px 0 0;color:var(--mute)';
+    hb.addEventListener('click',function(){sm.innerHTML=it.h.replace(/(\d+) (\d+)\/(\d+)|(\d+)\/(\d+)/g,function(m){return exM(m).replace('class="ex"','class="ex" style="font-size:1em"')})});box.appendChild(hb);box.appendChild(sm);if(FX){G.killTweensOf(box);G.fromTo(box,{y:16,opacity:0},{y:0,opacity:1,duration:.4,ease:'power3.out'})};return}
+  var W=it.ad.reduce(function(s,a){return s+a[0]},0),parts=it.ad.filter(function(a){return a[1]>0}).reduce(function(s,a){return add(s,F(a[1],a[2]))},F(0,1)),L=it.ad.filter(function(a){return a[1]>0}).reduce(function(s,a){return lcm(s,a[2])},1),total=itemSum(it);
+  // line 1: wholes
+  var l1=document.createElement('div');l1.className='kline';l1.innerHTML='<span class="w">Цели части</span>';var v1=document.createElement('div');v1.className='v';
+  v1.innerHTML=exM(it.ad.map(function(a){return String(a[0])}).join(' + ')+' =');var wi1=numIn(W,function(){l2.classList.remove('lock')});wi1.classList.add('w');v1.appendChild(wi1);l1.appendChild(v1);box.appendChild(l1);
+  // line 2: parts (any equivalent form, mixed allowed)
+  var l2=document.createElement('div');l2.className='kline lock';l2.innerHTML='<span class="w">Дробни части</span>';var v2=document.createElement('div');v2.className='v';
+  v2.innerHTML=exM(it.ad.filter(function(a){return a[1]>0}).map(function(a){return a[1]+'/'+a[2]}).join(' + ')+' =');
+  var pm=mixIn(),pb=document.createElement('button');pb.className='btn sm';pb.type='button';pb.textContent='Провери';var pfb=document.createElement('p');pfb.className='fb';pfb.style.flexBasis='100%';
+  v2.appendChild(pm);v2.appendChild(pb);v2.appendChild(pfb);l2.appendChild(v2);box.appendChild(l2);
+  var hb=document.createElement('button');hb.className='hintb';hb.type='button';hb.textContent='Подсказка';v2.appendChild(hb);hb.addEventListener('click',function(){pfb.className='fb';pfb.textContent=kTab==='9'?'Събери дробите с еднакъв знаменател: те дават цяло число.':'НОЗ на знаменателите е '+L+'.'});
+  pb.addEventListener('click',function(){var r=readMix(pm);if(!r){pfb.className='fb no';pfb.textContent='Попълни сбора на дробните части.';return}
+    if(eq(r.f,parts)){markMix(pm,true);pb.hidden=true;hb.hidden=true;var big=parts.n>=parts.d;pfb.className='fb ok';pfb.innerHTML=big?'Вярно: '+Hm(parts)+'. Това е повече от 1, значи пренасяме '+Math.floor(parts.n/parts.d)+' цяло към целите части!':'Вярно: '+Hm(parts)+'.';slide(pm);l3.classList.remove('lock')}
+    else{markMix(pm,false);shake(v2);pfb.className='fb no';pfb.textContent='Не е вярно. Използвай НОЗ.'}});
+  // line 3: answer
+  var l3=document.createElement('div');l3.className='kline lock';l3.innerHTML='<span class="w">Отговор</span>';var v3=document.createElement('div');v3.className='v';
+  v3.appendChild(checker(total,true,function(){v3.insertAdjacentHTML('beforeend','<div class="viz" style="flex-basis:100%">'+vizMixed(total,48)+'</div>');kSolved()}));l3.appendChild(v3);box.appendChild(l3);
+  if(FX){G.killTweensOf(box);G.fromTo(box,{y:16,opacity:0},{y:0,opacity:1,duration:.4,ease:'power3.out'})}}
+kload();
+
+/* ================= №6 puzzle ================= */
+(function(){var C=M(2,1,3),A=add(C,M(7,1,5)),B=add(C,M(4,1,3)),Cc=add(A,F(14,15)),D=add(B,M(9,13,15));
+  var nodes={a:{x:110,y:190,v:A},b:{x:310,y:190,v:B},c:{x:110,y:70,v:Cc},d:{x:310,y:70,v:D}};
+  var svg=$('puzsvg');svg.innerHTML='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#D93A1F"/></marker></defs>'+
+   '<circle cx="210" cy="230" r="44" fill="#F6D06B" stroke="#231A14" stroke-width="3"/><text x="210" y="236" text-anchor="middle">2 1/3</text>'+
+   '<path class="arr" d="M175 250Q130 270 112 222"/><text x="96" y="285">+ 7 1/5</text>'+
+   '<path class="arr" d="M245 250Q290 270 308 222"/><text x="262" y="285">+ 4 1/3</text>'+
+   '<path class="arr" d="M110 160L110 100"/><text x="34" y="135">+ 14/15</text>'+
+   '<path class="arr" d="M310 160L310 100"/><text x="322" y="135">+ 9 13/15</text>'+
+   Object.keys(nodes).map(function(k){var n=nodes[k];return '<circle class="node" id="n'+k+'" cx="'+n.x+'" cy="'+n.y+'" r="32"/><text id="t'+k+'" x="'+n.x+'" y="'+(n.y+6)+'" text-anchor="middle" fill="#D93A1F">'+k+'</text>'}).join('');
+  var q=$('puzq');q.innerHTML='<h3 style="font-size:1.4rem;margin-bottom:6px">Попълни схемата</h3>';var done=0;
+  [['a','a = 2 1/3 + 7 1/5'],['b','b = 2 1/3 + 4 1/3'],['c','c = a + 14/15'],['d','d = b + 9 13/15']].forEach(function(p){var r=document.createElement('div');r.className='row';r.innerHTML=exM(p[1]+' =');
+    r.appendChild(checker(nodes[p[0]].v,true,function(){var n=nodes[p[0]],w=Math.floor(n.v.n/n.v.d),rr=n.v.n%n.v.d;$('n'+p[0]).classList.add('ok');$('t'+p[0]).textContent=w+(rr?' '+rr+'/'+n.v.d:'');$('t'+p[0]).setAttribute('fill','#231A14');
+      if(++done===4){sum.hidden=false}}));q.appendChild(r)});
+  var sum=document.createElement('div');sum.hidden=true;sum.className='row';sum.innerHTML=exM('c + d =');var yr=document.createElement('div');
+  sum.appendChild(numIn(27,function(){yr.className='year';yr.innerHTML='1950 + 27 =<b>1977</b>През 1977 г. е премиерата на първия филм „Междузвездни войни“.';slide(yr);deliver('z6')}));q.appendChild(sum);q.appendChild(yr)})();
+
+/* ================= №10 bus ================= */
+(function(){var Wk=M(3,7,10),Bs=add(Wk,M(8,4,5)),Tot=add(Wk,Bs);$('z10w').innerHTML=Hm(Wk);$('z10b').innerHTML=Hm(M(8,4,5));
+  var q=$('busq');q.innerHTML='<h3 style="font-size:1.4rem;margin-bottom:6px">Пресметни</h3>';
+  var r1=document.createElement('div');r1.className='row';r1.innerHTML='<span>С автобус:</span>'+exM('3 7/10 + 8 4/5 =');var r2=document.createElement('div');r2.className='row';r2.hidden=true;r2.innerHTML='<span>Общо:</span>'+exM('3 7/10 + 12 1/2 =');
+  function grow(el,v,txt){el.innerHTML=txt;if(FX)G.to(el,{width:(v/17*100)+'%',duration:.8,ease:'power3.out'});else el.style.width=(v/17*100)+'%'}
+  grow($('rw'),Wk.n/Wk.d,Hm(Wk)+' km');
+  r1.appendChild(checker(Bs,true,function(){r2.hidden=false;grow($('rb'),Bs.n/Bs.d,Hm(Bs)+' km')}));
+  r2.appendChild(checker(Tot,true,function(){var p=document.createElement('p');p.className='fb ok';p.innerHTML='Туристите са изминали общо '+Hm(Tot)+' km.';q.appendChild(p);slide(p);deliver('z10')}));
+  q.appendChild(r1);q.appendChild(r2)})();
+
+/* ================= №13 ================= */
+(function(){var base=add(M(3,63,76),M(1,7,19)),AV=[M(2,17,19),M(1,5,38),M(1,5,19),M(2,33,38)],mn=AV.reduce(function(a,b){return a.n/a.d<b.n/b.d?a:b}),mx=AV.reduce(function(a,b){return a.n/a.d>b.n/b.d?a:b});
+  $('z13e').innerHTML=exM('3 63/76 + 1 7/19 + a').replace('class="ex"','class="ex" style="font-size:1em"');
+  var q=$('z13q');q.innerHTML='<p style="margin:0 0 4px;font-weight:800">1. Сборът е най-малък, когато a е най-малко. Кое е най-малкото a?</p>';var step=0;
+  var av=document.createElement('div');av.className='avals';AV.forEach(function(v){var b=document.createElement('button');b.type='button';b.innerHTML=Hm(v);
+    b.addEventListener('click',function(){if(step===0){if(eq(v,mn)){b.classList.add('ok');step=1;p2.hidden=false;slide(p2)}else{b.classList.add('no');shake(b)}}
+      else if(step===1){if(eq(v,mx)){b.classList.add('ok');step=2;p3.hidden=false;slide(p3)}else if(!eq(v,mn)){b.classList.add('no');shake(b)}}});av.appendChild(b)});q.appendChild(av);
+  var p2=document.createElement('p');p2.hidden=true;p2.style.cssText='margin:6px 0;font-weight:800';p2.textContent='2. А кое a е най-голямо? Докосни го горе.';q.appendChild(p2);
+  var p3=document.createElement('div');p3.hidden=true;q.appendChild(p3);
+  p3.innerHTML='<p style="margin:10px 0 4px;color:var(--mute)">Първо 3 63/76 + 1 7/19 = 3 63/76 + 1 28/76 = 5 15/76.</p>'.replace(/(\d+) (\d+)\/(\d+)|(\d+)\/(\d+)/g,function(m){return exM(m).replace('class="ex"','class="ex" style="font-size:1em"')});
+  var done=0;var r1=document.createElement('div');r1.className='row';r1.innerHTML='<b>Най-малък:</b>'+exM('5 15/76 + 1 5/38 =');r1.appendChild(checker(add(base,mn),true,function(){if(++done===2)deliver('z13')}));
+  var r2=document.createElement('div');r2.className='row';r2.innerHTML='<b>Най-голям:</b>'+exM('5 15/76 + 2 17/19 =');r2.appendChild(checker(add(base,mx),true,function(){if(++done===2)deliver('z13')}));p3.appendChild(r1);p3.appendChild(r2)})();
+
+/* ================= creative: own order ================= */
+(function(){var MENU=[['Маргарита',1,1,2],['Салам',0,3,4],['Четири сирена',2,1,4],['Гъби',1,1,3],['Вегетарианска',0,2,3],['Морска',1,1,6],['Пеперони',2,1,2],['Бяла',1,3,4],['Мини',0,5,6]],sel=[];
+  var m=$('menu');MENU.forEach(function(it,i){var b=document.createElement('button');b.type='button';b.innerHTML=pizzaSVG(it[2],it[3],40)+'<span>'+Hm(M(it[1],it[2],it[3]))+'<small>'+it[0]+'</small></span>';b.setAttribute('aria-label',it[0]);b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){var k=sel.indexOf(i);if(k<0)sel.push(i);else sel.splice(k,1);b.classList.toggle('on',k<0);b.setAttribute('aria-pressed',k<0);render()});m.appendChild(b)});
+  function render(){var fb=$('ownfb');if(!sel.length){$('ownsum').innerHTML='';$('ownviz').innerHTML='';fb.className='fb';fb.textContent='Избери от менюто.';return}
+    var tot=sel.reduce(function(s,i){var it=MENU[i];return add(s,M(it[1],it[2],it[3]))},F(0,1));
+    $('ownsum').innerHTML=exM(sel.map(function(i){var it=MENU[i];return ms(it[1],it[2],it[3])}).join(' + ')+' =').replace('</span>','')+Hm(tot)+'</span>';$('ownviz').innerHTML=vizMixed(tot,46);
+    if(tot.d===1&&sel.length>=3){fb.className='fb ok';fb.innerHTML='Точно '+tot.n+' цели пици, без излишно парче! Браво, готвачо.';deliver('own')}
+    else if(tot.d===1){fb.className='fb';fb.textContent='Цели пици, но избери поне 3 неща.'}
+    else{var r=tot.n%tot.d;fb.className='fb';fb.innerHTML='Остават '+Hr(r,tot.d)+' пица. Трябват още '+Hr(tot.d-r,tot.d)+' до цяла.'}}
+  $('ownclr').addEventListener('click',function(){sel=[];$$('#menu button').forEach(function(b){b.classList.remove('on');b.setAttribute('aria-pressed','false')});render()})})();
+
+/* ================= quiz ================= */
+var Q=[
+ ['Колко е 2 1/5 + 1 2/5?',['3 3/5','3 3/10','1 1/5','4'],'Целите: 2 + 1 = 3. Дробните: 1/5 + 2/5 = 3/5.'],
+ ['Как се записва 2 1/5 като неправилна дроб?',['11/5','7/5','21/5','3/5'],'2 цели = 10/5, плюс 1/5 прави 11/5.'],
+ ['Колко е 9 1/2 + 8 2/3?',['18 1/6','17 7/6','17 3/5','18 3/5'],'17 + 7/6 = 17 + 1 1/6 = 18 1/6.'],
+ ['Дробните части дават 7/6. Какво правим?',['Записваме 7/6 = 1 1/6 и прибавяме 1 към целите','Оставяме 7/6 така','Махаме 1/6','Делим на 6'],'Неправилната дроб я записваме като смесено число и пренасяме цялото.'],
+ ['Колко е 10 7/90 + 5?',['15 7/90','10 12/90','15 12/90','5 7/90'],'5 е цяло число: събираме го с 10.'],
+ ['Колко е 4 2/3 + 8/9?',['5 5/9','4 10/9','4 10/12','12 2/3'],'2/3 + 8/9 = 6/9 + 8/9 = 14/9 = 1 5/9, после 4 + 1 5/9.'],
+ ['Кое от тези числа е смесено?',['3 3/5','18/5','3/5','3'],'Смесеното число има цяла и дробна част.'],
+ ['Колко е 7/9 + 8 8/37 + 2/9?',['9 8/37','8 17/55','9 10/46','8 8/37'],'7/9 + 2/9 = 1, затова сборът е 9 8/37.']];
+var qi=0,qs=0,qres=[],qo=shuffle(Q);
+function qbar(){$('qbar').innerHTML=Q.map(function(_,i){return '<i class="'+(i<qres.length?(qres[i]?'d':'r'):'')+'"></i>'}).join('')}
+function exQ(s){return exM(s).replace('class="ex"','class="ex" style="font-size:1em"')}
+function qrender(){var c=$('qcard');qbar();
+  if(qi>=Q.length){c.innerHTML='<div class="qend"><div class="qn">Резултат</div><div class="big">'+qs+'/'+Q.length+'</div><p>'+(qs>=6?'Издържа! Вече си главен готвач.':'Почти! Разгледай пак поръчките и опитай отново.')+'</p><button class="btn" type="button" id="qa">Нов изпит</button></div>';
+    if(qs>=6)deliver('quiz');$('qa').addEventListener('click',function(){qi=0;qs=0;qres=[];qo=shuffle(Q);qrender()});return}
+  var q=qo[qi],opts=shuffle(q[1].map(function(t,i){return {t:t,ok:i===0}}));
+  c.innerHTML='<div class="qn">Въпрос '+(qi+1)+' от '+Q.length+'</div><h3>'+exQ(q[0])+'</h3><div class="qo"></div><div class="qnext" hidden><p></p><button class="btn" type="button">Напред</button></div>';
+  var box=c.querySelector('.qo');
+  opts.forEach(function(o,i){var b=document.createElement('button');b.type='button';b.innerHTML='<span class="k">'+'АБВГ'[i]+'</span>'+exQ(o.t);
+    b.addEventListener('click',function(){$$('button',box).forEach(function(x,j){x.disabled=true;if(opts[j].ok)x.classList.add('ok')});if(o.ok){qs++;slide(b)}else{b.classList.add('no');shake(b)}qres.push(o.ok);qbar();
+      var nx=c.querySelector('.qnext');nx.hidden=false;nx.querySelector('p').innerHTML=(o.ok?'<b>Вярно.</b> ':'<b>Не съвсем.</b> ')+exQ(q[2]);var nb=nx.querySelector('button');nb.addEventListener('click',function(){qi++;qrender()});nb.focus({preventScroll:true})});box.appendChild(b)})}
+qrender();
+
+/* ================= motion ================= */
+if(!FX)return;
+G.registerPlugin(ScrollTrigger);
+if(window.Lenis){var lenis=new Lenis({autoRaf:false,lerp:.1});lenis.on('scroll',ScrollTrigger.update);G.ticker.add(function(t){lenis.raf(t*1000)});G.ticker.lagSmoothing(0)}
+G.from('.hero .sign',{y:-30,rotate:-10,opacity:0,duration:.6,ease:'back.out(2)'});
+G.from('.hero h1 span',{y:30,opacity:0,stagger:.12,duration:.7,ease:'power3.out',delay:.1});
+G.from('.hero .intro,.hero .ticket,.hero .hrule',{y:18,opacity:0,stagger:.08,duration:.6,ease:'power3.out',delay:.3});
+G.from('#stage',{y:30,opacity:0,duration:.8,ease:'power3.out',delay:.15});
+/* each order's stamp lands like a rubber stamp */
+$$('.sec').forEach(function(s){var st=s.querySelector('.stamp');if(st)G.from(st,{scale:2.2,opacity:0,rotate:-30,duration:.5,ease:'back.out(1.8)',scrollTrigger:{trigger:s,start:'top 78%',once:true}})});
+G.from('#menu button',{y:20,opacity:0,stagger:.05,duration:.4,ease:'power3.out',scrollTrigger:{trigger:'#menu',start:'top 85%',once:true}});
+G.from('#stack i',{y:-30,opacity:0,stagger:.06,duration:.4,ease:'bounce.out',scrollTrigger:{trigger:'#stack',start:'top 92%',once:true}});
+addEventListener('load',function(){ScrollTrigger.refresh()});
+})();
+</script>
+</body>
+</html>
