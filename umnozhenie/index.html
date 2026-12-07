@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Умножение на обикновени дроби · Учене с Алекс и тати</title>
+<meta name="description" content="Урок 50 по математика, 5. клас: умножение на обикновени дроби на тестовата писта на роботколата, с 3D писта и игри.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2325282D'/%3E%3Crect x='8' y='29' width='12' height='6' fill='%23fff'/%3E%3Crect x='26' y='29' width='12' height='6' fill='%23FFC21A'/%3E%3Crect x='44' y='29' width='12' height='6' fill='%23FFC21A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&family=JetBrains+Mono:wght@700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css">
+<style>
+:root{
+  --conc:#EEEDE8;--conc2:#E2E0D8;--asph:#25282D;--asph2:#33373D;--ink:#17191C;--mute:#555B63;--line:#CFCCC2;
+  --yel:#FFC21A;--yel-d:#D99E00;--yel-l:#FFE9A8;--paper:#FFFFFF;--ok:#1E7B3A;--ok-l:#E2F1E5;--no:#C0261B;--no-l:#FBE4E1;
+  --road:"Overpass","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;background:var(--conc)}
+body{margin:0;color:var(--ink);font:400 clamp(1rem,.96rem + .25vw,1.14rem)/1.6 var(--road);overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px);
+  background:var(--conc) radial-gradient(rgba(23,25,28,.07) 1px,transparent 1.4px) 0 0/7px 7px}
+::selection{background:var(--yel);color:var(--ink)}
+input{caret-color:var(--ink)}
+h1,h2,h3{font-family:var(--road);margin:0;line-height:1.05;text-wrap:balance}
+h2{font-weight:900;letter-spacing:-.015em}
+h3{font-weight:800}
+p{text-wrap:pretty}
+b{font-weight:800}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:6px}
+.dark :focus-visible{outline-color:#fff}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+
+/* numbers */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .08em;font-variant-numeric:tabular-nums lining-nums;font-weight:800}
+.fr>i{font-style:normal;padding:0 .15em}
+.fr>i:first-child{border-bottom:.09em solid currentColor;padding-bottom:.08em}
+.fr>i:last-child{padding-top:.1em}
+.wh{font-weight:800;margin:0 .06em;font-variant-numeric:tabular-nums}
+.mx{display:inline-flex;align-items:center;gap:.04em;white-space:nowrap}
+.mx>b{font-size:1.12em}
+.ex{font-size:1.2em;font-weight:800;display:inline-flex;align-items:center;flex-wrap:wrap;gap:.08em .2em}
+.ex .op{font-weight:900;color:#9A6B00;padding:0 .05em}
+.dark .ex .op{color:var(--yel)}
+.dark .plate .ex .op,.dark .steps .ex .op{color:#9A6B00}
+.fr .op{padding:0}
+.inl .ex,.ex.s{font-size:1em}
+
+/* inputs */
+.ni{width:2.6em;height:1.8em;text-align:center;font:800 1em var(--road);border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);padding:0;transition:background .2s,border-color .2s}
+.ni:focus{outline:none;box-shadow:0 0 0 4px rgba(255,194,26,.6)}
+.ni.ok{background:var(--ok-l);border-color:var(--ok);color:var(--ok)}
+.ni.no{background:var(--no-l);border-color:var(--no)}
+.ni.w{width:2.3em;height:2.3em;font-size:1.12em}
+.fin{display:inline-flex;flex-direction:column;align-items:center;gap:4px;vertical-align:middle;margin:0 .1em}
+.fin hr{width:100%;border:0;border-top:.13em solid currentColor;margin:0}
+.mix{display:inline-flex;align-items:center;gap:5px;vertical-align:middle}
+.chk{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.fb{margin:0;font-weight:800;min-height:1.5em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.dark .plate .fb.ok{color:var(--ok)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 22px;border:2px solid var(--ink);border-radius:999px;background:var(--yel);color:var(--ink);font:800 1.05rem var(--road);letter-spacing:.01em;
+  box-shadow:0 8px 16px -8px rgba(23,25,28,.55);transition:transform .15s var(--ease),box-shadow .15s}
+@media (hover:hover){.btn:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 12px 20px -8px rgba(23,25,28,.55)}}
+.btn:active{transform:translateY(2px);box-shadow:0 3px 8px -4px rgba(23,25,28,.55)}
+.btn.w{background:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.sm{min-height:42px;padding:6px 16px;font-size:.95rem}
+.btn svg{flex:none}
+.hintb{border:0;background:none;color:inherit;font-weight:800;text-decoration:underline;text-decoration-color:var(--yel-d);text-decoration-thickness:3px;text-underline-offset:5px;font-size:.92rem;padding:6px 0}
+
+/* sign plates: the card of this world */
+.plate{position:relative;background:var(--paper);color:var(--ink);border-radius:12px;padding:22px;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 6.5px var(--ink),0 18px 30px -20px rgba(10,12,14,.6)}
+.plate h3{font-size:1.4rem;margin-bottom:8px}
+.plate .sub{margin:0 0 10px;color:var(--mute)}
+
+/* sections: asphalt with yellow edge lines, concrete between */
+.sec{padding-block:clamp(56px,7vw,100px);position:relative}
+.dark{background:var(--asph);color:#F3F2EE;background-image:linear-gradient(var(--yel),var(--yel)),linear-gradient(var(--yel),var(--yel)),radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.5px);
+  background-size:100% 5px,100% 5px,6px 6px;background-position:0 14px,0 calc(100% - 14px),0 0;background-repeat:no-repeat,no-repeat,repeat}
+.dark .shead p{color:#C9CBC6}
+.shead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 22px;align-items:center;margin-bottom:clamp(22px,3vw,34px)}
+.post{display:flex;flex-direction:column;align-items:center}
+.post b{display:grid;place-items:center;min-width:clamp(64px,7vw,84px);height:clamp(64px,7vw,84px);padding:0 8px;background:#fff;color:var(--ink);border-radius:8px;font:900 clamp(1.7rem,1.2rem + 1.4vw,2.5rem)/1 var(--road);box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5.5px var(--ink),0 10px 18px -10px rgba(0,0,0,.5)}
+.post b.sm{font-size:clamp(.95rem,.8rem + .5vw,1.2rem)}
+.post i{display:block;width:8px;height:22px;background:linear-gradient(90deg,#9A9C9E,#C9CBCC 50%,#8E9092)}
+.shead h2{font-size:clamp(2rem,1.3rem + 3vw,3.7rem)}
+.shead p{grid-column:2;margin:4px 0 0;color:var(--mute);max-width:64ch}
+@media (max-width:560px){.shead{grid-template-columns:1fr}.shead p{grid-column:1}.post{align-items:flex-start}.post i{margin-left:28px}}
+
+/* top bar: the progress road */
+.bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;background:var(--ink);color:#F3F2EE;
+  padding:8px max(16px,4vw,env(safe-area-inset-right,0px)) 8px max(16px,4vw,env(safe-area-inset-left,0px));padding-top:calc(8px + env(safe-area-inset-top,0px))}
+.bar a{color:#F3F2EE;text-decoration:none;font-weight:800;font-size:.92rem;white-space:nowrap}
+@media (hover:hover){.bar a:hover{text-decoration:underline;text-decoration-color:var(--yel);text-underline-offset:4px}}
+.trk{position:relative;flex:1;max-width:520px;margin-left:auto;height:26px;border-radius:5px;background:var(--asph2)}
+.trk .pts{position:absolute;left:12px;right:12px;top:50%;height:4px;margin-top:-2px;display:flex;justify-content:space-between}
+.trk .pts i{width:12px;height:4px;border-radius:1px;background:rgba(255,255,255,.35)}
+.trk .pts i.on{background:var(--yel)}
+.trk .cr{position:absolute;top:2px;left:0;transition:left .7s var(--ease)}
+.bar .cnt{font:700 .85rem var(--mono);white-space:nowrap;min-width:3.6em;text-align:right}
+@media (max-width:600px){.trk .pts i{width:6px}}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);opacity:0;visibility:hidden;z-index:60;background:var(--yel);color:var(--ink);
+  font-weight:800;padding:12px 20px;border-radius:10px;border:2.5px solid var(--ink);max-width:calc(100% - 32px);text-align:center;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);transition:transform .45s var(--ease),opacity .3s,visibility 0s .45s}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .45s var(--ease),opacity .3s}
+
+/* HERO */
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto;gap:20px clamp(20px,3vw,44px);padding-block:clamp(22px,4vw,56px) clamp(36px,5vw,64px)}
+.htxt{grid-column:1;grid-row:1;align-self:end}.hinfo{grid-column:1;grid-row:2;align-self:start}.stage{grid-column:2;grid-row:1/3;align-self:center}
+@media (max-width:900px){.hgrid{grid-template-columns:1fr;grid-template-rows:none}.htxt,.hinfo,.stage{grid-column:auto;grid-row:auto}}
+.sign{position:relative;container-type:inline-size;background:var(--asph);color:#fff;border-radius:16px;padding:clamp(18px,3vw,28px) clamp(18px,3vw,30px) clamp(22px,3vw,30px);box-shadow:inset 0 0 0 5px var(--asph),inset 0 0 0 8px #fff,0 22px 40px -24px rgba(0,0,0,.7)}
+.sign .to{display:flex;align-items:center;gap:10px;font-weight:800;font-size:clamp(.95rem,.85rem + .4vw,1.15rem);color:#E8E8E4;margin-bottom:10px}
+.sign h1{font-weight:900;font-size:11vw;font-size:min(4.9rem,14cqi);line-height:.98;letter-spacing:-.02em}
+.sign h1 span{display:block;width:max-content}
+.sign h1 .c2{color:var(--yel)}
+.hinfo .intro{color:var(--mute);max-width:44ch;margin:0 0 18px;font-size:1.06em}
+.odoT{display:inline-block;padding:16px 20px}
+.odoT .k{font-weight:800;color:var(--mute);font-size:.95rem}
+#hres{font-size:1.3rem;margin-top:6px}
+.hrule{margin:20px 0 0;max-width:44ch;min-height:3.2em}
+.hrule b{background:var(--yel-l);padding:0 .2em;border-radius:3px}
+.stage{position:relative;height:clamp(360px,48vw,580px);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#DCE6EC 0%,#EEF1F0 55%,#E6E3DA 100%);box-shadow:0 24px 44px -26px rgba(10,12,14,.65)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.stage .hint{position:absolute;left:14px;top:14px;font-weight:800;font-size:.85rem;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;pointer-events:none;max-width:calc(100% - 180px)}
+.odo{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;border-radius:10px;padding:8px 12px;text-align:right;pointer-events:none}
+.odo small{display:block;font-size:.72rem;font-weight:800;color:#C9CBC6}
+.odo b{font:700 1.5rem/1 var(--mono);color:var(--yel)}
+.odo span{font:700 .9rem var(--mono)}
+.stage .ctl{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end;pointer-events:none}
+.stage .ctl>*{pointer-events:auto}
+.mins{display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:#fff;border:2px solid var(--ink)}
+.mins>span{font-weight:800;font-size:.85rem;padding:0 6px 0 8px}
+.mins button{width:40px;height:40px;border:0;border-radius:50%;background:none;font:800 1.05rem var(--road)}
+.mins button[aria-pressed="true"]{background:var(--ink);color:var(--yel)}
+.plabel{position:absolute;left:0;top:0;transform:translate(-50%,-100%);background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:2px 8px;font-weight:800;font-size:.85rem;pointer-events:none;white-space:nowrap}
+.plabel.f{background:var(--yel);transform:translate(-50%,8px)}
+.hs{position:absolute;left:0;top:0;width:30px;height:30px;padding:0;border-radius:50%;border:2.5px solid #fff;background:var(--ink);color:#fff;font:800 .85rem var(--road);display:grid;place-items:center;transform:translate(-50%,-50%);z-index:2;box-shadow:0 4px 10px -3px rgba(0,0,0,.5)}
+.hs.seen{background:var(--mute)}
+.tip{position:absolute;z-index:3;left:14px;right:14px;top:62px;background:#fff;border:2.5px solid var(--ink);border-radius:10px;padding:12px 42px 12px 14px;font-size:.95rem;box-shadow:0 12px 24px -12px rgba(0,0,0,.5)}
+.tip button{position:absolute;right:4px;top:2px;border:0;background:none;padding:6px 10px;line-height:0}
+.nogl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-weight:800}
+@media (max-width:560px){.mins button{width:34px;height:34px}.mins>span{display:none}.stage .ctl .btn{min-height:46px;padding:8px 14px}.stage .hint{max-width:calc(100% - 150px)}}
+
+/* layout helpers */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}
+.rows>.row{padding:10px 0;margin:0;border-top:2px dashed var(--line)}
+.rows>.row:first-child{border-top:0}
+.lb{font-weight:900;color:var(--yel-d);min-width:1.4em}
+.rule{margin-top:24px;padding:20px 22px;border-radius:12px;background:var(--yel);color:var(--ink);display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;box-shadow:0 16px 30px -20px rgba(0,0,0,.6)}
+.rule p{margin:0;font-weight:600}
+.rule .big{font-size:1.5rem}
+@media (max-width:620px){.rule{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips button{min-width:48px;min-height:46px;padding:4px 12px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:8px;font-weight:800}
+.chips button[aria-current="true"]{background:var(--ink);color:var(--yel);border-color:var(--ink)}
+.dark .chips button[aria-current="true"]{background:var(--yel);color:var(--ink)}
+.chips button.dn::after{content:"";display:inline-block;width:5px;height:10px;margin-left:8px;border:solid var(--ok);border-width:0 3px 3px 0;transform:rotate(45deg) translateY(-2px)}
+.chips button[aria-current="true"].dn::after{border-color:currentColor}
+.warn{display:flex;align-items:center;gap:16px;font-weight:800;font-size:1.08rem}
+.warn svg{flex:none}
+
+/* №1 ice cream */
+.kgbar{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;padding:6px;border-radius:8px;background:var(--conc2);margin:12px 0 6px}
+.kgbar i{height:34px;border-radius:2px;background:#fff}
+.kgbar i.on{background:var(--yel)}
+.kgbar i.on.b2{background:#F2A900}.kgbar i.on.b3{background:#FFD866}
+.kgcap{display:flex;justify-content:space-between;font-weight:800;font-size:.85rem;color:var(--mute)}
+.boxes{display:flex;gap:10px;margin:8px 0 2px;min-height:58px;align-items:flex-end}
+.boxes svg{display:block}
+
+/* №2 parking */
+.park{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:48px 28px;align-items:start;padding-bottom:30px}
+@media (max-width:620px){.park{grid-template-columns:1fr}}
+.lot{position:relative;width:min(100%,330px);margin:0 0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);aspect-ratio:1;gap:3px;padding:3px;background:#fff;border:3px solid var(--ink);border-radius:4px}
+.grid i{background:var(--asph2);border-radius:1px;transition:background .25s}
+.grid i.on{background:var(--yel)}
+.lot .wl,.lot .hl{position:absolute;font-weight:800}
+.lot .wl{left:0;right:0;bottom:-34px;text-align:center}
+.lot .hl{left:-34px;top:0;bottom:0;display:flex;align-items:center}
+.step{display:flex;align-items:center;gap:10px;margin:10px 0}
+.step>span{min-width:6.5em;font-weight:800}
+.step button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff;font:900 1.3rem var(--road);line-height:1}
+.step output{min-width:3em;text-align:center;font-size:1.15em}
+.live{margin:8px 0 0;font-size:1.05rem}
+
+/* №3 cancel game */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:10px;background:#fff;color:var(--ink);box-shadow:0 8px 16px -12px rgba(0,0,0,.5)}
+.steps .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--yel);border:2px solid var(--ink);font-weight:900;font-size:.9rem}
+.steps small{display:block;color:var(--mute);font-size:.9rem;margin-top:2px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;margin-bottom:12px;border-radius:26px;background:#fff;border:2px solid var(--ink)}
+.seg button{white-space:nowrap;border:0;background:none;border-radius:999px;padding:8px 14px;font:800 .95rem var(--road);min-height:42px;color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--yel)}
+.cx{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:1.35rem;margin:6px 0 10px}
+.cxf{display:inline-flex;flex-direction:column;align-items:center;gap:18px}
+.cxf hr{width:100%;border:0;border-top:3px solid currentColor;margin:0}
+.cxn{position:relative;min-width:2.4em;min-height:1.9em;padding:2px 8px;border:2px solid var(--ink);border-radius:8px;background:#fff;font:800 1em var(--road);color:var(--ink)}
+.cxn.sel{background:var(--yel)}
+.cxn s{position:absolute;left:50%;top:-1.15em;transform:translateX(-50%);font-size:.6em;color:var(--mute);text-decoration-thickness:2px;text-decoration-color:var(--no)}
+.cxn.cut{border-style:dashed}
+.cxn.d s{top:auto;bottom:-1.15em}
+.cx{margin-top:18px}
+.cxop{font-weight:900;color:var(--yel-d)}
+
+/* strips: a stretch of road with km signs */
+.strip{position:relative;margin:14px 0 6px;padding:0 26px;height:74px;border-radius:10px;background:var(--asph)}
+.strip .in{position:absolute;left:26px;right:26px;top:0;bottom:0}
+.strip .lane{position:absolute;left:-26px;right:-26px;top:34px;height:4px;background:repeating-linear-gradient(90deg,#fff 0 14px,transparent 14px 26px)}
+.strip .kp{position:absolute;bottom:4px;transform:translateX(-50%);font:700 .72rem var(--road);color:#E8E8E4;white-space:nowrap}
+.strip .kp i{display:block;width:2px;height:10px;margin:0 auto 1px;background:var(--yel)}
+.strip .cr{position:absolute;top:24px;left:0;margin-left:-20px}
+.strip .goal{position:absolute;top:4px;margin-left:-12px}
+.loop{position:relative;margin:18px auto 14px;border:4px solid var(--ink);border-radius:4px;background:repeating-linear-gradient(45deg,var(--conc) 0 8px,var(--conc2) 8px 16px)}
+.loop .cr{position:absolute;left:0;top:0;margin:-11px 0 0 -20px}
+.loop .sl{position:absolute;font-weight:800;font-size:.9rem;background:#fff;padding:0 6px;border-radius:4px}
+
+/* №8 gearbox */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:1.05rem}
+.gear{display:inline-flex;align-items:center;gap:2px;padding:2px 10px;border-radius:999px;background:var(--ink);color:var(--yel);font-weight:800;font-size:.95rem}
+.gear .fr{font-size:.9em}
+
+/* №11 race */
+.race .strip{height:62px}
+.race .strip .lane{top:28px}
+.race .strip .cr{top:18px}
+.race .lname{font-weight:900;margin:12px 0 -6px}
+.rel{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+
+/* own route */
+.cards{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.cards button{min-height:56px;min-width:70px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);font-size:1.05rem;transition:transform .15s var(--ease)}
+@media (hover:hover){.cards button:hover{transform:translateY(-2px)}}
+.cards button[aria-pressed="true"]{background:var(--yel)}
+.cards button small{display:block;font-size:.72rem;font-weight:800;color:var(--mute)}
+.found{display:flex;gap:6px;margin-top:8px}
+.found i{width:30px;height:12px;border-radius:3px;background:var(--conc2);border:2px solid var(--ink)}
+.found i.on{background:var(--yel)}
+
+/* quiz */
+.quiz{max-width:820px}
+.qbar{display:flex;gap:4px;margin-bottom:14px}
+.qbar i{flex:1;height:10px;border-radius:2px;background:rgba(255,255,255,.22)}
+.qbar i.d{background:#4CC36E}.qbar i.r{background:#F06A5D}
+.qn{font-weight:800;color:#C9CBC6}
+.qcard h3{font:800 clamp(1.3rem,1.05rem + 1.2vw,1.9rem)/1.25 var(--road);margin:8px 0 16px}
+.qo{display:grid;gap:10px}
+.qo button{display:flex;align-items:center;gap:14px;text-align:left;min-height:58px;padding:10px 14px;border:0;border-radius:10px;background:#fff;color:var(--ink);font-size:1.02em;font-weight:600;transition:transform .15s var(--ease)}
+@media (hover:hover){.qo button:not(:disabled):hover{transform:translateY(-2px)}}
+.qo button .k{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--yel);border:2px solid var(--ink);font-weight:900;font-size:.9rem}
+.qo button.ok{box-shadow:inset 0 0 0 3px var(--ok);background:var(--ok-l)}.qo button.no{box-shadow:inset 0 0 0 3px var(--no);background:var(--no-l)}
+.qo button:disabled{cursor:default}
+.qnext{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:14px}
+.qnext p{margin:0;flex:1 1 280px}
+.qend{text-align:center}.qend .big{font:900 clamp(3.4rem,2.6rem + 4vw,6rem)/1 var(--road);color:var(--yel)}
+
+.rem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:900px){.rem{grid-template-columns:1fr}}
+.rem .plate p{margin:8px 0 0;color:var(--mute)}
+.rem .rh{display:grid;gap:10px;justify-items:start}
+footer{padding-block:clamp(56px,7vw,96px);text-align:center}
+footer h2{font-size:clamp(2rem,1.3rem + 3.6vw,4rem)}
+.fend{max-width:760px;margin:26px auto 18px}
+footer p{color:#C9CBC6;margin:0}
+footer a{color:#fff;text-decoration-color:var(--yel);text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Контролни точки">
+  <a href="../">← Начало</a>
+  <div class="trk" id="trk" role="img" aria-label="Пистата: изминати контролни точки"><div class="pts" id="pts"></div><span class="cr" id="tcar"></span></div>
+  <span class="cnt" id="cnt">0/14</span>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<main>
+<header class="hero" id="top">
+ <div class="wrap hgrid">
+  <div class="htxt">
+   <div class="sign">
+    <div class="to"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M2 11h26M20 3l9 8-9 8" fill="none" stroke="#FFC21A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Урок 50 · тестова писта</div>
+    <h1><span>Умножение на</span><span class="c2">обикновени дроби</span></h1>
+   </div>
+  </div>
+  <div class="stage" id="stage" data-lenis-prevent>
+    <div class="hint" id="hhint">Избери минути и натисни „Тръгни“</div>
+    <div class="odo" aria-live="polite"><small>ИЗМИНАТО</small><b id="odo">0/10</b> <span>km</span></div>
+    <div class="nogl" id="nogl" hidden>3D пистата не можа да се зареди. Провери интернета и презареди страницата.</div>
+    <div class="ctl">
+      <div class="mins" role="group" aria-label="Минути"><span>мин</span><button type="button" data-m="1" aria-pressed="false">1</button><button type="button" data-m="2" aria-pressed="false">2</button><button type="button" data-m="3" aria-pressed="true">3</button><button type="button" data-m="4" aria-pressed="false">4</button><button type="button" data-m="5" aria-pressed="false">5</button></div>
+      <button class="btn" type="button" id="go">Тръгни</button>
+    </div>
+    <div class="tip" id="tip" hidden><button type="button" id="tipX" aria-label="Затвори"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="#17191C" stroke-width="2.5" stroke-linecap="round"/></svg></button><div id="tipT"></div></div>
+  </div>
+  <div class="hinfo">
+    <p class="intro">Роботколата изминава <span class="ex s" id="speed"></span> km за една минута. Всяко бяло тиренце на пътя е <span class="ex s" id="tenth"></span> km. Колко изминава за 3 минути? Умножи и провери на пистата.</p>
+    <div class="plate odoT"><div class="k" id="hk">Тестово каране: 3 минути</div><div id="hres"></div></div>
+    <p class="hrule" id="hrule">Избери колко минути да кара колата и натисни „Тръгни“.</p>
+  </div>
+ </div>
+</header>
+
+<section class="sec dark" id="z1">
+ <div class="wrap">
+  <div class="shead"><div class="post"><b>1</b><i></i></div><h2>Товарът: сладоледът на Петя</h2><p class="inl">Любимият сладолед на Петя се продава в картонени кутийки и във всяка има по <span class="ex s" id="z1k"></span> kg. Роботколата трябва да закара 3 кутийки. Колко килограма сладолед има в тях?</p></div>
+  <div class="two">
+    <div class="plate">
+      <h3>Натовари колата</h3>
+      <p class="sub">Лентата е 1 kg, разделен на 25 части. Всяка кутийка е 4 части.</p>
+      <div class="boxes" id="boxes"></div>
+      <div class="kgbar" id="kgbar"></div><div class="kgcap"><span>0 kg</span><span>1 kg</span></div>
+      <button class="btn" type="button" id="load" style="margin-top:14px">Натовари кутийка</button>
+      <div id="z1calc" hidden></div>
+    </div>
+    <div class="plate">
+      <h3>Числото по 0 и по 1</h3>
+      <p class="sub">Без нито една кутийка няма сладолед. С една кутийка има точно колкото в нея.</p>
+      <div class="rows" id="z1b"></div>
+    </div>
+  </div>
+  <div class="rule"><span class="big ex" id="r1"></span><p>Произведението на естествено число с дроб е дроб с числител, равен на произведението от естественото число и числителя на дробта, и знаменател, равен на знаменателя на дробта.</p></div>
+ </div>
+</section>
+
+<section class="sec" id="z2">
+ <div class="wrap">
+  <div class="shead"><div class="post"><b>2</b><i></i></div><h2>Паркингът от 1 dm²</h2><p>Квадрат със страна 1 dm е разделен на 20 еднакви правоъгълника с размери <span class="ex s">1/5</span> dm и <span class="ex s">1/4</span> dm. Отбележи правоъгълника с бутоните и намери лицето му.</p></div>
+  <div class="park">
+    <div class="lot"><div class="grid" id="grid" aria-hidden="true"></div><div class="wl" id="wl"></div><div class="hl" id="hl"></div></div>
+    <div class="plate" style="margin-top:4px">
+      <div class="chips" id="z2chips"></div>
+      <p style="margin:0 0 6px;font-weight:800" id="z2goal"></p>
+      <div class="step"><span>Ширина</span><button type="button" id="wm" aria-label="По-тясно">−</button><output id="wv"></output><button type="button" id="wp" aria-label="По-широко">+</button></div>
+      <div class="step"><span>Височина</span><button type="button" id="hm" aria-label="По-ниско">−</button><output id="hv"></output><button type="button" id="hp" aria-label="По-високо">+</button></div>
+      <p class="live" id="z2live"></p>
+      <div id="z2ans" class="row"></div>
+    </div>
+  </div>
+  <div class="rule" style="margin-top:56px"><span class="big ex" id="r2"></span><p>Произведението на две дроби е дроб с числител, равен на произведението от числителите, и знаменател, равен на произведението от знаменателите на тези дроби.</p></div>
+ </div>
+</section>
+
+<section class="sec dark" id="z3">
+ <div class="wrap">
+  <div class="shead"><div class="post"><b>3</b><i></i></div><h2>Сервизът: съкращавай преди да умножиш</h2><p>Пресметнете произведенията. Ако съкратиш числител с знаменател преди умножението, числата остават малки.</p></div>
+  <div class="two">
+    <div>
+      <div class="seg" id="z3seg"><button type="button" data-w="0" aria-pressed="true">а) начин 1</button><button type="button" data-w="1" aria-pressed="false">а) начин 2</button><button type="button" data-w="2" aria-pressed="false">д) начин 1</button><button type="button" data-w="3" aria-pressed="false">д) начин 2</button></div>
+      <ol class="steps" id="z3steps"></ol>
+      <button class="btn" type="button" id="z3next" style="margin-top:14px">Следваща стъпка</button>
+    </div>
+    <div class="plate">
+      <h3>Съкращавай на кръст</h3>
+      <p class="sub">Докосни числител и знаменател с общ делител: те се съкращават. После умножи.</p>
+      <div class="chips" id="cxchips"></div>
+      <div id="cx"></div>
+    </div>
+  </div>
+  <div class="plate" style="margin-top:22px"><h3>Пресметни и съкрати</h3><div class="rows" id="z3c"></div></div>
+ </div>
+</section>
+
+<section class="sec" id="z4">
+ <div class="wrap">
+  <div class="shead"><div class="post"><b>4</b><i></i></div><h2>Квадратни писти</h2><p>Намерете обиколката и лицето на квадрат със страна а) <span class="ex s">5/6</span> dm; б) <span class="ex s">7/8</span> m; в) <span class="ex s">21/20</span> cm. Когато намериш обиколката, колата я обикаля.</p></div>
+  <div class="two"><div class="plate"><div class="chips" id="z4chips"></div><div id="z4b"></div></div><div class="plate"><h3>Помни</h3><p style="margin:0">Обиколка на квадрат: <b>P = 4 · a</b>.<br>Лице на квадрат: <b>S = a · a</b>.<br>Ако отговорът е неправилна дроб, можеш да го запишеш и като смесено число.</p></div></div>
+ </div>
+</section>
+
+<section class="sec dark" id="z5">
+ <div class="wrap">
+  <div class="shead"><div class="post"><b>5</b><i></i></div><h2>Първо умножението</h2><p class="inl">Пресметнете <span class="ex s" id="z5e"></span> за m, равно на а) 28; б) <span class="ex s">4/5</span>; в) <span class="ex s">32/45</span>; г) <span class="ex s">72/25</span>.</p></div>
+  <div class="two">
+    <div class="plate"><div class="chips" id="z5chips"></div><div id="z5b"></div></div>
+    <div class="plate warn"><svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><rect x="14" y="14" width="56" height="56" rx="6" transform="rotate(45 42 42)" fill="#FFC21A" stroke="#17191C" stroke-width="4"/><path d="M42 26v22" stroke="#17191C" stroke-width="7" stroke-linecap="round"/><circle cx="42" cy="59" r="4.5" fill="#17191C"/></svg><span>Първо се извършва умножението! Събирането идва след него.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="z6">
+ <div class="wrap">
+  <div class="shead"><div class="post"><b>6</b><i></i></div><h2>Опитай сам</h2><p>Пресметнете.</p></div>
+  <div class="plate"><div class="rows" id="z6r"></div></div>
+ </div>
+</section>
+
+<section class="sec dark" id="z7">
+ <div class="wrap">
+  <div class="shead"><div class="post"><b>7</b><i></i></div><h2>Роботколата на писта</h2><p class="inl">Кола се движи със скорост <span class="ex s" id="z7v"></span> km/min. Колко километра ще измине за а) 15 min; б) 60 min; в) <span class="ex s">4/5</span> min; г) <span class="ex s">35/2</span> min; д) <span class="ex s">40/3</span> min?</p></div>
+  <div class="plate"><div class="chips" id="z7chips"></div><div id="z7b"></div><div id="z7strip"></div><p style="margin:6px 0 0;color:var(--mute)">Разстояние = скорост · време.</p></div>
+ </div>
+</section>
+
+<section class="sec" id="z8">
+ <div class="wrap">
+  <div class="shead"><div class="post"><b>8</b><i></i></div><h2>Скоростната кутия</h2><p class="inl">Запишете четири числа, първото от които е <span class="ex s">15/32</span>, а всяко следващо се получава, като предходното се умножи с а) 2; б) <span class="ex s">2/3</span>; в) <span class="ex s">1/5</span>; г) <span class="ex s">4/5</span>; д) <span class="ex s">2/5</span>.</p></div>
+  <div class="plate"><div class="chips" id="z8chips"></div><div id="z8b"></div></div>
+ </div>
+</section>
+
+<section class="sec dark" id="z9">
+ <div class="wrap">
+  <div class="shead"><div class="post"><b>9</b><i></i></div><h2>Смесено каране</h2><p>Пресметнете. Първо умножението, после събирането или изваждането.</p></div>
+  <div class="plate"><div class="rows" id="z9r"></div></div>
+ </div>
+</section>
+
+<section class="sec" id="z10">
+ <div class="wrap">
+  <div class="shead"><div class="post"><b>10</b><i></i></div><h2>Правоъгълната писта</h2><p class="inl">Намерете обиколката на правоъгълник с широчина <span class="ex s">3/20</span> dm и два пъти по-голяма дължина.</p></div>
+  <div class="two"><div class="plate" id="z10q"></div><div class="plate"><div class="loop" id="z10loop" style="width:min(100%,320px);aspect-ratio:2/1"></div></div></div>
+ </div>
+</section>
+
+<section class="sec dark" id="z11">
+ <div class="wrap">
+  <div class="shead"><div class="post"><b>11</b><i></i></div><h2>Състезание: a срещу b</h2><p class="inl">Сравнете числата a и b, ако <span class="ex s" id="z11a"></span> и <span class="ex s" id="z11b"></span>.</p></div>
+  <div class="two"><div class="plate" id="z11q"></div><div class="plate race"><h3>Финалът</h3><p class="lname">Кола a</p><div id="ra"></div><p class="lname">Кола b</p><div id="rb"></div></div></div>
+ </div>
+</section>
+
+<section class="sec" id="own">
+ <div class="wrap">
+  <div class="shead"><div class="post"><b class="sm">ТВОЙ</b><i></i></div><h2>Програмирай маршрута</h2><p>Творческа задача. Зарядната станция е точно на 6 km. Избери скорост и време, така че колата да спре точно при нея. Има четири начина.</p></div>
+  <div class="two">
+    <div class="plate"><h3>Скорост</h3><div class="cards" id="spd"></div><h3>Време</h3><div class="cards" id="tim"></div></div>
+    <div class="plate"><h3>Маршрутът</h3><div id="ownsum" style="min-height:2.6em"></div><div id="ownstrip"></div><p class="fb" id="ownfb">Избери скорост и време.</p><div class="found" id="found" aria-label="Намерени начини"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec dark" id="quiz">
+ <div class="wrap">
+  <div class="shead"><div class="post"><b class="sm">ИЗПИТ</b><i></i></div><h2>Изпит за шофьор-изпитател</h2><p>8 въпроса. С поне 6 верни отговора минаваш последната контролна точка.</p></div>
+  <div class="quiz"><div class="qbar" id="qbar"></div><div class="qcard" id="qcard"></div></div>
+ </div>
+</section>
+
+<section class="sec" id="rem">
+ <div class="wrap">
+  <div class="shead"><div class="post"><b>!</b><i></i></div><h2>Запомни</h2><p>Правилата от урока на три табели.</p></div>
+  <div class="rem">
+    <div class="plate"><h3 class="rh" id="m1"></h3><p>Числото умножаваме само с числителя. Знаменателят остава същият.</p></div>
+    <div class="plate"><h3 class="rh" id="m2"></h3><p>Числител по числител, знаменател по знаменател. Съкращавай преди да умножиш.</p></div>
+    <div class="plate"><h3 class="rh" id="m3"></h3><p>По 0 се получава 0, по 1 числото не се променя. В израз първо се извършва умножението.</p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="dark">
+ <div class="wrap">
+  <h2 id="fcount">Контролни точки: 0 от 14</h2>
+  <div class="fend" id="fend"></div>
+  <p>Учене с Алекс и тати · Математика, 5. клас · Урок 50, учебник стр. 89–90 · <a href="../">Начало</a></p>
+ </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var G=window.gsap||null,REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches,FX=!!G&&!REDUCE;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function shake(el){if(FX)G.to(el,{keyframes:{x:[0,-8,8,-5,5,0]},duration:.4,ease:'none'})}
+/* the page's one motion grammar: a correct answer pulls in like a car braking at its mark */
+function brake(el){if(FX&&el)G.fromTo(el,{x:-22,skewX:-8},{x:0,skewX:0,duration:.5,ease:'back.out(2.2)'})}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+
+/* ---------- numbers ---------- */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1}
+function F(n,d){d=d||1;var g=gcd(n,d);return {n:n/g,d:d/g}}
+function M(w,n,d){return F(w*d+n,d)}
+function mul(a,b){return F(a.n*b.n,a.d*b.d)}
+function add(a,b){return F(a.n*b.d+b.n*a.d,a.d*b.d)}
+function sub(a,b){return F(a.n*b.d-b.n*a.d,a.d*b.d)}
+function eq(a,b){return a.n*b.d===b.n*a.d}
+function val(f){return f.n/f.d}
+function Hr(n,d){return '<span class="fr"><i>'+n+'</i><i>'+d+'</i></span>'}
+function Hf(f){return f.d===1?'<b class="wh">'+f.n+'</b>':Hr(f.n,f.d)}
+function Hm(f){var w=Math.floor(f.n/f.d),r=f.n%f.d;if(r===0)return '<b class="wh">'+w+'</b>';if(w===0)return Hr(r,f.d);return '<span class="mx"><b>'+w+'</b>'+Hr(r,f.d)+'</span>'}
+function Hb(f){return f.d!==1&&f.n>f.d?Hf(f)+' <span class="op">=</span> '+Hm(f):Hf(f)}
+function fs(f){return f.d===1?String(f.n):f.n+'/'+f.d}
+/* "3 · {9·13}/{27} = 2 3/8" → stacked fractions, mixed numbers and coloured operators */
+function exM(s,small){return '<span class="ex'+(small?' s':'')+'">'+s.replace(/([+−=·])/g,'<span class="op">$1</span>')
+  .replace(/\{([^}]+)\}\/\{([^}]+)\}/g,function(_,n,d){return Hr(n,d)})
+  .replace(/(\d+) (\d+)\/(\d+)/g,function(_,w,n,d){return '<span class="mx"><b>'+w+'</b>'+Hr(n,d)+'</span>'})
+  .replace(/(\d+)\/(\d+)/g,function(_,n,d){return Hr(n,d)}).replace(/\b([a-d])\/([a-d])\b/g,function(_,n,d){return Hr(n,d)})+'</span>'}
+function fmt(t){return t.indexOf('<')>=0?t:t.replace(/(\d+) (\d+)\/(\d+)|(\d+)\/(\d+)/g,function(m){return exM(m,1)})}
+function once(fn){var d=false;return function(){if(!d){d=true;fn()}}}
+
+$$('span.ex.s').forEach(function(x){if(!x.children.length&&/\d\/\d/.test(x.textContent))x.outerHTML=exM(x.textContent,1)});
+
+/* ---------- drawn icons ---------- */
+var CAR='<svg width="40" height="22" viewBox="0 0 40 22" aria-hidden="true"><rect x="2" y="2" width="36" height="18" rx="7" fill="#fff" stroke="#17191C" stroke-width="2"/><rect x="2.5" y="9.5" width="35" height="3" fill="#FFC21A"/><rect x="22" y="5" width="8" height="12" rx="3" fill="#17191C"/><rect x="8" y="5.5" width="5" height="11" rx="2" fill="#555B63"/><circle cx="17.5" cy="11" r="3" fill="#FFC21A" stroke="#17191C" stroke-width="1.6"/></svg>';
+var PLUG='<svg width="24" height="30" viewBox="0 0 24 30" aria-hidden="true"><rect x="3" y="2" width="18" height="22" rx="3" fill="#FFC21A" stroke="#fff" stroke-width="2"/><path d="M13 6l-5 8h5l-2 7 6-9h-5z" fill="#17191C"/><rect x="10" y="24" width="4" height="5" fill="#fff"/></svg>';
+function boxSVG(){return '<svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M8 18l19-9 19 9v22l-19 9-19-9z" fill="#fff" stroke="#17191C" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 18l19 9 19-9M27 27v22" fill="none" stroke="#17191C" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 29c3-4 8-4 9 1-1 4-6 6-9 3z" fill="#FFC21A" stroke="#17191C" stroke-width="1.8"/></svg>'}
+
+/* ---------- checkpoints ---------- */
+var TIX=[['hero','Първото каране'],['z1','Сладоледът'],['z2','Паркингът'],['z3','Сервизът'],['z4','Квадратните писти'],['z5','Първо умножението'],['z6','Опитай сам'],['z7','Роботколата на писта'],['z8','Скоростната кутия'],['z9','Смесеното каране'],['z10','Правоъгълната писта'],['z11','Състезанието'],['own','Маршрутът'],['quiz','Изпита']];
+var KEY='umnozhenie-tochki',got={};try{got=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){got={}}
+TIX.forEach(function(t){var d=el('i');d.id='pt-'+t[0];d.title=t[1];if(got[t[0]])d.className='on';$('pts').appendChild(d)});
+$('tcar').innerHTML=CAR;
+$('fend').innerHTML='<div class="strip"><div class="in"><div class="lane"></div>'+TIX.map(function(t,i){return '<span class="kp" style="left:'+(i/(TIX.length-1)*100)+'%"><i></i>'+(i+1)+'</span>'}).join('')+'<span class="cr" id="fcar">'+CAR+'</span></div></div>';
+function count(){var n=TIX.filter(function(t){return got[t[0]]}).length;$('cnt').textContent=n+'/14';
+  $('fcount').textContent=n===14?'Пистата е мината цялата!':'Контролни точки: '+n+' от 14';
+  var p=n/14;$('tcar').style.left='calc('+(p*100)+'% - '+(p*40)+'px)';$('fcar').style.left=(n?(n-1)/(TIX.length-1)*100:0)+'%';return n}
+count();
+var tt;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},2800)}
+function deliver(id){if(got[id])return;got[id]=1;try{localStorage.setItem(KEY,JSON.stringify(got))}catch(e){}
+  var d=$('pt-'+id);d.className='on';if(FX)G.fromTo(d,{scaleY:3},{scaleY:1,duration:.5,ease:'back.out(3)'});
+  var n=count();toast(n===14?'Всички 14 контролни точки! Ти си главен изпитател.':'Контролна точка: '+TIX.filter(function(t){return t[0]===id})[0][1]+' ('+n+'/14)')}
+
+/* ---------- inputs ---------- */
+function numIn(ans,onOk){var i=document.createElement('input');i.className='ni';i.type='text';i.inputMode='numeric';i.autocomplete='off';i.setAttribute('aria-label','число');
+  i.addEventListener('input',function(){if(i.readOnly)return;i.value=i.value.replace(/\D/g,'').slice(0,5);var v=+i.value;i.classList.remove('no');
+    if(i.value!==''&&v===ans){i.classList.add('ok');i.readOnly=true;brake(i);if(onOk)onOk()}
+    else if(i.value.length>=String(ans).length){i.classList.add('no');shake(i)}});return i}
+function fracSlot(ans,d,onOk){var s=el('span','fin');s.appendChild(numIn(ans,onOk));s.insertAdjacentHTML('beforeend','<hr><b>'+d+'</b>');return s}
+function mixIn(){var w=el('span','mix','<input class="ni w" inputmode="numeric" autocomplete="off" aria-label="цяла част"><span class="fin"><input class="ni" inputmode="numeric" autocomplete="off" aria-label="числител"><hr><input class="ni" inputmode="numeric" autocomplete="off" aria-label="знаменател"></span>');
+  $$('input',w).forEach(function(i){i.addEventListener('input',function(){if(i.readOnly)return;i.value=i.value.replace(/\D/g,'').slice(0,6);$$('input',w).forEach(function(x){x.classList.remove('no')})})});return w}
+function readMix(w){var a=$$('input',w),v=a.map(function(x){return x.value});if(v[0]===''&&v[1]==='')return null;if(v[1]!==''&&v[2]==='')return 'd';if(v[1]===''&&v[2]!=='')return null;
+  var W=v[0]===''?0:+v[0],n=v[1]===''?0:+v[1],d=v[2]===''?1:+v[2];if(!d)return 'd';return {f:F(W*d+n,d),red:n===0||gcd(n,d)===1,over:W>0&&n>=d}}
+function markMix(w,ok){$$('input',w).forEach(function(x){x.classList.toggle('ok',ok);x.classList.toggle('no',!ok);if(ok)x.readOnly=true})}
+/* one answer box: whole part (optional) + fraction; strict wants the simplest form */
+function checker(ans,onOk,loose){var box=el('span','chk'),mi=mixIn();box.appendChild(mi);
+  var b=el('button','btn sm','Провери');b.type='button';box.appendChild(b);var fb=el('p','fb');box.appendChild(fb);
+  function go(){var r=readMix(mi);if(!r){fb.className='fb no';fb.textContent='Попълни отговора.';return}if(r==='d'){fb.className='fb no';fb.textContent='Попълни и знаменателя.';return}
+    if(eq(r.f,ans)){if(!loose&&(!r.red||r.over)){fb.className='fb no';fb.textContent=r.over?'Вярно, но дробната част е по-голяма от 1: извади цялото.':'Вярно, но съкрати дробта докрай.';return}
+      markMix(mi,true);b.hidden=true;fb.className='fb ok';fb.textContent='Вярно!';brake(mi);if(onOk)onOk()}
+    else{markMix(mi,false);shake(box);fb.className='fb no';fb.textContent='Не е вярно. Провери умножението.'}}
+  b.addEventListener('click',go);mi.addEventListener('keydown',function(e){if(e.key==='Enter')go()});return box}
+function hintBtn(host,text){var hb=el('button','hintb','Подсказка');hb.type='button';var p=el('p',null);p.style.cssText='margin:4px 0 0;flex-basis:100%;color:var(--mute)';
+  hb.addEventListener('click',function(){p.innerHTML=fmt(text);hb.hidden=true});host.appendChild(hb);host.appendChild(p)}
+/* list of {l,e,a,h} rows, each with its own answer box */
+function rowsList(host,list,onAll){var done=0;list.forEach(function(q){var r=el('div','row');r.innerHTML=(q.l?'<span class="lb">'+q.l+'</span>':'')+exM(q.e+' =');
+  r.appendChild(checker(q.a,function(){if(++done===list.length&&onAll)onAll()},q.loose));if(q.h)hintBtn(r,q.h);host.appendChild(r)})}
+/* chip-switched items inside one plate */
+function chipSet(chipHost,host,list,render,onAll){var cur=0,done={};
+  function draw(){chipHost.innerHTML='';list.forEach(function(it,i){var b=el('button',done[i]?'dn':'',it.l||String.fromCharCode(1072+i)+')');b.type='button';b.setAttribute('aria-current',i===cur);b.addEventListener('click',function(){cur=i;draw()});chipHost.appendChild(b)});
+    host.innerHTML='';render(list[cur],host,function(){done[cur]=1;chipHost.children[cur].classList.add('dn');if(Object.keys(done).length===list.length&&onAll)onAll()},cur);
+    if(FX){G.killTweensOf(host);G.fromTo(host,{opacity:0,y:12},{opacity:1,y:0,duration:.35,ease:'power3.out'})}}
+  draw();return {redraw:draw}}
+/* a stretch of road with km signs and the car */
+function Strip(host,max,step,goal){var h='<div class="strip"><div class="in"><div class="lane"></div>';for(var k=0;k<=max+1e-9;k+=step)h+='<span class="kp" style="left:'+(k/max*100)+'%"><i></i>'+(+k.toFixed(2))+' km</span>';
+  if(goal!=null)h+='<span class="goal" style="left:'+(goal/max*100)+'%">'+PLUG+'</span>';h+='<span class="cr">'+CAR+'</span></div></div>';host.innerHTML=h;var car=host.querySelector('.cr');
+  return {go:function(km){var p=Math.max(0,Math.min(km/max,1))*100;if(FX)G.to(car,{left:p+'%',duration:1.3,ease:'power2.inOut'});else car.style.left=p+'%'},at:function(km){car.style.left=Math.min(km/max,1)*100+'%'}}}
+function niceMax(v){if(v<=1)return [1,1];if(v<=10)return [Math.ceil(v),1];if(v<=20)return [Math.ceil(v/5)*5,5];return [Math.ceil(v/10)*10,10]}
+/* car drives around a rectangle */
+function lap(box){var c=box.querySelector('.cr');if(!c){c=el('span','cr',CAR);box.appendChild(c)}
+  if(!FX){c.style.left='100%';c.style.top='100%';return}
+  G.timeline().set(c,{left:'0%',top:'0%',rotation:0}).to(c,{left:'100%',duration:.8,ease:'none'}).to(c,{rotation:90,duration:.15}).to(c,{top:'100%',duration:.5,ease:'none'})
+   .to(c,{rotation:180,duration:.15}).to(c,{left:'0%',duration:.8,ease:'none'}).to(c,{rotation:270,duration:.15}).to(c,{top:'0%',duration:.5,ease:'none'}).to(c,{rotation:360,duration:.15})}
+
+/* keep the big title inside its sign */
+(function(){var h=document.querySelector('.sign h1'),box=h.parentNode;
+  function fit(){h.style.fontSize='';var cs=parseFloat(getComputedStyle(h).fontSize),w=box.clientWidth-parseFloat(getComputedStyle(box).paddingLeft)*2,m=0;$$('span',h).forEach(function(x){m=Math.max(m,x.scrollWidth)});if(m>w)h.style.fontSize=Math.floor(cs*w/m*.97)+'px'}
+  fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit)})();
+
+/* ================= HERO: 3D test track ================= */
+var SPEED=F(9,10),mins=3,driven=false;
+$('speed').innerHTML=Hr(9,10);$('tenth').innerHTML=Hr(1,10);
+function heroUI(done){var d=mul(F(mins,1),SPEED);$('hk').textContent='Тестово каране: '+mins+(mins===1?' минута':' минути');
+  $('hres').innerHTML=exM(mins+' · 9/10 =').replace(/<\/span>$/,'')+(done?' '+Hr(mins+'<span class="op">·</span>9',10)+' <span class="op">=</span> '+Hb(F(9*mins,10))+' km':' <b class="wh">?</b>')+'</span>';
+  if(!done)$('hrule').innerHTML='Избери колко минути да кара колата и натисни „Тръгни“.';
+  else $('hrule').innerHTML=mins===1?'За 1 минута колата минава 9 тиренца: '+Hr(9,10)+' km. Опитай с повече минути.':'Всяка минута светват по 9 тиренца: '+exM(Array(mins+1).join('9/10 + ').replace(/ \+ $/,'')+' = {'+mins+'·9}/{10}',1)+'. Умножаваме само числителя!'}
+heroUI(false);
+var drive=function(){driven=true;heroUI(true);$('odo').textContent=(9*mins)+'/10';deliver('hero')},resetCar=function(){};
+$$('.mins button').forEach(function(b){b.addEventListener('click',function(){mins=+b.dataset.m;$$('.mins button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});driven=false;heroUI(false);$('odo').textContent='0/10';resetCar()})});
+$('go').addEventListener('click',function(){drive()});
+$('tipX').addEventListener('click',function(){$('tip').hidden=true});
+if(typeof THREE==='undefined'){$('nogl').hidden=false}else{try{initTrack()}catch(err){console.error(err);$('nogl').hidden=false}}
+
+function initTrack(){
+  var T=THREE,stage=$('stage'),KM=6,TEN=.6;
+  var R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+  stage.insertBefore(R.domElement,stage.firstChild);
+  var scene=new T.Scene(),cam=new T.PerspectiveCamera(38,1,.1,300);
+  var ctl=new T.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.enablePan=false;ctl.minPolarAngle=.45;ctl.maxPolarAngle=1.32;ctl.minAzimuthAngle=-1;ctl.maxAzimuthAngle=1;ctl.minDistance=6;ctl.maxDistance=26;
+  ctl.addEventListener('start',function(){$('hhint').hidden=true});
+  scene.add(new T.HemisphereLight(0xF4F7FA,0x8E8A80,.95));
+  var sun=new T.DirectionalLight(0xFFF6E8,.75);sun.position.set(-6,14,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,1024);var sc=sun.shadow.camera;sc.left=-24;sc.right=24;sc.top=8;sc.bottom=-8;scene.add(sun);scene.add(sun.target);
+  var Mt=function(c,r){return new T.MeshStandardMaterial({color:c,roughness:r==null?.85:r})};
+  var mAsph=Mt(0x3B3F45,.95),mWhite=Mt(0xFFFFFF,.6),mYel=Mt(0xFFC21A,.5),mInk=Mt(0x1B1D21,.6),mGlass=Mt(0x2A3038,.25),mPole=Mt(0xB9BCBF,.5);
+  var ground=new T.Mesh(new T.PlaneGeometry(240,80),Mt(0xB7B2A2,1));ground.rotation.x=-Math.PI/2;ground.position.set(14,-.01,0);ground.receiveShadow=true;scene.add(ground);
+  var road=new T.Mesh(new T.BoxGeometry(46,.04,3.4),mAsph);road.position.set(14,.02,0);road.receiveShadow=true;scene.add(road);
+  [-1.55,1.55].forEach(function(z){var l=new T.Mesh(new T.BoxGeometry(46,.05,.12),mYel);l.position.set(14,.03,z);scene.add(l)});
+  var dashes=[];for(var i=0;i<55;i++){var d=new T.Mesh(new T.BoxGeometry(.38,.05,.13),mWhite);d.position.set(i*TEN+TEN/2,.035,0);scene.add(d);dashes.push(d)}
+  var labels=[];
+  function label(html,v,cls){var l=el('div','plabel'+(cls?' '+cls:''),html);stage.appendChild(l);var o={el:l,v:v};labels.push(o);return o}
+  for(var k=0;k<=5;k++){var g=new T.Group();var pole=new T.Mesh(new T.CylinderGeometry(.05,.05,1.3,10),mPole);pole.position.y=.65;pole.castShadow=true;g.add(pole);
+    var pl=new T.Mesh(new T.BoxGeometry(.7,.42,.06),mWhite);pl.position.y=1.35;pl.castShadow=true;g.add(pl);var bd=new T.Mesh(new T.BoxGeometry(.74,.46,.05),mInk);bd.position.set(0,1.35,-.01);g.add(bd);
+    g.position.set(k*KM,0,-2.2);scene.add(g);label(k+' km',new T.Vector3(k*KM,1.7,-2.2))}
+  // the robot car
+  var car=new T.Group(),body=new T.Mesh(new T.BoxGeometry(1.5,.46,.95),mWhite);body.position.y=.42;body.castShadow=true;car.add(body);
+  var nose=new T.Mesh(new T.CylinderGeometry(.475,.475,.46,20,1,false,0,Math.PI),mWhite);nose.position.set(.75,.42,0);nose.castShadow=true;car.add(nose);
+  var tail=new T.Mesh(new T.CylinderGeometry(.475,.475,.46,20,1,false,0,Math.PI),mWhite);tail.position.set(-.75,.42,0);tail.rotation.y=Math.PI;tail.castShadow=true;car.add(tail);
+  var stripe=new T.Mesh(new T.BoxGeometry(1.52,.08,.97),mYel);stripe.position.y=.5;car.add(stripe);
+  var cab=new T.Mesh(new T.BoxGeometry(1.15,.42,.86),mGlass);cab.position.set(-.05,.85,0);cab.castShadow=true;car.add(cab);
+  var roof=new T.Mesh(new T.BoxGeometry(1.0,.06,.8),mWhite);roof.position.set(-.05,1.08,0);car.add(roof);
+  var lid=new T.Mesh(new T.CylinderGeometry(.16,.19,.2,18),mInk);lid.position.set(-.05,1.21,0);car.add(lid);var ring=new T.Mesh(new T.CylinderGeometry(.2,.2,.05,18),mYel);ring.position.set(-.05,1.17,0);car.add(ring);
+  var wheels=[];[[.55,.5],[.55,-.5],[-.55,.5],[-.55,-.5]].forEach(function(p){var w=new T.Mesh(new T.CylinderGeometry(.22,.22,.16,18),mInk);w.rotation.x=Math.PI/2;w.position.set(p[0],.22,p[1]);w.castShadow=true;car.add(w);wheels.push(w)});
+  [.32,-.32].forEach(function(z){var hl=new T.Mesh(new T.BoxGeometry(.06,.1,.2),mYel);hl.position.set(1.08,.45,z);car.add(hl)});
+  car.position.set(0,0,.85);scene.add(car);
+  var flags=[];
+  function flag(m){var g=new T.Group(),p=new T.Mesh(new T.CylinderGeometry(.04,.04,1,8),mPole);p.position.y=.5;g.add(p);var s=new T.Shape();s.moveTo(0,0);s.lineTo(.55,-.17);s.lineTo(0,-.34);
+    var f=new T.Mesh(new T.ShapeGeometry(s),new T.MeshStandardMaterial({color:0xFFC21A,side:T.DoubleSide}));f.position.set(.02,1,0);g.add(f);g.position.set(m*9*TEN,0,2.15);scene.add(g);
+    var lb=label(m+' мин: '+Hr(9*m,10)+' km',new T.Vector3(m*9*TEN,0,2.5),'f');flags.push({g:g,l:lb})}
+  function clearFlags(){flags.forEach(function(f){scene.remove(f.g);f.l.el.remove();labels.splice(labels.indexOf(f.l),1)});flags=[]}
+  var st={x:0},tw=null,lit=0;
+  function paint(){var n=Math.min(9*mins,Math.floor((st.x+1e-6)/TEN));for(var i=0;i<dashes.length;i++)dashes[i].material=i<n?mYel:mWhite;
+    car.position.x=st.x;wheels.forEach(function(w){w.rotation.y=-st.x/.22});$('odo').textContent=n+'/10';
+    var m=Math.floor(n/9);while(flags.length<m)flag(flags.length+1)}
+  resetCar=function(){if(tw)tw.kill();st.x=0;clearFlags();paint()};
+  drive=function(){resetCar();var target=9*mins*TEN;$('hhint').hidden=true;
+    var fin=function(){st.x=target;paint();driven=true;heroUI(true);deliver('hero')};
+    if(FX)tw=G.to(st,{x:target,duration:.9+mins*1.0,ease:'power1.inOut',onUpdate:paint,onComplete:fin});else fin()};
+  var ray=new T.Raycaster(),pt=new T.Vector2(),down=null;
+  R.domElement.addEventListener('pointerdown',function(e){down={x:e.clientX,y:e.clientY}});
+  R.domElement.addEventListener('pointerup',function(e){if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>8){down=null;return}down=null;
+    var r=R.domElement.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pt,cam);if(ray.intersectObject(car,true).length)drive()});
+  var HS=[{v:new T.Vector3(1.5,.15,0),t:'Едно тиренце = '+Hr(1,10)+' km',d:'Между два километрови знака има 10 тиренца. Всяко е една десета от километъра.'},{v:new T.Vector3(0,1.5,.85),car:1,t:'Роботколата: '+Hr(9,10)+' km за 1 минута',d:'Всяка минута колата минава 9 тиренца. За 3 минути: 3 · 9 = 27 тиренца, т.е. '+Hr(27,10)+' km.'}];
+  var hsEls=HS.map(function(h,i){var b=el('button','hs',String(i+1));b.type='button';b.setAttribute('aria-label','Обяснение '+(i+1));
+    b.addEventListener('click',function(){b.classList.add('seen');$('tipT').innerHTML='<b>'+h.t+'</b><br>'+h.d;$('tip').hidden=false});stage.appendChild(b);return {el:b,v:h.v,car:h.car}});
+  var base=new T.Vector3();
+  function resize(){var w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+    var dist=Math.max(9.5,6.2/(Math.tan(19*Math.PI/180)*cam.aspect));ctl.target.set(st.x+3,0,.3);cam.position.set(st.x+2.2,dist*.6,dist*.8);ctl.update()}
+  resize();addEventListener('resize',resize);
+  var vis=true;new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(stage);
+  var tmp=new T.Vector3();
+  function place(o,w,h){tmp.copy(o.v);if(o.car)tmp.x=car.position.x;tmp.project(cam);var off=tmp.z>1||tmp.x<-1.2||tmp.x>1.2;o.el.style.display=off?'none':'';o.el.style.left=((tmp.x+1)/2*w)+'px';o.el.style.top=((1-tmp.y)/2*h)+'px'}
+  (function loop(){requestAnimationFrame(loop);if(!vis)return;
+    var dx=(car.position.x+3-ctl.target.x)*.06;ctl.target.x+=dx;cam.position.x+=dx;sun.position.x=car.position.x-6;sun.target.position.x=car.position.x;
+    ctl.update();R.render(scene,cam);var w=stage.clientWidth,h=stage.clientHeight;labels.concat(hsEls).forEach(function(o){place(o,w,h)})})();
+}
+
+/* ================= №1 ice cream ================= */
+$('z1k').innerHTML=Hr(4,25);$('r1').innerHTML=exM('n · a/b = {n·a}/{b}');
+(function(){var bar=$('kgbar'),n=0;for(var i=0;i<25;i++)bar.appendChild(el('i'));
+  $('load').addEventListener('click',function(){if(n>=3)return;n++;var cells=$$('i',bar);for(var i=(n-1)*4;i<n*4;i++){cells[i].className='on b'+n;if(FX)G.fromTo(cells[i],{scaleY:0},{scaleY:1,duration:.35,delay:(i%4)*.05,ease:'back.out(2)'})}
+    var b=el('span',null,boxSVG());$('boxes').appendChild(b);brake(b);
+    if(n===3){$('load').hidden=true;var c=$('z1calc');c.hidden=false;var done=0,fin=function(){if(++done===3){c.insertAdjacentHTML('beforeend','<p class="fb ok">В три кутийки има '+Hr(12,25)+' kg сладолед.</p>');z1done()}};
+      var r=el('div','row');r.innerHTML=exM('3 · 4/25 = 4/25 + 4/25 + 4/25 = {4+4+4}/{25} =');r.appendChild(fracSlot(12,25,fin));c.appendChild(r);
+      var r2=el('div','row');r2.innerHTML=exM('3 · 4/25 =')+' <span class="fin"><span class="row" style="margin:0;gap:4px"><b>3</b><span class="op" style="color:var(--yel-d);font-weight:900">·</span></span></span>';
+      var top=r2.querySelector('.fin .row');top.appendChild(numIn(4,fin));r2.querySelector('.fin').insertAdjacentHTML('beforeend','<hr><b>25</b>');
+      r2.insertAdjacentHTML('beforeend',exM('='));r2.appendChild(fracSlot(12,25,fin));c.appendChild(r2);brake(c)}});
+  var parts=0,z1b=$('z1b');function z1done(){if(++parts===2)deliver('z1')}
+  rowsList(z1b,[{e:'0 · 7/9',a:F(0,1),loose:1},{e:'1 · 7/9',a:F(7,9)},{e:'5 · 2/11',a:F(10,11)},{e:'4 · 3/5',a:F(12,5),h:'4 · 3 = 12 петини, т.е. 12/5 = 2 2/5.'.replace(/(\d+) (\d+)\/(\d+)|(\d+)\/(\d+)/g,function(m){return exM(m,1)})}],z1done)})();
+
+/* ================= №2 parking ================= */
+$('r2').innerHTML=exM('a/b · c/d = {a·c}/{b·d}');
+(function(){var grid=$('grid'),W=1,H=1,cur=0,done={};for(var i=0;i<20;i++)grid.appendChild(el('i'));
+  var TASKS=[{w:1,h:1},{w:3,h:2},{w:1,h:3}];
+  function paint(){$$('i',grid).forEach(function(c,i){var col=i%5,row=Math.floor(i/5);c.classList.toggle('on',col<W&&row>=4-H)});
+    $('wv').innerHTML=Hr(W,5)+' dm';$('hv').innerHTML=Hr(H,4)+' dm';$('wl').innerHTML=Hr(W,5)+' dm';$('hl').innerHTML=Hr(H,4);
+    $('z2live').innerHTML=exM(W+'/5 · '+H+'/4 = {'+W+'·'+H+'}/{5·4} = '+(W*H)+'/20',1)+' dm²';
+    var t=TASKS[cur];if(done[cur])return;var ok=t.w===W&&t.h===H,host=$('z2ans');
+    if(ok&&!host.querySelector('.chk')){host.innerHTML='<b>Лице =</b> ';host.appendChild(checker(F(t.w*t.h,20),function(){done[cur]=1;drawChips();if(Object.keys(done).length===3)deliver('z2')},true));brake(host)}
+    else if(!ok)host.innerHTML='<span style="color:var(--mute)">Нагласи ширината и височината като в задачата.</span>'}
+  function drawChips(){var c=$('z2chips');c.innerHTML='';TASKS.forEach(function(t,i){var b=el('button',done[i]?'dn':'','абв'[i]+')');b.type='button';b.setAttribute('aria-current',i===cur);
+    b.addEventListener('click',function(){cur=i;$('z2ans').innerHTML='';drawChips();paint()});c.appendChild(b)});var t=TASKS[cur];
+    $('z2goal').innerHTML=done[cur]?'Готово: '+Hr(t.w,5)+' · '+Hr(t.h,4)+' = '+Hf(F(t.w*t.h,20))+' dm²':'Правоъгълник с размери '+Hr(t.w,5)+' dm и '+Hr(t.h,4)+' dm'}
+  function set(dw,dh){W=Math.max(1,Math.min(5,W+dw));H=Math.max(1,Math.min(4,H+dh));paint()}
+  $('wm').onclick=function(){set(-1,0)};$('wp').onclick=function(){set(1,0)};$('hm').onclick=function(){set(0,-1)};$('hp').onclick=function(){set(0,1)};
+  drawChips();paint()})();
+
+/* ================= №3 service bay ================= */
+(function(){var WS=[
+  [['9 · 13/27 = {9·13}/{27} = 117/27','Умножаваме числото с числителя.'],['117/27 = 13/3','Съкращаваме с 9.'],['13/3 = 4 1/3','Записваме като смесено число.']],
+  [['9 · 13/27 = 9/1 · 13/27','Записваме 9 като дроб със знаменател 1.'],['= {1·13}/{1·3}','Съкращаваме 9 и 27 с 9 преди умножението.'],['= 13/3 = 4 1/3','Числата са малки и няма какво да съкращаваме накрая.']],
+  [['25/27 · 18/35 = {25·18}/{27·35}','Числител по числител, знаменател по знаменател.'],['= {5·2}/{3·7}','Съкращаваме 25 и 35 с 5, 18 и 27 с 9.'],['= 10/21','Произведението.']],
+  [['25/27 · 18/35 = 5/3 · 2/7','Съкращаваме на кръст още преди да запишем една дроб.'],['5/3 · 2/7 = {5·2}/{3·7}','Умножаваме.'],['= 10/21','Същият отговор.']]],wm=0,wi=0;
+  function draw(){var ol=$('z3steps');ol.innerHTML='';WS[wm].slice(0,wi+1).forEach(function(s,i){var li=el('li',null,'<span class="n">'+(i+1)+'</span><div>'+exM(s[0])+'<small>'+s[1]+'</small></div>');ol.appendChild(li)});brake(ol.lastElementChild);$('z3next').textContent=wi<2?'Следваща стъпка':'Отначало'}
+  $('z3next').addEventListener('click',function(){wi=wi<2?wi+1:0;draw()});
+  $$('#z3seg button').forEach(function(b){b.addEventListener('click',function(){wm=+b.dataset.w;wi=0;$$('#z3seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});draw()})});draw();
+  var parts=0;function part(){if(++parts===2)deliver('z3')}
+  var partA=once(part),partB=once(part);
+  // cancel game
+  var CX=[{l:'а)',f:[[9,1],[13,27]]},{l:'д)',f:[[25,27],[18,35]]},{l:'е)',f:[[16,21],[3,8]]}];
+  chipSet($('cxchips'),$('cx'),CX,function(it,host,ok){var f=it.f.map(function(p){return [p[0],p[1]]}),sel=null,hist={};
+    var box=el('div','cx');host.appendChild(box);var fb=el('p','fb');host.appendChild(fb);var tail=el('div','row');host.appendChild(tail);
+    function pairs(){for(var a=0;a<2;a++)for(var b=0;b<2;b++)if(gcd(f[a][0],f[b][1])>1)return true;return false}
+    function render(){box.innerHTML='';f.forEach(function(p,i){var c=el('span','cxf');[0,1].forEach(function(r){var b=el('button','cxn'+(r?' d':'')+(hist[i+'-'+r]?' cut':''),(hist[i+'-'+r]?'<s>'+hist[i+'-'+r]+'</s>':'')+p[r]);b.type='button';
+        b.setAttribute('aria-label',(r?'знаменател ':'числител ')+p[r]);if(sel&&sel.i===i&&sel.r===r)b.classList.add('sel');b.addEventListener('click',function(){tap(i,r,b)});c.appendChild(b);if(!r)c.appendChild(el('hr'))});
+        box.appendChild(c);if(!i)box.appendChild(el('span','cxop','·'))});box.insertAdjacentHTML('beforeend','<span class="cxop">=</span>');
+      if(!pairs()&&!tail.firstChild){fb.className='fb ok';fb.textContent='Нищо повече не се съкращава. Сега умножи:';box.insertAdjacentHTML('beforeend',Hr(f[0][0]+'<span class="op">·</span>'+f[1][0],f[0][1]+'<span class="op">·</span>'+f[1][1]));
+        tail.appendChild(checker(mul(F(f[0][0],f[0][1]),F(f[1][0],f[1][1])),ok))}}
+    function tap(i,r,b){if(tail.firstChild)return;if(!sel){sel={i:i,r:r};render();return}if(sel.i===i&&sel.r===r){sel=null;render();return}
+      if(sel.r===r){sel={i:i,r:r};render();return}var a=sel.r===0?sel:{i:i,r:r},d=sel.r===1?sel:{i:i,r:r},g=gcd(f[a.i][0],f[d.i][1]);sel=null;
+      if(g>1){hist[a.i+'-0']=hist[a.i+'-0']||f[a.i][0];hist[d.i+'-1']=hist[d.i+'-1']||f[d.i][1];f[a.i][0]/=g;f[d.i][1]/=g;fb.className='fb ok';fb.textContent='Съкратихме с '+g+'.';render()}
+      else{fb.className='fb no';fb.textContent='Тези две числа нямат общ делител, по-голям от 1.';render();shake(box)}}
+    render()},partA);
+  rowsList($('z3c'),[{l:'б)',e:'6 · 2/9',a:F(4,3),h:'6 · 2 = 12, после 12/9 съкращаваме с 3.'},{l:'в)',e:'49 · 5/7',a:F(35,1),h:'Съкрати 49 и 7 със 7: 7 · 5.'},{l:'г)',e:'9/11 · 7/8',a:F(63,88),h:'Нищо не се съкращава: 9 · 7 върху 11 · 8.'}],partB)})();
+
+/* ================= №4 squares ================= */
+(function(){var SQ=[{s:F(5,6),u:'dm'},{s:F(7,8),u:'m'},{s:F(21,20),u:'cm'}];
+  chipSet($('z4chips'),$('z4b'),SQ,function(q,host,ok){var u=q.u,n=0,lp=el('div','loop');lp.style.cssText='width:min(70%,220px);aspect-ratio:1';
+    lp.innerHTML='<span class="sl" style="left:50%;top:-14px;transform:translateX(-50%)">'+Hf(q.s)+' '+u+'</span>';
+    host.insertAdjacentHTML('beforeend','<h3>Квадрат със страна '+Hf(q.s)+' '+u+'</h3>');host.appendChild(lp);
+    var r1=el('div','row','<b>P =</b>'+exM('4 · '+fs(q.s)+' =')),r2=el('div','row','<b>S =</b>'+exM(fs(q.s)+' · '+fs(q.s)+' ='));
+    r1.appendChild(checker(mul(F(4,1),q.s),function(){lap(lp);if(++n===2)ok()}));r1.insertAdjacentHTML('beforeend','<span>'+u+'</span>');
+    r2.appendChild(checker(mul(q.s,q.s),function(){if(++n===2)ok()}));r2.insertAdjacentHTML('beforeend','<span>'+u+'²</span>');host.appendChild(r1);host.appendChild(r2)},function(){deliver('z4')})})();
+
+/* ================= №5 multiply first ================= */
+$('z5e').innerHTML=exM('m · 5/12 + 1/2',1).replace('<span class="ex s">','');
+(function(){var MS=[F(28,1),F(4,5),F(32,45),F(72,25)],K=F(5,12),H=F(1,2);
+  chipSet($('z5chips'),$('z5b'),MS,function(m,host,ok){var p=mul(m,K),s=add(p,H),n=0;
+    host.insertAdjacentHTML('beforeend','<h3>m = '+Hf(m)+'</h3>');
+    var r1=el('div','row','<span class="lb">1</span>'+exM(fs(m)+' · 5/12 =')),r2=el('div','row','<span class="lb">2</span>');r2.hidden=true;
+    r1.appendChild(checker(p,function(){r2.hidden=false;r2.insertAdjacentHTML('afterbegin','');brake(r2)}));
+    r2.innerHTML='<span class="lb">2</span>'+Hb(p)+' '+exM('+ 1/2 =');r2.appendChild(checker(s,ok));host.appendChild(r1);host.appendChild(r2)},function(){deliver('z5')})})();
+
+/* ================= №6 try yourself ================= */
+rowsList($('z6r'),[{l:'а)',e:'15 · 7/5',a:F(21,1),h:'Съкрати 15 и 5 с 5: 3 · 7.'},{l:'б)',e:'13/12 · 8',a:F(26,3),h:'Съкрати 8 и 12 с 4: 13 · 2 върху 3.'},{l:'в)',e:'15/32 · 28/25',a:F(21,40),h:'Съкрати 15 и 25 с 5, 28 и 32 с 4.'},{l:'г)',e:'2 3/8 · 12/19',a:F(3,2),h:'Запиши 2 3/8 като неправилна дроб: 19/8. После съкрати 19 с 19 и 12 с 8.'}].map(function(q){if(q.h)q.h=q.h.replace(/(\d+) (\d+)\/(\d+)|(\d+)\/(\d+)/g,function(m){return exM(m,1)});return q}),function(){deliver('z6')});
+
+/* ================= №7 car on the track ================= */
+$('z7v').innerHTML=Hr(9,10);
+(function(){var TS=[F(15,1),F(60,1),F(4,5),F(35,2),F(40,3)],sp=null;
+  chipSet($('z7chips'),$('z7b'),TS,function(t,host,ok){var d=mul(SPEED,t),nm=niceMax(val(d));sp=Strip($('z7strip'),nm[0],nm[1]);sp.at(0);
+    var r=el('div','row','<b>t = '+Hf(t)+' min:</b> '+exM('9/10 · '+fs(t)+' ='));r.appendChild(checker(d,function(){sp.go(val(d));ok()}));r.insertAdjacentHTML('beforeend','<span>km</span>');host.appendChild(r)},function(){deliver('z7')})})();
+
+/* ================= №8 gearbox ================= */
+(function(){var KS=[F(2,1),F(2,3),F(1,5),F(4,5),F(2,5)];
+  chipSet($('z8chips'),$('z8b'),KS,function(k,host,ok){var c=el('div','chain'),v=F(15,32),gear='<span class="gear">· '+Hf(k)+'</span>';c.innerHTML=Hf(v);host.appendChild(c);
+    var boxes=[];for(var i=0;i<3;i++){v=mul(v,k);var s=el('span');s.innerHTML=gear;c.appendChild(s);var w=el('span');w.hidden=i>0;(function(i,vv,w){w.appendChild(checker(vv,function(){if(i<2){boxes[i+1].hidden=false;brake(boxes[i+1])}else ok()}))})(i,v,w);c.appendChild(w);boxes.push(w)}
+    hintBtn(host,'Всяко число умножи по '+Hf(k)+' и съкрати, ако може.')},function(){deliver('z8')})})();
+
+/* ================= №9 mixed driving ================= */
+rowsList($('z9r'),[{l:'а)',e:'3/4 · 2/9 + 5/12',a:F(7,12),h:'Първо 3/4 · 2/9 = 1/6, после 1/6 + 5/12 = 2/12 + 5/12.'},{l:'б)',e:'5 − 4 · 7/20',a:F(18,5),h:'Първо 4 · 7/20 = 7/5, после 5 − 7/5.'},{l:'в)',e:'2/3 − 11/18 · 6/7',a:F(1,7),h:'Първо 11/18 · 6/7 = 11/21, после 2/3 − 11/21 = 14/21 − 11/21.'},{l:'г)',e:'5/24 · 42/55 + 2 · 15/44',a:F(37,44),h:'5/24 · 42/55 = 7/44 и 2 · 15/44 = 30/44. После събери.'}].map(function(q){q.h=q.h.replace(/(\d+)\/(\d+)/g,function(m){return exM(m,1)});return q}),function(){deliver('z9')});
+
+/* ================= №10 rectangle ================= */
+(function(){var w=F(3,20),l=mul(F(2,1),w),P=mul(F(2,1),add(w,l)),q=$('z10q'),lp=$('z10loop');
+  lp.innerHTML='<span class="sl" style="left:50%;top:-14px;transform:translateX(-50%)">дължина ?</span><span class="sl" style="right:8px;top:50%;transform:translateY(-50%)">'+Hr(3,20)+' dm</span>';
+  q.innerHTML='<h3>Пресметни</h3>';var r1=el('div','row','<b>Дължина:</b>'+exM('2 · 3/20 =')),r2=el('div','row','<b>Обиколка:</b>'+exM('2 · (3/20 + 3/10) ='));r2.hidden=true;
+  r1.appendChild(checker(l,function(){r2.hidden=false;brake(r2);lp.querySelector('.sl').innerHTML=Hr(3,10)+' dm'}));r1.insertAdjacentHTML('beforeend','<span>dm</span>');
+  r2.appendChild(checker(P,function(){lap(lp);q.insertAdjacentHTML('beforeend','<p class="fb ok">Обиколката е '+Hr(9,10)+' dm.</p>');deliver('z10')}));r2.insertAdjacentHTML('beforeend','<span>dm</span>');
+  q.appendChild(r1);q.appendChild(r2);hintBtn(q,'Обиколка на правоъгълник: P = 2 · (a + b). Широчината 3/20 и дължината 3/10 = 6/20.'.replace(/(\d+)\/(\d+)/g,function(m){return exM(m,1)}))})();
+
+/* ================= №11 race ================= */
+(function(){var A=add(mul(F(15,28),F(21,30)),mul(F(5,1),F(3,8))),B=sub(mul(F(3,1),F(13,18)),mul(F(9,14),F(7,81)));
+  $('z11a').innerHTML='a = '+exM('15/28 · 21/30 + 5 · 3/8',1);$('z11b').innerHTML='b = '+exM('3 · 13/18 − 9/14 · 7/81',1);
+  var sa=Strip($('ra'),3,1),sb=Strip($('rb'),3,1),q=$('z11q'),n=0;q.innerHTML='<h3>Пресметни a и b</h3>';
+  var r1=el('div','row','<b>a =</b>'),r2=el('div','row','<b>b =</b>'),rel=el('div','rel');rel.hidden=true;
+  function both(){if(++n===2){rel.hidden=false;brake(rel)}}
+  r1.appendChild(checker(A,both));hintBtn(r1,'15/28 · 21/30 = 3/8, а 5 · 3/8 = 15/8. Събери ги.'.replace(/(\d+)\/(\d+)/g,function(m){return exM(m,1)}));
+  r2.appendChild(checker(B,both));hintBtn(r2,'3 · 13/18 = 13/6, а 9/14 · 7/81 = 1/18. Извади ги.'.replace(/(\d+)\/(\d+)/g,function(m){return exM(m,1)}));
+  q.appendChild(r1);q.appendChild(r2);q.appendChild(el('p',null,'<b>Сравни:</b>'));q.lastChild.style.margin='14px 0 0';
+  [['a > b',1],['a < b',0],['a = b',0]].forEach(function(o){var b=el('button','btn w sm',o[0]);b.type='button';b.addEventListener('click',function(){if(o[1]){$$('button',rel).forEach(function(x){x.disabled=x!==b});b.style.background='var(--ok-l)';b.style.borderColor='var(--ok)';b.style.pointerEvents='none';
+    sa.go(val(A));sb.go(val(B));q.insertAdjacentHTML('beforeend','<p class="fb ok">a = '+Hm(A)+' и b = '+Hm(B)+'. Понеже '+Hr(81,36)+' > '+Hr(76,36)+', колата a стига по-далеч.</p>');deliver('z11')}else{b.style.background='var(--no-l)';shake(b)}});rel.appendChild(b)});
+  q.appendChild(rel)})();
+
+/* ================= own route ================= */
+(function(){var SP=[F(3,4),F(9,10),F(2,3),F(6,5)],TM=[F(8,1),F(20,3),F(9,1),F(5,1),F(15,2),F(4,1)],s=null,t=null,found={},strip=Strip($('ownstrip'),9,1,6);strip.at(0);
+  $('found').innerHTML='<i></i><i></i><i></i><i></i>';
+  function cards(host,list,pick,unit){list.forEach(function(f,i){var b=el('button',null,Hf(f)+'<small>'+unit+'</small>');b.type='button';b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){$$('button',host).forEach(function(x){x.setAttribute('aria-pressed',x===b)});pick(i);upd()});host.appendChild(b)})}
+  cards($('spd'),SP,function(i){s=i},'km/min');cards($('tim'),TM,function(i){t=i},'min');
+  function upd(){if(s==null||t==null)return;var d=mul(SP[s],TM[t]),fb=$('ownfb');$('ownsum').innerHTML=exM(fs(SP[s])+' · '+fs(TM[t])+' =').replace(/<\/span>$/,'')+' '+Hb(d)+' km</span>';strip.go(val(d));
+    if(eq(d,F(6,1))){var k=s+'-'+t;found[k]=1;var n=Object.keys(found).length;$$('#found i').forEach(function(x,i){x.classList.toggle('on',i<n)});fb.className='fb ok';fb.textContent=n===4?'Намери и четирите начина! Колата спира точно при зарядната.':'Точно 6 km! Намерени начини: '+n+' от 4.';deliver('own')}
+    else{fb.className='fb';fb.textContent=val(d)<6?'Колата спира преди зарядната. Пробвай пак.':'Колата подминава зарядната. Пробвай пак.'}}})();
+
+/* ================= quiz ================= */
+var Q=[
+ ['Колко е 3 · 4/25?',['12/25','12/75','7/25','4/75'],'Умножаваме 3 само с числителя: 12/25.'],
+ ['Колко е 1/5 · 1/4?',['1/20','2/9','1/9','2/20'],'Числител по числител, знаменател по знаменател: 1/20.'],
+ ['Колко е 0 · 7/9?',['0','7/9','1','7'],'Всяко число, умножено по 0, е 0.'],
+ ['Колко е 2/3 · 3/4?',['1/2','5/7','6/7','2/4'],'2 · 3 върху 3 · 4 = 6/12 = 1/2.'],
+ ['Какво се извършва първо в m · 5/12 + 1/2?',['Умножението','Събирането','Няма значение','Това, което е по-вдясно'],'Първо се извършва умножението.'],
+ ['Колата прави 9/10 km/min. Колко изминава за 60 min?',['54 km','60 km','6 km','9/600 km'],'9/10 · 60 = 540/10 = 54 km.'],
+ ['Каква е обиколката на квадрат със страна 5/6 dm?',['3 1/3 dm','25/36 dm','5/24 dm','4 5/6 dm'],'4 · 5/6 = 20/6 = 10/3 = 3 1/3 dm.'],
+ ['Колко е 25/27 · 18/35?',['10/21','43/62','2/3','5/7'],'Съкращаваме 25 и 35 с 5, 18 и 27 с 9: 5 · 2 върху 3 · 7.']];
+var qi=0,qs=0,qres=[],qo=shuffle(Q);
+function qbar(){$('qbar').innerHTML=Q.map(function(_,i){return '<i class="'+(i<qres.length?(qres[i]?'d':'r'):'')+'"></i>'}).join('')}
+function qrender(){var c=$('qcard');qbar();
+  if(qi>=Q.length){c.innerHTML='<div class="qend"><div class="qn">Резултат</div><div class="big">'+qs+'/'+Q.length+'</div><p>'+(qs>=6?'Издържа! Вече си шофьор-изпитател.':'Почти! Разгледай пак пистата и опитай отново.')+'</p><button class="btn" type="button" id="qa">Нов изпит</button></div>';
+    if(qs>=6)deliver('quiz');$('qa').addEventListener('click',function(){qi=0;qs=0;qres=[];qo=shuffle(Q);qrender()});return}
+  var q=qo[qi],opts=shuffle(q[1].map(function(t,i){return {t:t,ok:i===0}}));
+  c.innerHTML='<div class="qn">Въпрос '+(qi+1)+' от '+Q.length+'</div><h3>'+exM(q[0],1)+'</h3><div class="qo"></div><div class="qnext" hidden><p></p><button class="btn" type="button">Напред</button></div>';
+  var box=c.querySelector('.qo');
+  opts.forEach(function(o,i){var b=el('button',null,'<span class="k">'+'АБВГ'[i]+'</span>'+exM(o.t,1));b.type='button';
+    b.addEventListener('click',function(){$$('button',box).forEach(function(x,j){x.disabled=true;if(opts[j].ok)x.classList.add('ok')});if(o.ok){qs++;brake(b)}else{b.classList.add('no');shake(b)}qres.push(o.ok);qbar();
+      var nx=c.querySelector('.qnext');nx.hidden=false;nx.querySelector('p').innerHTML=(o.ok?'<b>Вярно.</b> ':'<b>Не съвсем.</b> ')+exM(q[2],1);var nb=nx.querySelector('button');nb.addEventListener('click',function(){qi++;qrender()});nb.focus({preventScroll:true})});box.appendChild(b)})}
+qrender();
+
+/* remember */
+$('m1').innerHTML=exM('n · a/b = {n·a}/{b}');$('m2').innerHTML=exM('a/b · c/d = {a·c}/{b·d}');$('m3').innerHTML=exM('0 · a/b = 0')+exM('1 · a/b = a/b');
+
+/* ================= motion ================= */
+if(!FX)return;
+G.registerPlugin(ScrollTrigger);
+if(window.Lenis){var lenis=new Lenis({autoRaf:false,lerp:.1});lenis.on('scroll',ScrollTrigger.update);G.ticker.add(function(t){lenis.raf(t*1000)});G.ticker.lagSmoothing(0)}
+G.from('.sign',{x:-40,opacity:0,duration:.7,ease:'power3.out'});
+G.from('.sign h1 span',{x:-30,opacity:0,stagger:.12,duration:.7,ease:'power3.out',delay:.15});
+G.from('.hinfo>*',{y:16,opacity:0,stagger:.08,duration:.6,ease:'power3.out',delay:.35});
+G.from('#stage',{y:30,opacity:0,duration:.8,ease:'power3.out',delay:.1});
+/* km signs are planted as you reach them */
+$$('.sec').forEach(function(s){var p=s.querySelector('.post');if(p)G.from(p,{scaleY:0,transformOrigin:'50% 100%',duration:.55,ease:'back.out(1.6)',scrollTrigger:{trigger:s,start:'top 80%',once:true}})});
+addEventListener('load',function(){ScrollTrigger.refresh()});
+})();
+</script>
+</body>
+</html>
