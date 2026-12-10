@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Древните цивилизации — преговор</title>
+<meta name="description" content="Преговор за контролната: Египет, Месопотамия и евреите. Всяка тема полага камък в пирамидата.">
+<meta name="theme-color" content="#12245A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312245A'/%3E%3Crect x='10' y='44' width='44' height='8' fill='%23D6B676'/%3E%3Crect x='17' y='35' width='30' height='8' fill='%23D6B676'/%3E%3Crect x='24' y='26' width='16' height='8' fill='%23D6B676'/%3E%3Cpath d='M26 25h12l-6-11z' fill='%23D9A82B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Commissioner:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css">
+<style>
+:root{--sand:#EFE3C6;--sand2:#E4D2A8;--paper:#F8F0DC;--stone:#C9A66B;--ink:#2A2016;--ink2:#5B4A35;--line:#CDB27C;
+  --night:#12245A;--night2:#1B3373;--ontext:#F4EAD3;--onsoft:#C3CCE8;--gold:#D9A82B;--goldt:#7A5A0E;--lap:#2E5BA6;
+  --ok:#2F6B3A;--okbg:#DCEBCF;--no:#A23B2A;--nobg:#F6D9CF;
+  --disp:'Yeseva One',Georgia,'Times New Roman',serif;--body:'Commissioner',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r:12px;--sh:0 10px 28px -14px rgba(42,32,22,.45),0 2px 6px -2px rgba(42,32,22,.18)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--stone) var(--sand)}
+body{margin:0;background:var(--sand);color:var(--ink);font:400 17px/1.55 var(--body);overflow-x:hidden;caret-color:var(--lap)}
+::selection{background:var(--gold);color:var(--ink)}
+a{color:var(--lap);text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0 0 .8em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.home{position:absolute;left:20px;top:16px;z-index:5;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:6px 14px 6px 10px;display:inline-flex;gap:6px;align-items:center;transition:transform .2s}
+.home:hover{transform:translateY(-2px)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:70px 0 40px;background:var(--sand)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:auto 1fr;gap:10px 40px;align-items:start}
+.htxt{grid-column:1;grid-row:1;container-type:inline-size}
+.htxt h1{font-size:clamp(46px,13cqi,104px);letter-spacing:-.01em;line-height:.95}
+.htxt h1 span{display:block;white-space:nowrap}
+.htxt h1 span+span{color:var(--lap)}
+.sub{font-size:19px;color:var(--ink2);margin:18px 0 0;max-width:34ch}
+.stage{grid-column:2;grid-row:1/3;position:relative;height:640px;border-radius:18px;overflow:hidden;border:2px solid var(--ink);
+  background:linear-gradient(#F6EBD0 0%,#EBDCB7 55%,#DCC28C 100%);box-shadow:var(--sh);touch-action:none}
+.stage canvas{display:block;width:100%;height:100%}
+.hinfo{grid-column:1;grid-row:2}
+.hint3d{position:absolute;left:12px;top:12px;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600;pointer-events:none}
+.ptag{position:absolute;transform:translate(-50%,calc(-100% - 12px));background:var(--night);color:var(--ontext);border-radius:10px;padding:8px 12px;font-size:14px;white-space:nowrap;box-shadow:var(--sh);z-index:3}
+.ptag b{display:block;font-family:var(--disp);font-weight:400;font-size:18px;color:var(--gold)}
+.ptag button{margin-top:6px;background:var(--gold);color:var(--ink);border:0;border-radius:8px;padding:5px 10px;font-weight:700;font-size:14px}
+.nogl{position:absolute;inset:auto 12px 12px 12px;background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:10px 12px;font-size:15px}
+.rope-box{margin-top:22px;background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:16px 16px 18px;box-shadow:var(--sh)}
+.rope-box h3{font-size:24px;margin-bottom:6px}
+.rope-box p{font-size:15px;color:var(--ink2);margin:0 0 14px}
+.rope{position:relative;height:44px;border-radius:22px;background:var(--sand2);border:2px solid var(--ink);touch-action:none;cursor:grab}
+.rope:active{cursor:grabbing}
+.rope .cord{position:absolute;left:22px;right:22px;top:50%;height:12px;margin-top:-6px;border-radius:6px;
+  background:repeating-linear-gradient(115deg,#B48A4E 0 6px,#8E6A36 6px 8px,#C9A36A 8px 14px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.rope .done{position:absolute;left:22px;top:50%;height:12px;margin-top:-6px;border-radius:6px;background:var(--gold);width:0}
+.rope .knob{position:absolute;top:50%;left:0;width:56px;height:56px;margin:-28px 0 0 -6px;border-radius:50%;background:var(--night);border:3px solid var(--gold);display:grid;place-items:center;box-shadow:var(--sh)}
+.rope .knob svg{width:30px;height:30px}
+.rope.fin{border-color:var(--ok)}
+.rmsg{font-weight:700;margin-top:12px;min-height:1.5em;font-size:15px}
+
+/* ---------- sections ---------- */
+.sec{padding:84px 0;position:relative}
+.sec.d{background:var(--night);color:var(--ontext)}
+.sec.d a{color:var(--gold)}
+.sh{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.sh h2{font-size:clamp(34px,6vw,64px)}
+.bk{flex:none;width:54px;height:54px;display:grid;place-items:center;font:700 22px/1 var(--body);color:var(--ink);background:#D6B676;border:2px solid var(--ink);border-radius:6px;
+  box-shadow:inset 0 -6px 0 rgba(110,80,40,.28),inset 0 3px 0 rgba(255,245,220,.5);position:relative}
+.bk.on{background:var(--gold)}
+.lead{font-size:19px;max-width:62ch;color:var(--ink2);margin-bottom:26px}
+.d .lead{color:var(--onsoft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.panel{background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.facts h3{font-size:26px;margin-bottom:10px}
+.facts ul{margin:0;padding-left:20px}
+.facts li{margin:0 0 7px}
+.facts li::marker{color:var(--goldt)}
+.facts b{color:var(--ink)}
+.act{margin-top:26px}
+.act>h3{font-size:28px;margin-bottom:6px}
+.act>p{color:var(--ink2)}
+.d .act>p{color:var(--onsoft)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--sand);border:2px solid var(--ink);border-radius:10px;padding:11px 18px;font-weight:700;font-size:16px;transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn.g{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}
+.btn:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+
+/* question */
+.q{margin:0 0 18px}
+.qq{font-weight:700;font-size:18px;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:10px 14px;font-size:16px;text-align:left;transition:transform .18s,background .2s;max-width:100%}
+.opt:hover:not(:disabled){transform:translateY(-2px)}
+.opt:active:not(:disabled){transform:translateY(1px)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:#173A1E;font-weight:700}
+.opt.no{background:var(--nobg);border-color:var(--no);color:#5C1E13;text-decoration:line-through}
+.opt:disabled:not(.ok):not(.no){opacity:.5}
+.fb{min-height:1.5em;margin:10px 0 0;font-size:16px}
+.fb.ok{color:var(--ok)}
+.fb.no{color:var(--no)}
+.d .fb.ok{color:#A9D89B}
+.d .fb.no{color:#F2A08E}
+.panel .fb.ok{color:var(--ok)}
+.panel .fb.no{color:var(--no)}
+.chk{display:inline-block;width:12px;height:7px;border-left:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(-45deg) translate(1px,-2px);margin-right:6px}
+.done-note{display:none;margin-top:14px;font-weight:700;color:var(--ok)}
+.d .done-note{color:#A9D89B}
+.done-note.on{display:block}
+
+/* map */
+.mapbox{position:relative}
+.map{width:100%;height:auto;display:block;border:2px solid var(--ink);border-radius:var(--r);background:#E2CB98;touch-action:manipulation}
+.map .lbl{font:700 20px var(--body);fill:var(--ink);stroke:#F3E4BE;stroke-width:5px;paint-order:stroke;stroke-linejoin:round;opacity:0;transition:opacity .4s;pointer-events:none}
+.map .lbl.w{fill:#fff;stroke:#2E5BA6}
+.map .lbl.on{opacity:1}
+.map .rg{fill:transparent;transition:fill .4s}
+.map .rg.on{fill:rgba(217,168,43,.38)}
+.map .riv{fill:none;stroke:#2E5BA6;stroke-width:5;stroke-linecap:round;transition:stroke .3s,stroke-width .3s}
+.map .riv.on{stroke:#173E86;stroke-width:7}
+.map .hit{fill:none;stroke:transparent;stroke-width:24;stroke-linecap:round}
+.map .sea{fill:#4A70B5;transition:fill .3s}
+.map .sea.on{fill:#2E5BA6}
+.map .faint{font:600 13px var(--body);fill:#7A6440;letter-spacing:.06em;pointer-events:none}
+.map .cres{fill:none;stroke:var(--gold);stroke-width:5;stroke-dasharray:3 10;stroke-linecap:round;opacity:0;transition:opacity .8s}
+.map .cres.on{opacity:1}
+.ask{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.ask .now{font-family:var(--disp);font-size:30px;color:var(--lap)}
+.ask .cnt{font-weight:700;color:var(--ink2)}
+
+/* nile */
+.nile svg{display:block;width:100%;height:auto;border:2px solid var(--ink);border-radius:var(--r);background:#F2E4C2}
+.nile .water{transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.nile .silt,.nile .sprout,.nile .wheat{transition:opacity 1s}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.seg button{background:transparent;border:2px solid var(--gold);color:var(--ontext);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px;transition:transform .18s,background .2s}
+.seg button:hover{transform:translateY(-2px)}
+.seg button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+.season{font-size:17px;min-height:4.8em;color:var(--ontext)}
+.season b{color:var(--gold)}
+
+/* order cards / timeline */
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 18px;counter-reset:s}
+.slot{min-height:150px;border:2px dashed var(--line);border-radius:var(--r);padding:12px;position:relative;background:rgba(255,255,255,.25)}
+.slot .n{font:700 14px var(--body);color:var(--goldt);display:block;margin-bottom:4px}
+.slot.full{border:2px solid var(--ink);background:var(--paper);box-shadow:var(--sh)}
+.slot h4{font-family:var(--disp);font-weight:400;font-size:21px;margin:0 0 4px;line-height:1.1}
+.slot .dt{font-weight:700;font-size:14px;color:var(--lap)}
+.slot p{font-size:14px;margin:6px 0 0;color:var(--ink2)}
+.pool{display:flex;flex-wrap:wrap;gap:10px}
+.card{background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:10px 14px;font-weight:700;font-size:16px;transition:transform .18s;text-align:left}
+.card:hover{transform:translateY(-2px)}
+.card.sel{background:var(--gold);border-color:var(--ink)}
+.card small{display:block;font-weight:600;color:var(--ink2);font-size:13px}
+
+/* match */
+.match{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:12px}
+.match .col{display:flex;flex-direction:column;gap:10px}
+.mi{background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:11px 13px;font-size:15px;text-align:left;transition:transform .18s,background .2s;min-height:52px}
+.mi.st{font-family:var(--disp);font-size:20px}
+.mi:hover:not(:disabled){transform:translateY(-2px)}
+.mi.sel{background:var(--gold)}
+.mi.ok{background:var(--okbg);border-color:var(--ok);color:#173A1E}
+.mi:disabled{cursor:default}
+
+/* deck */
+.deck{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:640px}
+.dcard{min-height:150px;background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:20px;box-shadow:var(--sh);display:flex;flex-direction:column;justify-content:center}
+.dcard .t{font-family:var(--disp);font-size:clamp(26px,5vw,36px);line-height:1.1}
+.dcard .nt{font-size:15px;color:var(--ink2);margin-top:8px;min-height:1.4em}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bin{border:2px solid var(--ink);border-radius:var(--r);padding:14px;font-family:var(--disp);font-size:22px;background:var(--sand2);color:var(--ink);transition:transform .18s}
+.bin:hover:not(:disabled){transform:translateY(-2px)}
+.bin.lap{background:var(--night);color:var(--ontext);border-color:var(--night)}
+.d .bin.lap{border-color:var(--gold)}
+.tray{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.tray div{font-size:14px;line-height:1.4}
+.tray b{display:block;font-family:var(--disp);font-weight:400;font-size:18px;margin-bottom:4px}
+.tray span{display:inline-block;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px;margin:0 4px 6px 0}
+.prog{font-weight:700;font-size:14px;color:var(--ink2)}
+
+/* gods */
+.pan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.god{background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:10px 12px;color:var(--ink)}
+.god b{font-family:var(--disp);font-weight:400;font-size:21px;display:block;line-height:1.1}
+.god span{font-size:14px;color:var(--ink2)}
+.pan-h{font-family:var(--disp);font-size:28px;margin:0 0 10px;color:var(--gold)}
+
+/* law */
+.stele{width:100%;max-width:220px;display:block;margin:0 auto}
+.case{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:18px;margin-bottom:16px;box-shadow:var(--sh)}
+.case h4{font-family:var(--disp);font-weight:400;font-size:22px;margin:0 0 6px}
+.case .law{display:none;margin-top:10px;padding:10px 12px;background:var(--sand2);border-radius:8px;font-size:15px}
+.case .law.on{display:block}
+
+/* babylon */
+.city{position:relative}
+.city svg{display:block;width:100%;height:auto;border:2px solid var(--gold);border-radius:var(--r)}
+.pin{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--gold);border:3px solid var(--night);display:grid;place-items:center;font-weight:700;color:var(--ink);font-size:16px;transition:transform .18s;box-shadow:0 0 0 4px rgba(217,168,43,.35)}
+.pin:hover{transform:scale(1.1)}
+.pin.seen{background:var(--paper)}
+.pin[aria-expanded="true"]{background:var(--ontext);transform:scale(1.12)}
+.binfo{margin-top:14px;min-height:7em}
+.binfo h4{font-family:var(--disp);font-weight:400;font-size:26px;margin:0 0 6px;color:var(--gold)}
+
+/* social pyramid */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:2px solid var(--ink);background:transparent;border-radius:999px;padding:8px 16px;font-weight:700;transition:transform .18s}
+.tabs button:hover{transform:translateY(-2px)}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--sand)}
+.tabs button.ok::after{content:"";display:inline-block;width:10px;height:6px;border-left:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(-45deg) translate(2px,-3px);margin-left:8px}
+.spyr{display:flex;flex-direction:column;align-items:center;gap:4px;margin:6px 0 16px}
+.tier{height:52px;border:2px dashed var(--line);border-radius:4px;display:grid;place-items:center;text-align:center;font-weight:700;font-size:15px;padding:0 6px;line-height:1.15;background:rgba(255,255,255,.25);color:var(--ink2)}
+.tier.full{border:2px solid var(--ink);background:#D6B676;color:var(--ink);box-shadow:inset 0 -6px 0 rgba(110,80,40,.25)}
+.tier.full.top{background:var(--gold)}
+.snote{min-height:3em;font-size:16px}
+
+/* writing */
+.sorter{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.scol{border:2px solid var(--gold);border-radius:var(--r);padding:12px;min-height:150px;background:var(--night2);color:var(--ontext);text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .18s}
+.scol:hover{transform:translateY(-2px)}
+.scol>b{font-family:var(--disp);font-weight:400;font-size:24px;color:var(--gold)}
+.scol span{font-size:14px;background:var(--paper);color:var(--ink);border-radius:8px;padding:5px 8px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--paper);color:var(--ink);border:2px solid var(--paper);border-radius:999px;padding:7px 13px;font-size:15px;font-weight:600;transition:transform .18s}
+.chip:hover{transform:translateY(-2px)}
+.chip.sel{background:var(--gold);border-color:var(--gold)}
+.tablet{background:#B9875A;border-radius:18px;padding:14px;display:inline-block;max-width:100%;overflow-x:auto;box-shadow:inset 0 -6px 0 rgba(60,35,15,.25),var(--sh)}
+.namein{font:inherit;font-size:18px;padding:10px 12px;border:2px solid var(--gold);border-radius:10px;background:var(--paper);color:var(--ink);width:min(100%,320px)}
+
+/* hebrews */
+.rl{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:8px;max-width:720px}
+.rl li{display:flex;align-items:center;gap:10px;background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:8px 8px 8px 12px;font-size:16px}
+.rl li .tx{flex:1}
+.rl li.ok{background:var(--okbg);border-color:var(--ok)}
+.rl li.bad{border-color:var(--no)}
+.rl .mv{display:flex;gap:6px}
+.rl .mv button{width:40px;height:40px;border:2px solid var(--ink);background:var(--sand2);border-radius:8px;display:grid;place-items:center;transition:transform .15s}
+.rl .mv button:hover:not(:disabled){transform:translateY(-2px)}
+.rl .mv button:disabled{opacity:.3}
+.rl .mv svg{width:16px;height:16px}
+
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:860px}
+.mc{aspect-ratio:4/3;border:2px solid var(--gold);border-radius:10px;background:var(--night2);color:var(--ontext);padding:8px;font-size:14px;line-height:1.25;display:grid;place-items:center;text-align:center;transition:transform .2s,background .2s}
+.mc:hover:not(:disabled){transform:translateY(-2px)}
+.mc .f{display:none}
+.mc .b{width:28px;height:22px;opacity:.8}
+.mc.open,.mc.ok{background:var(--paper);color:var(--ink)}
+.mc.open .f,.mc.ok .f{display:block}
+.mc.open .b,.mc.ok .b{display:none}
+.mc.ok{border-color:#A9D89B;background:var(--okbg)}
+.mc .f.term{font-family:var(--disp);font-size:20px}
+.defs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 22px}
+.defs div{background:var(--night2);border:2px solid var(--gold);border-radius:10px;padding:12px 14px}
+.defs b{font-family:var(--disp);font-weight:400;font-size:24px;color:var(--gold);display:block}
+
+/* open questions */
+.oq{border:2px solid var(--ink);border-radius:var(--r);background:var(--paper);margin-bottom:12px;overflow:hidden}
+.oq>button.q1{width:100%;text-align:left;background:transparent;border:0;padding:14px 16px;font-weight:700;font-size:17px;display:flex;gap:12px;align-items:center}
+.oq .n{flex:none;width:32px;height:32px;border-radius:6px;background:#D6B676;border:2px solid var(--ink);display:grid;place-items:center;font-size:14px}
+.oq.k .n{background:var(--okbg);border-color:var(--ok)}
+.oq.r .n{background:var(--nobg);border-color:var(--no)}
+.oq .ans{display:none;padding:0 16px 16px 60px}
+.oq.open .ans{display:block}
+.oq .ans p{margin:0 0 10px}
+.oq .self{display:flex;gap:8px;flex-wrap:wrap}
+.oq .self button{border:2px solid var(--ink);background:var(--sand);border-radius:8px;padding:6px 12px;font-weight:700;font-size:15px}
+.oq .self button[aria-pressed="true"]{background:var(--ink);color:var(--sand)}
+
+/* test */
+.exam{max-width:760px}
+.timer{font-family:var(--disp);font-size:44px;color:var(--gold);font-variant-numeric:tabular-nums}
+.exbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:14px;height:10px;border-radius:2px;background:var(--night2);border:1.5px solid var(--gold)}
+.dots i.a{background:var(--gold)}
+.dots i.c{background:var(--ontext)}
+.exq{background:var(--paper);color:var(--ink);border:2px solid var(--gold);border-radius:var(--r);padding:20px}
+.exq .qq{font-size:20px}
+.exq .opts{flex-direction:column}
+.exq .opt[aria-pressed="true"]{background:var(--night);color:var(--ontext);border-color:var(--night)}
+.grade{font-family:var(--disp);font-size:clamp(40px,8vw,72px);color:var(--gold);line-height:1}
+.miss{margin:14px 0 0;padding:0;list-style:none}
+.miss li{background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:15px}
+.miss li b{display:block}
+
+/* plan */
+.plan{display:flex;flex-direction:column;align-items:center;gap:8px;margin:26px auto 0;max-width:780px}
+.prow{display:flex;gap:8px;justify-content:center;width:100%}
+.pst{flex:0 1 150px;min-width:0;min-height:62px;background:#3A4E86;border:2px solid #6E80B5;color:var(--ontext);border-radius:6px;padding:6px;font-weight:700;font-size:14px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;transition:transform .18s}
+.pst:hover{transform:translateY(-2px)}
+.pst i{font-style:normal;font-size:12px;opacity:.8}
+.pst.on{background:#D6B676;border-color:var(--ink);color:var(--ink);box-shadow:inset 0 -6px 0 rgba(110,80,40,.28)}
+.pst.cap.on{background:var(--gold)}
+.plan-sum{text-align:center;margin-top:18px;color:var(--onsoft);font-weight:600}
+
+/* tally + toast */
+.tally{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:8px;background:var(--night);color:var(--ontext);border:2px solid var(--gold);border-radius:999px;padding:6px 14px 6px 8px;font-weight:700;box-shadow:var(--sh);transition:transform .18s}
+.tally:hover{transform:translateY(-2px)}
+.tally.away{opacity:0;pointer-events:none;transform:translateY(20px)}
+.tally{transition:transform .25s,opacity .25s}
+.tally svg{width:34px;height:28px}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:60;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:10px 16px;font-weight:700;box-shadow:var(--sh);transition:opacity .3s,transform .3s;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{padding:70px 0 110px;text-align:center}
+footer h2{font-size:clamp(34px,6vw,60px);margin-bottom:10px}
+.bigpyr{width:min(100%,420px);height:auto;display:block;margin:20px auto}
+
+@media (max-width:900px){
+  .hgrid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .htxt,.stage,.hinfo{grid-column:1}
+  .htxt{grid-row:1}.stage{grid-row:2;height:clamp(340px,calc(100vh - 430px),480px);height:clamp(340px,calc(100svh - 430px),480px)}
+  .hinfo{grid-row:2;align-self:end;z-index:4;margin:0 10px 10px;pointer-events:none}
+  .rope-box{margin:0;padding:10px 12px 8px;pointer-events:auto;box-shadow:none}
+  .rope-box h3{font-size:19px;margin-bottom:8px}.rope-box p{display:none}.rmsg{margin-top:6px;font-size:14px;min-height:1.3em}
+  .hint3d{top:10px}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .tl{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .hero{padding-top:64px}
+  .sub{font-size:16px;margin-top:12px}
+  .sec{padding:64px 0}
+  .bk{width:44px;height:44px;font-size:18px}
+  .sh{gap:12px}
+  .match{grid-template-columns:minmax(0,1fr)}
+  .mem{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mc{font-size:12.5px;aspect-ratio:3/4}
+  .mc .f.term{font-size:16px}
+  .defs{grid-template-columns:minmax(0,1fr)}
+  .pan{grid-template-columns:minmax(0,1fr)}
+  .tl{grid-template-columns:minmax(0,1fr)}
+  .slot{min-height:auto}
+  .sorter{grid-template-columns:minmax(0,1fr)}
+  .pst{font-size:12px;min-height:56px;padding:4px}
+  .pst i{font-size:11px}
+  .tier{font-size:13px;height:48px}
+  .oq .ans{padding-left:16px}
+  .rl li{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="home" href="../"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Всички уроци</a>
+
+<header class="hero" id="top">
+  <div class="wrap hgrid">
+    <div class="htxt">
+      <h1><span>Древните</span><span>цивилизации</span></h1>
+      <p class="sub">Преговор за контролната. Всяка тема, която повториш, полага един каменен пласт в пирамидата. Златният връх се слага след пробната контролна.</p>
+    </div>
+    <div class="stage" id="stage" data-lenis-prevent aria-label="3D пирамида, която расте с всяка повторена тема">
+      <span class="hint3d" id="hhint">Въртиш с пръст · докосни пласт</span>
+      <div class="ptag" id="ptag" hidden></div>
+      <p class="nogl" id="nogl" hidden>3D пирамидата не може да се покаже на това устройство. Строежът се брои в плана по-долу.</p>
+    </div>
+    <div class="hinfo">
+      <div class="rope-box">
+        <h3>Първият камък: дръпни въжето надясно</h3>
+        <p>Хвани дървената дръжка и дръпни въжето докрай надясно. Шейната ще докара камъка и основата на пирамидата ще излезе от пясъка.</p>
+        <div class="rope" id="rope" role="slider" tabindex="0" aria-label="Въже: дръпни надясно" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="cord"></div><div class="done" id="ropeDone"></div>
+          <div class="knob" id="knob"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="5" y="11" width="20" height="8" rx="4" fill="#B48A4E" stroke="#D9A82B" stroke-width="2"/><path d="M11 11v8M15 11v8M19 11v8" stroke="#7A5A2E" stroke-width="1.6"/></svg></div>
+        </div>
+        <p class="rmsg" id="rmsg" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sec d" id="plan">
+  <div class="wrap">
+    <div class="sh"><h2>Планът на строежа</h2></div>
+    <p class="lead">Учителката е казала какво ще има на контролната. Всяко нещо от списъка ѝ е един камък тук. Строим отдолу нагоре: докосни камък, за да отидеш на темата.</p>
+    <div class="plan" id="planPyr"></div>
+    <p class="plan-sum" id="planSum"></p>
+  </div>
+</section>
+
+<!-- 1 MAP -->
+<section class="sec" id="map">
+  <div class="wrap">
+    <div class="sh"><span class="bk" data-b="map">2</span><h2>Къде се раждат</h2></div>
+    <p class="lead">Първите цивилизации се раждат край големи реки. Водата дава живот на нивите в сухите земи.</p>
+    <div class="two">
+      <div>
+        <div class="ask"><span>Докосни на картата:</span><span class="now" id="mapNow">Египет</span><span class="cnt" id="mapCnt">1/8</span></div>
+        <div class="mapbox">
+        <svg class="map" id="mapSvg" viewBox="0 0 600 420" role="img" aria-label="Карта на Близкия изток">
+          <rect width="600" height="420" fill="#E2CB98"/>
+          <path class="sea" data-t="med" d="M0 0H250V40C238 70 232 100 226 122C200 128 170 118 150 122C120 126 95 118 60 124C35 128 15 120 0 122Z"/>
+          <path class="sea" data-t="red" d="M222 160C232 158 244 168 252 180L338 372C342 384 332 392 324 386L238 200C230 186 220 172 222 160Z"/>
+          <path class="sea" data-t="gulf" d="M486 300C510 292 540 300 566 318C590 334 600 352 600 372V380C580 368 560 356 540 346C518 334 496 322 486 300Z"/>
+          <text class="faint" x="30" y="300">АФРИКА</text><text class="faint" x="360" y="360">АРАБИЯ</text><text class="faint" x="300" y="22">МАЛА АЗИЯ</text>
+          <path class="rg" data-t="egypt" d="M112 126L204 122L208 200L214 300L218 420L156 420L158 300L146 200Z"/>
+          <path class="rg" data-t="meso" d="M356 58L420 46L470 150L496 252L476 278L420 218L370 150Z"/>
+          <path class="cres" id="cres" d="M150 128C200 100 230 60 300 44C362 30 420 46 466 150C486 210 496 262 498 300"/>
+          <path class="riv" id="r-nile" d="M186 420C192 380 176 350 184 312C192 274 170 240 176 204C180 176 166 152 158 132M158 132L140 121M158 132L172 120"/>
+          <path class="riv" id="r-euph" d="M352 30C344 70 352 104 372 140C394 180 420 220 452 252C472 272 486 290 496 304"/>
+          <path class="riv" id="r-tig" d="M418 26C420 62 438 96 458 136C476 172 486 214 494 248C500 270 500 290 498 304"/>
+          <path class="hit" data-t="nile" d="M186 420C192 380 176 350 184 312C192 274 170 240 176 204C180 176 166 152 158 132"/>
+          <path class="hit" data-t="euph" stroke-width="20" d="M352 30C344 70 352 104 372 140C394 180 420 220 452 252C472 272 486 290 496 304"/>
+          <path class="hit" data-t="tig" stroke-width="20" d="M418 26C420 62 438 96 458 136C476 172 486 214 494 248C500 270 500 290 498 304"/>
+          <text class="lbl" id="l-egypt" x="48" y="372">Египет</text>
+          <text class="lbl" id="l-meso" x="362" y="104">Месопотамия</text>
+          <text class="lbl" id="l-nile" x="100" y="236">р. Нил</text>
+          <text class="lbl" id="l-euph" x="300" y="196">р. Ефрат</text>
+          <text class="lbl" id="l-tig" x="476" y="186">р. Тигър</text>
+          <text class="lbl w" id="l-med" x="22" y="62">Средиземно море</text>
+          <text class="lbl" id="l-red" x="244" y="300">Червено море</text>
+          <text class="lbl" id="l-gulf" x="590" y="408" text-anchor="end">Персийски залив</text>
+        </svg>
+        </div>
+        <p class="fb" id="mapFb" aria-live="polite"></p>
+      </div>
+      <div class="panel facts">
+        <h3>Запомни</h3>
+        <ul>
+          <li><b>Древен Египет</b> се заражда в <b>Североизточна Африка</b>, в долината и делтата на река <b>Нил</b>. Нил тече от юг на север и се влива в <b>Средиземно море</b>.</li>
+          <li>Южната част е <b>Горен Египет</b>, северната (делтата) е <b>Долен Египет</b>.</li>
+          <li><b>Месопотамия</b> значи „<b>Междуречие</b>“: земята между реките <b>Тигър</b> и <b>Ефрат</b>, днес главно в <b>Ирак</b>. Реките извират от планините на север и се вливат в <b>Персийския залив</b>.</li>
+          <li><b>Ефрат</b> е западната река, <b>Тигър</b> е източната.</li>
+          <li>Земите от Нил до Месопотамия образуват дъга от плодородна земя: <b>Плодородния полумесец</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 NILE -->
+<section class="sec d" id="nile">
+  <div class="wrap">
+    <div class="sh"><span class="bk" data-b="nile">3</span><h2>Даровете на Нил</h2></div>
+    <p class="lead">„Египет е дар на Нил“, пише древногръцкият историк Херодот. Мини през трите сезона на египтяните и виж защо.</p>
+    <div class="two">
+      <div class="nile">
+        <svg viewBox="0 0 600 230" role="img" aria-label="Разрез на долината на Нил">
+          <defs><clipPath id="valley"><path d="M128 108L170 150L262 150L280 192L320 192L338 150L430 150L472 108Z"/></clipPath></defs>
+          <path d="M0 108L128 108L170 150L262 150L280 192L320 192L338 150L430 150L472 108L600 108L600 230L0 230Z" fill="#C9A66B"/>
+          <path d="M0 108L128 108L170 150L262 150L280 192L320 192L338 150L430 150L472 108L600 108" fill="none" stroke="#8E6A36" stroke-width="2"/>
+          <g class="silt" id="silt" opacity="0"><rect x="170" y="146" width="92" height="7" fill="#3B2F22"/><rect x="338" y="146" width="92" height="7" fill="#3B2F22"/></g>
+          <g class="sprout" id="sprout" opacity="0" stroke="#4F8A34" stroke-width="3" stroke-linecap="round"></g>
+          <g class="wheat" id="wheat" opacity="0" stroke="#C99A1E" stroke-width="3" stroke-linecap="round"></g>
+          <g clip-path="url(#valley)"><rect class="water" id="water" x="100" y="0" width="400" height="240" fill="#2E5BA6" opacity=".9" style="transform:translateY(124px)"/></g>
+          <text x="40" y="96" font-size="15" font-weight="700" fill="#5B4A35">пустиня</text><text x="500" y="96" font-size="15" font-weight="700" fill="#5B4A35">пустиня</text>
+          <text x="186" y="176" font-size="14" font-weight="700" fill="#5B4A35">нива</text><text x="368" y="176" font-size="14" font-weight="700" fill="#5B4A35">нива</text>
+          <text x="282" y="220" font-size="14" font-weight="700" fill="#2A2016">Нил</text>
+        </svg>
+        <div class="seg" id="seasons" role="group" aria-label="Сезони">
+          <button type="button" data-s="0" aria-pressed="true">Ахет · разливът</button>
+          <button type="button" data-s="1" aria-pressed="false">Перет · сеитбата</button>
+          <button type="button" data-s="2" aria-pressed="false">Шему · жътвата</button>
+        </div>
+        <p class="season" id="seasonTx" aria-live="polite"></p>
+      </div>
+      <div class="panel facts">
+        <h3>Запомни</h3>
+        <ul>
+          <li>Всяко лято (от юли до октомври) Нил <b>прелива</b> и залива долината.</li>
+          <li>Когато водата се оттегли, остава черна <b>плодородна тиня</b> (ил). Затова египтяните наричат страната си <b>Кемет</b>, „Черната земя“.</li>
+          <li>В тинята се сее <b>пшеница, ечемик и лен</b>. Земеделието край реките е <b>много развито</b>: прибират се по няколко богати реколти.</li>
+          <li>Хората копаят <b>напоителни канали</b> и вадят вода с <b>шадуф</b> (лост с ведро).</li>
+          <li>Тигър и Ефрат също разливат, но <b>внезапно и опасно</b>. В Месопотамия хората строят <b>диги и канали</b>, за да ги укротят.</li>
+          <li>Реката е и <b>път</b>: по нея плават лодки с хора, камъни и стоки.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="act" id="nileQ"><h3>Провери се</h3></div>
+    <p class="done-note" id="nileDone"></p>
+  </div>
+</section>
+
+<!-- 3 ERAS -->
+<section class="sec" id="eras">
+  <div class="wrap">
+    <div class="sh"><span class="bk" data-b="eras">4</span><h2>Царствата на Египет</h2></div>
+    <p class="lead">Историята на Древен Египет се дели на периоди. Подреди ги от най-стария към най-новия: докосни картите една по една. Пази се: колкото по-голямо е числото „преди Христа“, толкова по-отдавна е било.</p>
+    <div class="tl" id="tl"></div>
+    <div class="pool" id="erasPool"></div>
+    <div class="act" id="erasQ"></div>
+    <p class="done-note" id="erasDone"></p>
+  </div>
+</section>
+
+<!-- 4 MESO STATES -->
+<section class="sec d" id="meso">
+  <div class="wrap">
+    <div class="sh"><span class="bk" data-b="meso">5</span><h2>Държавите в Месопотамия</h2></div>
+    <p class="lead">В Месопотамия една след друга възникват няколко държави. Свържи всяка с това, с което е известна: докосни държавата, после описанието ѝ.</p>
+    <div class="match" id="mesoMatch"></div>
+    <p class="fb" id="mesoFb" aria-live="polite"></p>
+    <div class="panel facts act">
+      <h3>Запомни реда</h3>
+      <ul>
+        <li><b>Шумер</b> (от ок. 3500 г. пр. Хр.): градове-държави <b>Ур, Урук, Лагаш</b>; шумерите измислят клинописа.</li>
+        <li><b>Акад</b> (ок. 2300 г. пр. Хр.): цар <b>Саргон</b> обединява Месопотамия в първата <b>империя</b>.</li>
+        <li><b>Вавилонско царство</b> (XVIII в. пр. Хр.): цар <b>Хамурапи</b> и неговите закони.</li>
+        <li><b>Асирия</b> (IX–VII в. пр. Хр.): силна и жестока армия, столица <b>Ниневия</b>, библиотеката на цар <b>Ашурбанипал</b>.</li>
+        <li><b>Нововавилонско царство</b> (VII–VI в. пр. Хр.): цар <b>Навуходоносор II</b>. През 539 г. пр. Хр. Вавилон е завладян от <b>персите</b>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5 INVENTIONS -->
+<section class="sec" id="inv">
+  <div class="wrap">
+    <div class="sh"><span class="bk" data-b="inv">6</span><h2>Изобретенията</h2></div>
+    <p class="lead">Месопотамците създават неща, които използваме и днес. Египтяните също. За всяко изобретение реши откъде идва.</p>
+    <div class="deck" id="deck"></div>
+    <div class="tray" id="tray"><div><b>Месопотамия</b><p id="trM"></p></div><div><b>Египет</b><p id="trE"></p></div></div>
+  </div>
+</section>
+
+<!-- 6 GODS -->
+<section class="sec d" id="gods">
+  <div class="wrap">
+    <div class="sh"><span class="bk" data-b="gods">7</span><h2>Боговете</h2></div>
+    <p class="lead">И египтяните, и месопотамците вярват в <b>много богове</b> (<b>многобожие</b>). Боговете управляват природата: слънцето, реката, бурите, реколтата.</p>
+    <div class="two">
+      <div><p class="pan-h">Египет</p><div class="pan" id="panE"></div></div>
+      <div><p class="pan-h">Месопотамия</p><div class="pan" id="panM"></div></div>
+    </div>
+    <div class="two act">
+      <div class="panel facts"><h3>Египтяните вярват…</h3><ul>
+        <li>че <b>фараонът</b> е син на бог Ра, бог на земята;</li>
+        <li>в <b>задгробния живот</b>: душата живее след смъртта, затова тялото се <b>мумифицира</b>;</li>
+        <li>че Озирис претегля сърцето на мъртвия срещу перото на истината;</li>
+        <li>в <b>храмовете</b> служат жреци; фараоните се погребват в <b>пирамиди</b> и гробници.</li></ul></div>
+      <div class="panel facts"><h3>Месопотамците вярват…</h3><ul>
+        <li>че всеки град има свой бог закрилник и неговият дом е <b>зикуратът</b>, стъпаловидна кула-храм;</li>
+        <li>че хората са създадени, за да служат на боговете;</li>
+        <li>жреците наблюдават звездите, за да разберат волята на боговете, и така развиват <b>астрономията</b>;</li>
+        <li>разказват мита за <b>Гилгамеш</b> и Потопа.</li></ul></div>
+    </div>
+    <div class="act" id="godsQ"><h3>Кой бог съм аз?</h3><p>Прочети гатанката и избери бога.</p></div>
+    <p class="done-note" id="godsDone"></p>
+  </div>
+</section>
+
+<!-- 7 HAMMURABI -->
+<section class="sec" id="law">
+  <div class="wrap">
+    <div class="sh"><span class="bk" data-b="law">8</span><h2>Ти си съдията</h2></div>
+    <p class="lead">Около 1750 г. пр. Хр. цар Хамурапи записва първите известни закони. Ето четири дела от Вавилон. Отсъди така, както повелява законът на Хамурапи.</p>
+    <div class="two">
+      <div id="cases"></div>
+      <div class="panel facts">
+        <svg class="stele" viewBox="0 0 200 300" role="img" aria-label="Стелата на Хамурапи">
+          <path d="M30 300V70C30 30 62 8 100 8S170 30 170 70V300Z" fill="#2E2C35"/>
+          <path d="M40 112V72C40 40 66 18 100 18S160 40 160 72V112Z" fill="#46434F"/>
+          <rect x="108" y="52" width="34" height="52" rx="6" fill="#5E5A68"/><circle cx="125" cy="44" r="10" fill="#5E5A68"/>
+          <rect x="62" y="56" width="20" height="48" rx="6" fill="#5E5A68"/><circle cx="72" cy="46" r="9" fill="#5E5A68"/>
+          <path d="M84 70L106 66" stroke="#D9A82B" stroke-width="3" stroke-linecap="round"/>
+          <g stroke="#6A6675" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"><path d="M44 132H156M44 148H156M44 164H156M44 180H156M44 196H156M44 212H156M44 228H156M44 244H156M44 260H156M44 276H156"/></g>
+        </svg>
+        <h3>Законите на Хамурапи</h3>
+        <ul>
+          <li>Хамурапи е цар на <b>Вавилон</b> (1792–1750 г. пр. Хр.). Той обединява цяла Месопотамия.</li>
+          <li><b>282 закона</b> са издълбани на висока черна каменна <b>стела</b>. Днес тя е в музея Лувъра в Париж.</li>
+          <li>Горе е изобразен <b>Шамаш</b>, богът на слънцето и справедливостта, който дава властта на Хамурапи.</li>
+          <li>Главното правило е <b>„око за око, зъб за зъб“</b>: наказанието е като вредата.</li>
+          <li>Законите <b>не са еднакви за всички</b>: свободният и робът се наказват различно.</li>
+          <li>Законите пазят слабите: „силният да не потиска слабия“. Еднакво правило за всички в царството.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 BABYLON -->
+<section class="sec d" id="bab">
+  <div class="wrap">
+    <div class="sh"><span class="bk" data-b="bab">9</span><h2>Вавилон в разцвет</h2></div>
+    <p class="lead">Вавилон е град на река Ефрат. Той има два разцвета: при <b>Хамурапи</b> (XVIII в. пр. Хр.) и при <b>Навуходоносор II</b> (VI в. пр. Хр.). Разгледай града: докосни всичките пет златни точки.</p>
+    <div class="two">
+      <div class="city" id="city">
+        <svg viewBox="0 0 640 340" role="img" aria-label="Вавилон при Навуходоносор II">
+          <rect width="640" height="340" fill="#F4E9CF"/>
+          <rect y="250" width="640" height="90" fill="#DCC28C"/>
+          <g fill="#C79A5B" stroke="#8E6A36" stroke-width="2"><rect x="230" y="170" width="200" height="44"/><rect x="255" y="132" width="150" height="38"/><rect x="280" y="100" width="100" height="32"/><rect x="302" y="74" width="56" height="26"/></g>
+          <rect x="316" y="56" width="28" height="18" fill="#2E5BA6" stroke="#8E6A36" stroke-width="2"/>
+          <path d="M322 214L330 100H338L346 214Z" fill="#B48A4E"/>
+          <g stroke="#8E6A36" stroke-width="2"><rect x="450" y="196" width="160" height="34" fill="#C79A5B"/><rect x="470" y="164" width="120" height="32" fill="#C79A5B"/><rect x="490" y="134" width="80" height="30" fill="#C79A5B"/></g>
+          <g fill="#4F8A34"><ellipse cx="530" cy="132" rx="42" ry="10"/><ellipse cx="530" cy="162" rx="62" ry="10"/><ellipse cx="530" cy="194" rx="82" ry="10"/><circle cx="500" cy="122" r="12"/><circle cx="556" cy="120" r="14"/><circle cx="470" cy="154" r="12"/><circle cx="596" cy="186" r="12"/></g>
+          <g stroke="#4F8A34" stroke-width="3" stroke-linecap="round"><path d="M500 164v18M520 164v12M560 166v16M478 198v18M600 198v14M540 198v20"/></g>
+          <path d="M0 230H640V286H0Z" fill="#B98A50"/>
+          <g fill="#B98A50"><rect x="0" y="220" width="18" height="12"/><rect x="34" y="220" width="18" height="12"/><rect x="68" y="220" width="18" height="12"/><rect x="102" y="220" width="18" height="12"/><rect x="136" y="220" width="18" height="12"/><rect x="170" y="220" width="18" height="12"/><rect x="204" y="220" width="18" height="12"/><rect x="408" y="220" width="18" height="12"/><rect x="442" y="220" width="18" height="12"/><rect x="476" y="220" width="18" height="12"/><rect x="510" y="220" width="18" height="12"/><rect x="544" y="220" width="18" height="12"/><rect x="578" y="220" width="18" height="12"/><rect x="612" y="220" width="18" height="12"/></g>
+          <path d="M0 258H640" stroke="#8E6A36" stroke-width="2"/>
+          <rect x="266" y="186" width="24" height="100" fill="#2E5BA6"/><rect x="370" y="186" width="24" height="100" fill="#2E5BA6"/>
+          <rect x="288" y="200" width="84" height="86" fill="#2E5BA6"/>
+          <path d="M308 286V248C308 232 318 224 330 224S352 232 352 248V286Z" fill="#1B2A55"/>
+          <g fill="#D9A82B"><rect x="294" y="208" width="10" height="6"/><rect x="356" y="208" width="10" height="6"/><rect x="270" y="200" width="16" height="5"/><rect x="374" y="200" width="16" height="5"/><rect x="270" y="236" width="16" height="5"/><rect x="374" y="236" width="16" height="5"/><rect x="270" y="266" width="16" height="5"/><rect x="374" y="266" width="16" height="5"/></g>
+          <path d="M292 214H368" stroke="#D9A82B" stroke-width="2" stroke-dasharray="4 4"/>
+          <path d="M0 296C90 286 150 300 230 322C260 330 280 336 300 340H0Z" fill="#2E5BA6"/>
+        </svg>
+        <button class="pin" type="button" data-p="0" style="left:51.5%;top:72%" aria-label="Портата на Ищар" aria-expanded="false">1</button>
+        <button class="pin" type="button" data-p="1" style="left:83%;top:42%" aria-label="Висящите градини" aria-expanded="false">2</button>
+        <button class="pin" type="button" data-p="2" style="left:51.5%;top:30%" aria-label="Зикуратът Етеменанки" aria-expanded="false">3</button>
+        <button class="pin" type="button" data-p="3" style="left:14%;top:72%" aria-label="Стените на Вавилон" aria-expanded="false">4</button>
+        <button class="pin" type="button" data-p="4" style="left:9%;top:92%" aria-label="Река Ефрат" aria-expanded="false">5</button>
+      </div>
+      <div>
+        <div class="binfo" id="binfo" aria-live="polite"><h4>Вавилон</h4><p>Докосни точка на рисунката.</p></div>
+        <div id="babQ"></div>
+      </div>
+    </div>
+    <p class="done-note" id="babDone"></p>
+  </div>
+</section>
+
+<!-- 9 SOCIAL PYRAMID -->
+<section class="sec" id="pyr">
+  <div class="wrap">
+    <div class="sh"><span class="bk" data-b="pyr">10</span><h2>Обществената пирамида</h2></div>
+    <p class="lead">Хората в древните общества не са равни. Построй пирамидата <b>отгоре надолу</b>: докосни кой е най-горе, после кой е под него, и така до основата. Направи и двете.</p>
+    <div class="tabs" id="ptabs" role="group" aria-label="Коя пирамида">
+      <button type="button" data-k="e" aria-pressed="true">Египет</button>
+      <button type="button" data-k="m" aria-pressed="false">Месопотамия</button>
+    </div>
+    <div class="two">
+      <div><div class="spyr" id="spyr"></div></div>
+      <div><div class="pool" id="spool"></div><p class="snote" id="snote" aria-live="polite"></p></div>
+    </div>
+    <p class="done-note" id="pyrDone"></p>
+  </div>
+</section>
+
+<!-- 10 WRITING -->
+<section class="sec d" id="write">
+  <div class="wrap">
+    <div class="sh"><span class="bk" data-b="write">11</span><h2>Първите писмености</h2></div>
+    <p class="lead">Около 3200 г. пр. Хр. хората започват да пишат. С писмеността започва <b>историята</b>: вече можем да прочетем какво са мислили и правили хората преди хиляди години.</p>
+    <div class="act"><h3>Йероглифи или клинопис?</h3><p>Докосни твърдение, после колоната, където му е мястото.</p>
+      <div class="chips" id="wchips"></div>
+      <div class="sorter">
+        <button type="button" class="scol" data-c="h"><b>Йероглифи</b><em hidden></em></button>
+        <button type="button" class="scol" data-c="k"><b>Клинопис</b><em hidden></em></button>
+      </div>
+      <p class="fb" id="wFb" aria-live="polite"></p>
+    </div>
+    <div class="two act">
+      <div class="panel facts"><h3>Защо писмеността е важна</h3><ul>
+        <li>Записват се <b>законите</b> (като законите на Хамурапи), сделките, данъците и реколтата.</li>
+        <li>Знанията по математика, медицина и астрономия се <b>предават</b> на следващите поколения.</li>
+        <li>Записват се събитията: с писмеността <b>започва историята</b>. Времето преди нея се нарича праистория.</li>
+        <li>Пишат <b>писарите</b>. Учат се дълги години и са много уважавани.</li></ul></div>
+      <div class="panel"><h3 style="font-size:24px;margin-bottom:8px">Твоето име на глинена плочка</h3>
+        <p style="font-size:15px;color:var(--ink2)">Напиши името си и виж как би изглеждало, издълбано с тръстикова пръчица. (Това е игра: истинският клинопис има стотици знаци за срички.)</p>
+        <input class="namein" id="nameIn" maxlength="12" value="Алекс" aria-label="Твоето име">
+        <div style="margin-top:12px"><div class="tablet" id="tablet"></div></div></div>
+    </div>
+    <p class="done-note" id="writeDone"></p>
+  </div>
+</section>
+
+<!-- 11 HEBREWS -->
+<section class="sec" id="jews">
+  <div class="wrap">
+    <div class="sh"><span class="bk" data-b="jews">12</span><h2>Евреите</h2></div>
+    <p class="lead">Евреите живеят в <b>Палестина</b> (древният <b>Ханаан</b>) между Египет и Месопотамия. Тяхната история е записана в <b>Библията</b>. Подреди събитията с бутоните нагоре и надолу, после натисни „Провери“.</p>
+    <div class="two">
+      <div><ol class="rl" id="rl"></ol><button class="btn" id="rlChk" type="button">Провери реда</button><p class="fb" id="rlFb" aria-live="polite"></p></div>
+      <div class="panel facts"><h3>Запомни</h3><ul>
+        <li>Праотец на евреите е <b>Авраам</b>. Отначало евреите са пастири.</li>
+        <li>Преселват се в Египет и стават роби. <b>Мойсей</b> ги извежда от Египет (<b>Изходът</b>).</li>
+        <li>На планината <b>Синай</b> Мойсей получава от Бог <b>10-те Божи заповеди</b>.</li>
+        <li>Царе: <b>Саул</b>, <b>Давид</b> (прави <b>Ерусалим</b> столица), <b>Соломон</b> (строи <b>Храма</b> в Ерусалим).</li>
+        <li>След Соломон царството се разделя на <b>Израел</b> (север) и <b>Юдея</b> (юг).</li>
+        <li>През 586 г. пр. Хр. Навуходоносор II превзема Ерусалим: <b>Вавилонският плен</b>.</li>
+        <li>Евреите вярват в <b>един Бог</b>: <b>единобожие</b> (монотеизъм). Това е голямата разлика с Египет и Месопотамия. Свещената им книга е <b>Библията</b> (Старият завет).</li></ul></div>
+    </div>
+    <div class="act" id="jewsQ"></div>
+    <p class="done-note" id="jewsDone"></p>
+  </div>
+</section>
+
+<!-- 12 TERMS -->
+<section class="sec d" id="terms">
+  <div class="wrap">
+    <div class="sh"><span class="bk" data-b="terms">13</span><h2>Понятията</h2></div>
+    <p class="lead">Тези четири думи учителката иска да знаеш наизуст. Прочети ги, после ги намери в играта на памет.</p>
+    <div class="defs">
+      <div><b>Зикурат</b>Стъпаловидна кула-храм в Месопотамия от глинени тухли. На върха е светилището на бога закрилник на града.</div>
+      <div><b>Цивилизация</b>Общество с високо равнище на развитие: има градове, държава, писменост, закони, занаяти и големи постройки.</div>
+      <div><b>Религия</b>Вяра в богове и свръхестествени сили, с храмове, жреци и обреди.</div>
+      <div><b>Империя</b>Голяма държава, която обединява много земи и народи под властта на един владетел, обикновено чрез завоевания.</div>
+    </div>
+    <div class="act"><h3>Игра на памет</h3><p>Обръщай по две карти. Намери думата и нейното значение.</p><div class="mem" id="mem"></div></div>
+    <p class="done-note" id="termsDone"></p>
+  </div>
+</section>
+
+<!-- 13 OPEN -->
+<section class="sec" id="open">
+  <div class="wrap">
+    <div class="sh"><span class="bk" data-b="open">14</span><h2>Отворените въпроси</h2></div>
+    <p class="lead">На контролната може да трябва да пишеш с твои думи. Прочети въпроса, отговори на глас или на лист, после отвори отговора и бъди честен: знаеше ли го?</p>
+    <div id="oqs" style="max-width:820px"></div>
+    <p class="done-note" id="openDone"></p>
+  </div>
+</section>
+
+<!-- 14 TEST -->
+<section class="sec d" id="test">
+  <div class="wrap">
+    <div class="sh"><span class="bk" data-b="test">15</span><h2>Пробната контролна</h2></div>
+    <p class="lead">15 въпроса от целия дял, 12 минути, като в час. Отговорите се показват накрая заедно с оценката. С поне 11 верни (Много добър 5) слагаш златния връх на пирамидата.</p>
+    <div class="exam" id="exam"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2 id="fh">Пирамидата расте</h2>
+    <p id="ft" style="color:var(--ink2)"></p>
+    <div id="bigpyr"></div>
+    <p>Успех на контролната!</p>
+    <button class="btn o" id="reset" type="button" style="margin-top:10px">Започни строежа отначало</button>
+  </div>
+</footer>
+
+<button class="tally" id="tally" type="button" aria-label="Към пирамидата"><span id="tmini"></span><span id="tcnt">0/15</span></button>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var G=window.gsap||null,REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches,FX=!!G&&!REDUCE;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function btn(cls,html){var b=el('button',cls,html);b.type='button';return b}
+function shake(e){if(FX&&e)G.fromTo(e,{x:0},{keyframes:{x:[0,-8,8,-5,5,0]},duration:.4,ease:'none'})}
+/* the page's one motion grammar: a right answer settles like a stone set in place */
+function settle(e){if(FX&&e){G.killTweensOf(e);G.fromTo(e,{y:-10,scaleY:1},{y:0,duration:.32,ease:'power3.in',onComplete:function(){G.fromTo(e,{scaleY:.94},{scaleY:1,duration:.3,ease:'back.out(3)',transformOrigin:'50% 100%'})}})}}
+function after(n,fn){var c=0;return function(){if(++c===n)fn()}}
+var CHK='<span class="chk" aria-hidden="true"></span>';
+
+/* ---------- the building plan ---------- */
+var TIX=[['hero','Основата','Основа'],['map','Картата','Карта'],['nile','Даровете на Нил','Нил'],['eras','Царствата на Египет','Царства'],['meso','Държавите в Месопотамия','Държави'],
+ ['inv','Изобретенията','Изобретения'],['gods','Боговете','Богове'],['law','Законите на Хамурапи','Хамурапи'],['bab','Вавилон в разцвет','Вавилон'],
+ ['pyr','Обществената пирамида','Общество'],['write','Писмеността','Писменост'],['jews','Евреите','Евреи'],['terms','Понятията','Понятия'],['open','Отворените въпроси','Въпроси'],['test','Пробната контролна','Контролна']];
+var N=TIX.length,KEY='drevni-piramida',got={};try{got=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){got={}}
+function idx(id){for(var i=0;i<N;i++)if(TIX[i][0]===id)return i;return -1}
+function pyrSVG(w,h){var s='<svg viewBox="0 0 150 132" width="'+w+'" height="'+h+'" aria-hidden="true">';
+  for(var i=0;i<14;i++){var ww=140-i*9,x=(150-ww)/2,y=124-i*8;s+='<rect class="pl" data-i="'+i+'" x="'+x+'" y="'+y+'" width="'+ww+'" height="7" rx="1"/>'}
+  return s+'<path class="pl" data-i="14" d="M66 12h18l-9-12z"/></svg>'}
+$('tmini').innerHTML=pyrSVG(34,28);$('bigpyr').innerHTML=pyrSVG(420,370).replace('<svg','<svg class="bigpyr"');
+(function(){var rows=[[14],[12,13],[9,10,11],[5,6,7,8],[0,1,2,3,4]],h='';rows.forEach(function(r){h+='<div class="prow">'+r.map(function(i){return '<button type="button" class="pst'+(i===14?' cap':'')+'" data-i="'+i+'"><i>'+(i+1)+'</i>'+TIX[i][2]+'</button>'}).join('')+'</div>'});$('planPyr').innerHTML=h})();
+$$('.pst').forEach(function(b){b.addEventListener('click',function(){var t=TIX[+b.dataset.i][0];var dst=t==='hero'?$('top'):$(t);go(dst)})});
+function go(dst){if(lenis)lenis.scrollTo(dst,{offset:-10});else dst.scrollIntoView({behavior:REDUCE?'auto':'smooth'})}
+function paint(){var n=0;TIX.forEach(function(t,i){var on=!!got[t[0]];if(on)n++;
+    $$('.pl[data-i="'+i+'"]').forEach(function(r){r.setAttribute('fill',on?(i===14?'#D9A82B':'#D6B676'):'none');r.setAttribute('stroke',on?'#2A2016':'#8A7A5A');r.setAttribute('stroke-width',on?'1.4':'1');r.setAttribute('stroke-dasharray',on?'':'2 2')});
+    var p=document.querySelector('.pst[data-i="'+i+'"]');if(p)p.classList.toggle('on',on);
+    var b=document.querySelector('.bk[data-b="'+t[0]+'"]');if(b)b.classList.toggle('on',on)});
+  $('tcnt').textContent=n+'/'+N;$('planSum').textContent=n===N?'Пирамидата е завършена. Готов си за контролната!':'Положени камъни: '+n+' от '+N;
+  $('fh').textContent=n===N?'Пирамидата е завършена':'Пирамидата расте';$('ft').textContent=n===N?'Всички 15 камъка са на мястото си, със златния връх.':'Положени камъни: '+n+' от '+N+'. Остават '+(N-n)+'.';return n}
+paint();
+var tt;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},3000)}
+var P3=null;
+function deliver(id){if(got[id])return;got[id]=1;try{localStorage.setItem(KEY,JSON.stringify(got))}catch(e){}
+  var n=paint(),i=idx(id);if(P3)P3.add(i,true);
+  var b=document.querySelector('.bk[data-b="'+id+'"]');settle(b);
+  var mini=$('tmini').querySelector('.pl[data-i="'+i+'"]');if(FX&&mini)G.fromTo(mini,{y:-14},{y:0,duration:.45,ease:'power3.in'});
+  toast(n===N?'Златният връх е поставен! Пирамидата е завършена.':(i===14?'Златният връх':'Камък '+(i+1))+': '+TIX[i][1]+' ('+n+'/'+N+')')}
+$('tally').addEventListener('click',function(){go($('top'))});
+/* the tally hides while the real pyramid is on screen */
+if(window.IntersectionObserver)new IntersectionObserver(function(e){$('tally').classList.toggle('away',e[0].isIntersecting)},{threshold:.25}).observe($('stage'));
+$('reset').addEventListener('click',function(){if(!confirm('Да изтрием ли целия строеж и да започнем отначало?'))return;try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
+
+/* generic multiple-choice question; wrong answers stay crossed out until the right one is found */
+function choice(host,q,opts,ans,explain,onOk){var w=el('div','q');w.appendChild(el('p','qq',q));var g=el('div','opts');w.appendChild(g);var fb=el('p','fb');fb.setAttribute('aria-live','polite');w.appendChild(fb);var done=false;
+  shuffle(opts.map(function(_,i){return i})).forEach(function(i){var b=btn('opt',opts[i]);b.addEventListener('click',function(){if(done)return;
+    if(i===ans){done=true;b.classList.add('ok');b.innerHTML=CHK+opts[i];fb.className='fb ok';fb.innerHTML='<b>Вярно.</b> '+(explain||'');$$('button',g).forEach(function(x){x.disabled=true});settle(b);if(onOk)onOk()}
+    else{b.classList.add('no');b.disabled=true;shake(b);fb.className='fb no';fb.textContent='Не е това. Опитай пак.'}});g.appendChild(b)});
+  host.appendChild(w);return w}
+function doneNote(id,txt){var d=$(id);d.innerHTML=CHK+txt;d.classList.add('on');settle(d)}
+
+/* keep the big title inside its column */
+(function(){var h=document.querySelector('.htxt h1'),box=h.parentNode;
+  function fit(){h.style.fontSize='';var cs=parseFloat(getComputedStyle(h).fontSize),w=box.clientWidth,m=0;$$('span',h).forEach(function(x){m=Math.max(m,x.scrollWidth)});if(m>w)h.style.fontSize=Math.floor(cs*w/m*.97)+'px'}
+  fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit)})();
+
+/* ================= HERO: the rope ================= */
+var lenis=null;
+var rope=$('rope'),knob=$('knob'),rp=got.hero?1:0,dragging=false,ropeDone=!!got.hero;
+function ropeSet(p){rp=Math.max(0,Math.min(1,p));var w=rope.clientWidth-44;knob.style.left=(22+rp*w-22)+'px';$('ropeDone').style.width=(rp*w)+'px';rope.setAttribute('aria-valuenow',Math.round(rp*100));
+  if(P3)P3.sled(rp);
+  if(!ropeDone){$('rmsg').textContent=rp>0?'Още… '+Math.round(rp*100)+'%':''}
+  if(rp>=.98&&!ropeDone){ropeDone=true;rope.classList.add('fin');$('rmsg').innerHTML=CHK+'Основата е положена! Сега мини през темите отдолу.';deliver('hero')}}
+function ropeFromX(x){var r=rope.getBoundingClientRect();return (x-r.left-22)/(r.width-44)}
+rope.addEventListener('pointerdown',function(e){dragging=true;rope.setPointerCapture(e.pointerId);ropeSet(Math.max(rp,ropeFromX(e.clientX)))});
+rope.addEventListener('pointermove',function(e){if(dragging)ropeSet(ropeFromX(e.clientX))});
+['pointerup','pointercancel'].forEach(function(t){rope.addEventListener(t,function(){dragging=false})});
+rope.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowUp'){ropeSet(rp+.1);e.preventDefault()}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){ropeSet(rp-.1);e.preventDefault()}if(e.key==='End'){ropeSet(1);e.preventDefault()}});
+if(ropeDone){rope.classList.add('fin');$('rmsg').innerHTML=CHK+'Основата вече е положена.'}
+addEventListener('resize',function(){ropeSet(rp)});
+
+if(typeof THREE==='undefined'){$('nogl').hidden=false;$('hhint').hidden=true}else{try{P3=initPyr()}catch(err){console.error(err);$('nogl').hidden=false;$('hhint').hidden=true}}
+ropeSet(rp);
+
+function initPyr(){
+  var T=THREE,stage=$('stage');
+  var R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+  stage.insertBefore(R.domElement,stage.firstChild);
+  var scene=new T.Scene();scene.fog=new T.Fog(0xE9D9B2,70,160);
+  var cam=new T.PerspectiveCamera(34,1,.1,400);cam.position.set(21,13,25);
+  var ctl=new T.OrbitControls(cam,R.domElement);ctl.target.set(1,3.4,0);ctl.enableDamping=true;ctl.enablePan=false;ctl.minPolarAngle=.55;ctl.maxPolarAngle=1.4;ctl.minDistance=18;ctl.maxDistance=70;
+  ctl.autoRotate=!REDUCE&&!!got.hero;ctl.autoRotateSpeed=.45;
+  var ctlTouched=false;ctl.addEventListener('start',function(){ctlTouched=true;ctl.autoRotate=false;$('hhint').hidden=true});
+  scene.add(new T.HemisphereLight(0xFFF1D6,0x8C7448,.55));
+  var sun=new T.DirectionalLight(0xFFE7BE,.8);sun.position.set(-16,24,14);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);var sc=sun.shadow.camera;sc.left=-20;sc.right=20;sc.top=20;sc.bottom=-20;sc.far=90;sun.shadow.bias=-.0005;scene.add(sun);
+  var Mt=function(c,r,m){return new T.MeshStandardMaterial({color:c,roughness:r==null?.9:r,metalness:m||0})};
+  var ground=new T.Mesh(new T.PlaneGeometry(400,400),Mt(0xC2A672,1));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+  /* the Nile with its green banks and palms */
+  var nile=new T.Group();nile.position.set(-24,0,0);nile.rotation.y=.28;scene.add(nile);
+  var riv=new T.Mesh(new T.PlaneGeometry(8,400),Mt(0x2E5BA6,.3,.1));riv.rotation.x=-Math.PI/2;riv.position.y=.03;nile.add(riv);
+  [-1,1].forEach(function(s){var f=new T.Mesh(new T.PlaneGeometry(6,400),Mt(0x6E8A3C,1));f.rotation.x=-Math.PI/2;f.position.set(s*7,.02,0);nile.add(f)});
+  var mTrunk=Mt(0x7B5B36),mLeaf=Mt(0x4F7A34,.8);
+  function palm(x,z,h){var g=new T.Group();var tr=new T.Mesh(new T.CylinderGeometry(.13,.2,h,6),mTrunk);tr.position.y=h/2;tr.castShadow=true;g.add(tr);
+    for(var k=0;k<6;k++){var l=new T.Mesh(new T.BoxGeometry(2.2,.06,.5),mLeaf);l.position.set(Math.cos(k*1.05)*1,h,Math.sin(k*1.05)*1);l.rotation.y=-k*1.05;l.rotation.z=-.35;l.castShadow=true;g.add(l)}
+    g.position.set(x,0,z);g.rotation.z=(Math.random()-.5)*.12;nile.add(g)}
+  [[5.2,-14,3.2],[6.5,-9,2.6],[4.6,-3,3.4],[6.8,3,2.8],[5,9,3],[6.2,15,3.3],[-5.4,-11,3],[-6.3,-2,2.7],[-5,6,3.2],[-6.6,13,2.9]].forEach(function(p){palm(p[0],p[1],p[2])});
+  /* masonry texture for the stone layers */
+  var cv=document.createElement('canvas');cv.width=256;cv.height=64;var g2=cv.getContext('2d');g2.fillStyle='#D6B676';g2.fillRect(0,0,256,64);
+  for(var k=0;k<900;k++){g2.fillStyle=Math.random()<.5?'rgba(120,88,48,'+(Math.random()*.16)+')':'rgba(255,244,214,'+(Math.random()*.2)+')';g2.fillRect(Math.random()*256,Math.random()*64,2+Math.random()*2,2)}
+  g2.fillStyle='rgba(112,82,42,.6)';g2.fillRect(0,0,256,2);g2.fillRect(0,31,256,2);[0,64,128,192].forEach(function(x){g2.fillRect(x,0,2,32)});[32,96,160,224].forEach(function(x){g2.fillRect(x,32,2,32)});
+  var baseTex=new T.CanvasTexture(cv);baseTex.wrapS=baseTex.wrapT=T.RepeatWrapping;
+  var mTop=Mt(0xD9BC80,.95),H=.55,layers=[],ghosts=[],meshes=[];
+  function W(i){return 13-i*.78}
+  for(var i=0;i<14;i++){var w=W(i),tex=baseTex.clone();tex.needsUpdate=true;tex.repeat.set(w/2.4,1);var ms=new T.MeshStandardMaterial({map:tex,roughness:.92});
+    var m=new T.Mesh(new T.BoxGeometry(w,H,w),[ms,ms,mTop,mTop,ms,ms]);m.position.y=i*H+H/2;m.castShadow=true;m.receiveShadow=true;m.visible=false;m.userData.i=i;scene.add(m);layers.push(m);meshes.push(m);
+    var gh=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(w,H,w)),new T.LineBasicMaterial({color:0x8A6A3A,transparent:true,opacity:.35}));gh.position.y=m.position.y;scene.add(gh);ghosts.push(gh)}
+  var capS=W(13)*.82,cap=new T.Mesh(new T.ConeGeometry(capS/Math.SQRT2,1.9,4),Mt(0xD9A82B,.28,.65));cap.rotation.y=Math.PI/4;cap.position.y=14*H+.95;cap.castShadow=true;cap.visible=false;cap.userData.i=14;scene.add(cap);layers.push(cap);meshes.push(cap);
+  var capG=new T.LineSegments(new T.EdgesGeometry(new T.ConeGeometry(capS/Math.SQRT2,1.9,4)),new T.LineBasicMaterial({color:0x8A6A3A,transparent:true,opacity:.35}));capG.rotation.y=Math.PI/4;capG.position.y=cap.position.y;scene.add(capG);ghosts.push(capG);
+  var flash=new T.PointLight(0xFFD27A,0,30);flash.position.set(0,14*H+3,4);scene.add(flash);
+  /* the sledge with the first stone */
+  var sled=new T.Group(),mWood=Mt(0x8A6236);
+  [-.42,.42].forEach(function(z){var r=new T.Mesh(new T.BoxGeometry(2,.12,.14),mWood);r.position.set(0,.06,z);sled.add(r)});
+  for(var s=-2;s<=2;s++){var sl=new T.Mesh(new T.BoxGeometry(.16,.08,1.1),mWood);sl.position.set(s*.4,.15,0);sled.add(sl)}
+  var stx=baseTex.clone();stx.needsUpdate=true;stx.repeat.set(.5,1);var stone=new T.Mesh(new T.BoxGeometry(1.5,.8,1),new T.MeshStandardMaterial({map:stx,roughness:.92}));stone.position.y=.6;stone.castShadow=true;sled.add(stone);
+  var rope3=new T.Mesh(new T.CylinderGeometry(.05,.05,5,5),Mt(0x9C7A44));rope3.rotation.z=Math.PI/2;rope3.position.set(3.3,.35,0);sled.add(rope3);
+  sled.position.set(-8,0,W(0)/2+2.2);scene.add(sled);
+  var SX0=-8,SX1=0;
+  var dust=new T.Mesh(new T.RingGeometry(.5,.9,40),new T.MeshBasicMaterial({color:0xF3E6C6,transparent:true,opacity:0,side:T.DoubleSide}));dust.rotation.x=-Math.PI/2;scene.add(dust);
+
+  var pending=[],vis=true,playing=false;
+  function show(i,anim){var m=layers[i];if(m.visible&&!anim)return;ghosts[i].visible=false;m.visible=true;
+    if(!anim||!FX){m.position.y=i<14?i*H+H/2:14*H+.95;return}
+    var ty=i<14?i*H+H/2:14*H+.95,quick=pending.length>0;playing=true;m.position.y=ty+7;
+    G.to(m.position,{y:ty,duration:quick?.35:.6,ease:'power3.in',onComplete:function(){
+      G.fromTo(m.scale,{y:.82},{y:1,duration:.35,ease:'back.out(3)'});
+      dust.position.y=ty-(i<14?H/2:.95)+.02;dust.scale.set(W(Math.min(i,13))*.6,W(Math.min(i,13))*.6,1);dust.material.opacity=.7;
+      G.to(dust.scale,{x:dust.scale.x*1.6,y:dust.scale.y*1.6,duration:.7,ease:'power2.out'});G.to(dust.material,{opacity:0,duration:.7});
+      if(i===14){flash.intensity=3;G.to(flash,{intensity:0,duration:1.6,ease:'power2.out'})}
+      setTimeout(function(){playing=false;flush()},quick?120:380)}})}
+  function flush(){if(!vis||playing||!pending.length)return;var i=pending.shift();show(i,true)}
+  TIX.forEach(function(t,i){if(got[t[0]])show(i,false)});
+  if(got.hero)sled.visible=false;
+
+  var tmp=new T.Vector3(),tagged=null,tag=$('ptag');
+  function size(){var w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;
+    var far=w/h<.9?1.6:1.2;cam.position.set(21*far,13*far,25*far);cam.updateProjectionMatrix()}
+  size();addEventListener('resize',size);
+  new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)setTimeout(flush,250)}).observe(stage);
+  function placeTag(){if(!tagged){tag.hidden=true;return}var i=tagged.userData.i;tmp.set(0,tagged.position.y+(i<14?H/2:.95),W(Math.min(i,13))/2);tmp.project(cam);
+    tag.style.left=((tmp.x+1)/2*stage.clientWidth)+'px';tag.style.top=((1-tmp.y)/2*stage.clientHeight)+'px'}
+  var ray=new T.Raycaster(),ptr=new T.Vector2(),down=null;
+  R.domElement.addEventListener('pointerdown',function(e){down=[e.clientX,e.clientY]});
+  R.domElement.addEventListener('pointerup',function(e){if(!down||Math.abs(e.clientX-down[0])+Math.abs(e.clientY-down[1])>8)return;var r=R.domElement.getBoundingClientRect();
+    ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ptr,cam);
+    var hit=ray.intersectObjects(meshes.filter(function(m){return m.visible}))[0];
+    if(!hit){tagged=null;tag.hidden=true;return}tagged=hit.object;var i=tagged.userData.i;
+    tag.innerHTML='<b>'+TIX[i][1]+'</b>Камък '+(i+1)+' от '+N+'<br><button type="button">Към темата</button>';tag.hidden=false;
+    tag.querySelector('button').addEventListener('click',function(){var t=TIX[i][0];go(t==='hero'?$('top'):$(t))});placeTag()});
+  (function loop(){requestAnimationFrame(loop);if(!vis)return;ctl.update();placeTag();R.render(scene,cam)})();
+  return {add:function(i,anim){if(i===0){if(!REDUCE)setTimeout(function(){if(!ctlTouched)ctl.autoRotate=true},2500);if(FX){G.to(sled.position,{y:-1.2,duration:.5,ease:'power2.in',onComplete:function(){sled.visible=false}})}else sled.visible=false}
+      pending.push(i);flush()},
+    sled:function(p){if(!got.hero)sled.position.x=SX0+(SX1-SX0)*p}};
+}
+
+/* ================= 1. MAP ================= */
+(function(){var Q=[['egypt','Египет','Египет се ражда в долината на Нил, в Североизточна Африка.'],['meso','Месопотамия','Месопотамия, Междуречието, е между Тигър и Ефрат.'],['nile','река Нил','Нил тече от юг на север към Средиземно море.'],
+  ['euph','река Ефрат','Ефрат е западната от двете реки на Месопотамия.'],['tig','река Тигър','Тигър е източната река.'],['med','Средиземно море','В Средиземно море се влива Нил.'],['red','Червено море','Червено море е на изток от Египет.'],['gulf','Персийски залив','Тигър и Ефрат се вливат в Персийския залив.']];
+  var NAME={egypt:'Египет',meso:'Месопотамия',nile:'река Нил',euph:'река Ефрат',tig:'река Тигър',med:'Средиземно море',red:'Червено море',gulf:'Персийския залив'};
+  var k=0,svg=$('mapSvg'),fb=$('mapFb');
+  function ask(){if(k<Q.length){$('mapNow').textContent=Q[k][1];$('mapCnt').textContent=(k+1)+'/'+Q.length}else{$('mapNow').textContent='Готово!';$('mapCnt').textContent='8/8'}}
+  function mark(t){var l=$('l-'+t);if(l)l.classList.add('on');var r=svg.querySelector('.rg[data-t="'+t+'"],.sea[data-t="'+t+'"]');if(r)r.classList.add('on');var rv={nile:'r-nile',euph:'r-euph',tig:'r-tig'}[t];if(rv)$(rv).classList.add('on')}
+  if(got.map){Q.forEach(function(q){mark(q[0])});k=Q.length;$('cres').classList.add('on')}
+  ask();
+  svg.addEventListener('click',function(e){if(k>=Q.length)return;var ts=document.elementsFromPoint(e.clientX,e.clientY).map(function(x){return x.getAttribute&&x.getAttribute('data-t')}).filter(Boolean);
+    var want=Q[k][0];
+    if(ts.indexOf(want)>=0){mark(want);fb.className='fb ok';fb.innerHTML=CHK+Q[k][2];settle($('l-'+want));k++;ask();
+      if(k===Q.length){$('cres').classList.add('on');fb.innerHTML=CHK+'Всичко е намерено! Жълтата дъга е <b>Плодородният полумесец</b>.';deliver('map')}}
+    else{fb.className='fb no';fb.textContent=ts.length?'Това е '+NAME[ts[0]]+'. Търсим '+Q[k][1]+'.':'Там няма нищо. Търсим '+Q[k][1]+'.';shake($('mapNow'))}});
+})();
+
+/* ================= 2. NILE ================= */
+(function(){var sp='',wh='';[[176,256],[344,424]].forEach(function(a){for(var x=a[0];x<=a[1];x+=10){sp+='<path d="M'+x+' 146v-7M'+x+' 141l-3-3M'+x+' 141l3-3"/>';wh+='<path d="M'+x+' 146v-22M'+x+' 126l-3-4M'+x+' 126l3-4M'+x+' 132l-3-4M'+x+' 132l3-4"/>'}});
+  $('sprout').innerHTML=sp;$('wheat').innerHTML=wh;
+  var S=[[124,0,0,0,'<b>Ахет, разливът (юли – октомври).</b> Дъждовете далеч на юг пълнят Нил. Реката прелива и залива нивите. Селяните не орат: тогава работят по строежите на фараона.'],
+    [170,1,1,0,'<b>Перет, сеитбата (ноември – февруари).</b> Водата се оттегля и оставя черна <b>тиня</b>. Тя е като тор: прави земята много плодородна. Селяните орат и сеят пшеница, ечемик и лен.'],
+    [170,1,0,1,'<b>Шему, жътвата (март – юни).</b> Житото узрява. Жънат и пълнят хамбарите. Писарите записват реколтата, а част от нея се дава като данък на фараона.']];
+  var seen={},seg=$$('#seasons button');
+  function setS(i){var s=S[i];$('water').style.transform='translateY('+s[0]+'px)';$('silt').setAttribute('opacity',s[1]);$('sprout').setAttribute('opacity',s[2]);$('wheat').setAttribute('opacity',s[3]);
+    seg.forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.s===i)});$('seasonTx').innerHTML=s[4];seen[i]=1;check()}
+  seg.forEach(function(b){b.addEventListener('click',function(){setS(+b.dataset.s)})});
+  var qs=0;
+  var host=$('nileQ');
+  choice(host,'Какво оставят разливите на Нил по нивите?',['Плодородна черна тиня','Сол и пясък','Камъни от планините'],0,'Тинята прави земята плодородна.',function(){qs++;check()});
+  choice(host,'Развито ли е земеделието около реките Нил, Тигър и Ефрат?',['Да, водата и тинята дават богати реколти','Не, там е само пустиня','Не, хората живеят само от лов'],0,'Затова там се раждат първите цивилизации.',function(){qs++;check()});
+  choice(host,'Кой нарича Египет „дар на Нил“?',['Херодот','Хамурапи','Менес'],0,'Херодот е древногръцки историк. Той е посетил Египет.',function(){qs++;check()});
+  function check(){if(qs===3&&seen[0]&&seen[1]&&seen[2]&&!got.nile){doneNote('nileDone','И трите сезона и трите въпроса! Камъкът е положен.');deliver('nile')}else if(qs===3&&!got.nile&&!(seen[1]&&seen[2])){$('nileDone').classList.add('on');$('nileDone').textContent='Мини и през трите сезона горе, за да положиш камъка.'}}
+  setS(0);
+})();
+
+/* ================= 3. ERAS ================= */
+(function(){var E=[['Обединението','ок. 3100 г. пр. Хр.','<b>Менес</b> (Нармер), цар на Горен Египет, обединява Горен и Долен Египет. Столица е Мемфис. Фараонът носи двойна корона.'],
+  ['Старо царство','ок. 2700 – 2200 г. пр. Хр.','„Времето на пирамидите“. Строят се пирамидите в Гиза: на Хеопс, Хефрен и Микерин, и Сфинксът. Столица: Мемфис.'],
+  ['Средно царство','ок. 2050 – 1750 г. пр. Хр.','Египет отново е обединен, столица е Тива. Копаят се канали, развиват се занаятите и търговията. Накрая нахлуват хиксосите.'],
+  ['Ново царство','ок. 1550 – 1070 г. пр. Хр.','Египет става <b>империя</b>: завоюва Нубия, Палестина и Сирия. Фараони: Тутмос III, Рамзес II, Тутанкамон. Храмовете в Карнак и Луксор, гробниците в Долината на царете.']];
+  var tl=$('tl'),pool=$('erasPool'),k=0,slots=[];
+  E.forEach(function(e,i){var s=el('div','slot','<span class="n">'+(i+1)+'.</span>');tl.appendChild(s);slots.push(s)});
+  function fill(i){var s=slots[i],e=E[i];s.classList.add('full');s.innerHTML='<span class="n">'+(i+1)+'.</span><h4>'+e[0]+'</h4><span class="dt">'+e[1]+'</span><p>'+e[2]+'</p>'}
+  function finish(){var host=$('erasQ');choice(host,'Кой обединява Египет?',['Менес','Хамурапи','Рамзес II','Хеопс'],0,'Менес обединява Горен и Долен Египет около 3100 г. пр. Хр.',function(){doneNote('erasDone','Царствата са подредени. Камъкът е положен.');deliver('eras')})}
+  if(got.eras){E.forEach(function(_,i){fill(i)});k=4;doneNote('erasDone','Царствата вече са подредени.');return}
+  shuffle(E.map(function(_,i){return i})).forEach(function(i){var b=btn('card',E[i][0]+'<small>'+E[i][1]+'</small>');b.addEventListener('click',function(){
+    if(i===k){b.remove();fill(i);settle(slots[i]);k++;if(k===4)finish()}else{shake(b);toast(k===0?'Започни от най-старото: кога Египет става една държава?':'Не, търсим следващия период след „'+E[k-1][0]+'“.')}});pool.appendChild(b)});
+})();
+
+/* ================= 4. MESO STATES ================= */
+(function(){var S=[['Шумер','Първите градове-държави: Ур, Урук, Лагаш. Изобретяват клинописа.'],['Акад','Цар Саргон създава първата империя в Месопотамия.'],['Вавилонско царство','Цар Хамурапи и първите писани закони.'],
+  ['Асирия','Жестока армия, столица Ниневия, библиотеката на Ашурбанипал.'],['Нововавилонско царство','Навуходоносор II, Висящите градини и портата на Ищар.']];
+  var box=$('mesoMatch'),L=el('div','col'),Rr=el('div','col'),sel=null,left=0,fb=$('mesoFb');box.appendChild(L);box.appendChild(Rr);
+  S.forEach(function(s,i){var b=btn('mi st',s[0]);b.dataset.i=i;b.addEventListener('click',function(){if(b.disabled)return;$$('.mi.st',L).forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');sel=i});L.appendChild(b)});
+  shuffle(S.map(function(_,i){return i})).forEach(function(i){var b=btn('mi',S[i][1]);b.addEventListener('click',function(){if(b.disabled)return;
+    if(sel===null){fb.className='fb no';fb.textContent='Първо докосни държава отляво.';return}
+    if(sel===i){var l=L.querySelector('[data-i="'+i+'"]');[l,b].forEach(function(x){x.classList.remove('sel');x.classList.add('ok');x.disabled=true});b.innerHTML=CHK+'<b>'+S[i][0]+':</b> '+S[i][1];settle(b);sel=null;left++;fb.className='fb ok';fb.textContent='Вярно!';
+      if(left===S.length){fb.innerHTML=CHK+'Всичките пет държави са свързани.';deliver('meso')}}
+    else{shake(b);fb.className='fb no';fb.textContent='Това не е за '+S[sel][0]+'. Опитай друго описание.'}});Rr.appendChild(b)});
+  if(got.meso){$$('.mi',box).forEach(function(x){x.classList.add('ok');x.disabled=true});fb.className='fb ok';fb.innerHTML=CHK+'Вече си свързал държавите.'}
+})();
+
+/* ================= 5. INVENTIONS ================= */
+(function(){var I=[['Колелото','m','Днес: коли, велосипеди, влакове.'],['Клинописът','m','Една от първите писмености в света.'],['60 минути в часа и 360° в кръга','m','Месопотамците броят по 60. Затова часовникът ни има 60 минути.'],
+  ['Грънчарското колело','m','Съдовете стават бързо и равни.'],['Седмицата от 7 дни','m','Свързана е с наблюдението на Луната и планетите.'],['Зикуратът','m','Стъпаловидната кула-храм.'],['Първите писани закони','m','Законите на Хамурапи.'],
+  ['Пирамидите','e','Гробници на фараоните.'],['Йероглифите','e','Писмото с рисунки-знаци.'],['Папирусът','e','Материал за писане от растение край Нил. От него идва думата „хартия“ на някои езици (paper).'],['Календарът с 365 дни','e','Египтяните следят разливите на Нил и звездите. Нашият календар идва от техния.'],['Мумифицирането','e','Запазване на тялото за задгробния живот.']];
+  var order=shuffle(I.map(function(_,i){return i})),k=0,deck=$('deck'),miss=0;
+  var card=el('div','dcard'),t=el('div','t'),nt=el('div','nt'),pr=el('p','prog');card.appendChild(t);card.appendChild(nt);
+  var bins=el('div','bins'),bm=btn('bin','Месопотамия'),be=btn('bin lap','Египет');bins.appendChild(bm);bins.appendChild(be);deck.appendChild(pr);deck.appendChild(card);deck.appendChild(bins);
+  function show(){if(k>=order.length){t.textContent='Всички изобретения са сортирани!';nt.innerHTML=CHK+'Камъкът е положен.';bm.disabled=be.disabled=true;pr.textContent=I.length+'/'+I.length;return}
+    t.textContent=I[order[k]][0];nt.textContent='Откъде идва?';pr.textContent=(k+1)+'/'+I.length}
+  function put(c){var it=I[order[k]];if(it[1]===c){$(c==='m'?'trM':'trE').insertAdjacentHTML('beforeend','<span>'+it[0]+'</span>');nt.innerHTML=CHK+'Вярно. '+it[2];settle(card);k++;bm.disabled=be.disabled=true;
+      setTimeout(function(){bm.disabled=be.disabled=false;show();if(k===order.length&&!got.inv)deliver('inv')},1500)}
+    else{shake(card);nt.textContent='Не. Помисли пак: '+(it[1]==='m'?'това е от Междуречието.':'това е от земята на фараоните.')}}
+  bm.addEventListener('click',function(){put('m')});be.addEventListener('click',function(){put('e')});
+  if(got.inv){I.forEach(function(it){$(it[1]==='m'?'trM':'trE').insertAdjacentHTML('beforeend','<span>'+it[0]+'</span>')});k=order.length}
+  show();
+})();
+
+/* ================= 6. GODS ================= */
+(function(){var E=[['Ра (Амон-Ра)','бог на слънцето, главният бог'],['Озирис','бог на отвъдния свят, съди мъртвите'],['Изида','богиня майка, съпруга на Озирис'],['Хор','бог със соколова глава, закрилник на фараона'],['Анубис','с глава на чакал, пази гробниците, бог на мумифицирането'],['Тот','бог на мъдростта и писмеността, с глава на ибис'],['Сет','бог на пустинята и бурите, убива Озирис']];
+  var M=[['Ану','бог на небето, баща на боговете'],['Енлил','бог на въздуха и вятъра'],['Енки (Еа)','бог на водите и мъдростта'],['Шамаш','бог на слънцето и справедливостта'],['Син','бог на Луната'],['Иштар','богиня на любовта и войната'],['Мардук','главният бог на Вавилон']];
+  function pan(id,a){$(id).innerHTML=a.map(function(g){return '<div class="god"><b>'+g[0]+'</b><span>'+g[1]+'</span></div>'}).join('')}
+  pan('panE',E);pan('panM',M);
+  var R=[['С глава на чакал пазя гробниците и помагам при мумифицирането.',['Анубис','Тот','Енки'],'Анубис е египетски бог.'],
+    ['Аз съм богът на слънцето. Всеки ден плавам с лодка по небето. Фараонът е мой син.',['Ра','Шамаш','Мардук'],'Ра е главният бог на Египет.'],
+    ['Аз съм богът на слънцето и справедливостта. На стелата подавам властта на цар Хамурапи.',['Шамаш','Ра','Хор'],'Шамаш е месопотамски бог.'],
+    ['Аз съм главният бог на Вавилон. Победих чудовището Тиамат.',['Мардук','Озирис','Ану'],'Мардук е закрилникът на Вавилон.'],
+    ['Аз съдя душите на мъртвите в отвъдния свят.',['Озирис','Енлил','Иштар'],'Озирис е египетски бог.'],
+    ['Аз съм богинята на любовта и войната. Една от портите на Вавилон носи моето име.',['Иштар','Изида','Сет'],'Иштар е месопотамска богиня.'],
+    ['Имам глава на сокол и закрилям фараона.',['Хор','Анубис','Син'],'Хор е синът на Озирис и Изида.']];
+  var host=$('godsQ'),fin=after(R.length,function(){doneNote('godsDone','Позна всички богове! Камъкът е положен.');deliver('gods')});
+  R.forEach(function(r){choice(host,r[0],r[1],0,r[2],fin)});
+  if(got.gods)doneNote('godsDone','Боговете вече са разпознати.');
+})();
+
+/* ================= 7. HAMMURABI ================= */
+(function(){var C=[['Срутената къща','Строител построил къща, но я направил лошо. Къщата се срутила и убила собственика ѝ.',['Строителят се наказва със смърт','Строителят плаща малка глоба','Никой не е виновен'],0,'Закон 229: ако къщата убие собственика, строителят се наказва със смърт. Строгите закони карат майсторите да работят добре.'],
+  ['Избитото око','Свободен човек избил окото на друг свободен човек.',['И на него избиват окото','Той трябва да се извини','Плаща една овца'],0,'Закон 196: „око за око“. Наказанието е същото като вредата.'],
+  ['Скъсаната дига','Човек не поддържал дигата на нивата си. Тя се скъсала и водата наводнила нивите на съседите.',['Той плаща зърното, което е унищожил','Съседите сами са виновни','Боговете ще решат'],0,'Закон 53: който не пази дигата си, плаща загубите. Водата в Месопотамия е важна и опасна.'],
+  ['Окото на роба','Свободен човек избил окото на роб.',['Плаща половината от цената на роба','И на него избиват окото','Става роб'],0,'Закон 199: законите не са еднакви за всички. За роба се плаща, а за свободния важи „око за око“.']];
+  var host=$('cases'),fin=after(C.length,function(){deliver('law')});
+  C.forEach(function(c){var d=el('div','case','<h4>'+c[0]+'</h4><p>'+c[1]+'</p>');host.appendChild(d);var lw=el('p','law','<b>Законът:</b> '+c[4]);
+    choice(d,'Твоята присъда:',c[2],c[3],'',function(){lw.classList.add('on');fin()});d.appendChild(lw)});
+})();
+
+/* ================= 8. BABYLON ================= */
+(function(){var B=[['Портата на Ищар','Огромна порта от сини глазирани тухли, украсена със златисти лъвове, бикове и дракони. Посветена на богинята Иштар. Построена при Навуходоносор II. Днес е възстановена в музей в Берлин.'],
+  ['Висящите градини','Тераси с дървета и цветя, поливани с вода от Ефрат. Според легендата Навуходоносор II ги построил за съпругата си. Едно от седемте чудеса на древния свят.'],
+  ['Зикуратът Етеменанки','Огромна стъпаловидна кула-храм на бог Мардук, висока около 90 метра. Смята се, че тя е „Вавилонската кула“ от Библията.'],
+  ['Стените','Дебели двойни стени около града. По тях можела да мине колесница. Вавилон е най-големият град на своето време.'],
+  ['Река Ефрат','Вавилон е построен на Ефрат. Реката дава вода за нивите и градините и е път за търговията.']];
+  var seen={},pins=$$('#city .pin'),info=$('binfo'),qs=0;
+  pins.forEach(function(p){p.addEventListener('click',function(){var i=+p.dataset.p;pins.forEach(function(x){x.setAttribute('aria-expanded',x===p)});p.classList.add('seen');seen[i]=1;
+    info.innerHTML='<h4>'+B[i][0]+'</h4><p>'+B[i][1]+'</p>';settle(info);check()})});
+  var host=$('babQ');
+  choice(host,'При кой цар Вавилон е в разцвет за пръв път?',['Хамурапи','Навуходоносор II','Саргон'],0,'Хамурапи (XVIII в. пр. Хр.) прави Вавилон столица на цяла Месопотамия.',function(){qs++;check()});
+  choice(host,'При кой цар са построени Висящите градини и портата на Ищар?',['Навуходоносор II','Хамурапи','Рамзес II'],0,'Навуходоносор II управлява Нововавилонското царство (VI в. пр. Хр.). През 586 г. пр. Хр. той превзема Ерусалим.',function(){qs++;check()});
+  function check(){if(Object.keys(seen).length===5&&qs===2&&!got.bab){doneNote('babDone','Обиколи Вавилон. Камъкът е положен.');deliver('bab')}}
+  if(got.bab)pins.forEach(function(p){p.classList.add('seen')});
+})();
+
+/* ================= 9. SOCIAL PYRAMID ================= */
+(function(){var P={e:[['Фараон','Владетелят. Смятан е за бог на земята. Цялата земя е негова.'],['Жреци и благородници','Жреците служат в храмовете; благородниците управляват областите (номите).'],['Писари и воини','Писарите знаят да пишат и смятат: записват данъците. Воините пазят страната.'],['Занаятчии и търговци','Правят съдове, бижута, оръжия; търгуват по Нил.'],['Селяни','Най-многобройни. Обработват земята, плащат данъци, строят пирамидите в разлива.'],['Роби','Най-долу. Обикновено пленници от войните. Нямат права.']],
+   m:[['Цар','Владее държавата, издава законите, смята се за избран от боговете.'],['Жреци и знатни','Служат на боговете в зикуратите, имат много земя.'],['Свободни: търговци, занаятчии, земеделци','Имат права по законите, плащат данъци.'],['Роби','Пленници или длъжници. Те са собственост на господаря си.']]};
+  var done={e:!!got.pyr,m:!!got.pyr},cur='e',k=0;
+  function draw(){var a=P[cur],n=a.length,h='';a.forEach(function(t,i){var w=34+66*i/(n-1);h+='<div class="tier'+(done[cur]||i<k?' full':'')+(i===0?' top':'')+'" style="width:'+w+'%">'+(done[cur]||i<k?t[0]:'?')+'</div>'});$('spyr').innerHTML=h;
+    var pool=$('spool');pool.innerHTML='';$('snote').textContent=done[cur]?'Тази пирамида е построена.':'Кой е най-горе?';
+    if(done[cur])return;
+    shuffle(a.map(function(_,i){return i})).forEach(function(i){if(i<k)return;var b=btn('card',a[i][0]);b.addEventListener('click',function(){
+      if(i===k){b.remove();k++;var tiers=$$('.tier',$('spyr'));tiers[i].classList.add('full');tiers[i].textContent=a[i][0];settle(tiers[i]);$('snote').innerHTML='<b>'+a[i][0]+':</b> '+a[i][1];
+        if(k===a.length){done[cur]=true;$$('#ptabs button').forEach(function(x){if(x.dataset.k===cur)x.classList.add('ok')});
+          if(done.e&&done.m){doneNote('pyrDone','И двете пирамиди са построени. Камъкът е положен.');deliver('pyr')}else{$('snote').innerHTML+='<br><b>Готово!</b> Сега построй и другата пирамида.'}}}
+      else{shake(b);$('snote').textContent=k===0?'Не е най-горе. Кой управлява всички?':'Не е това. Кой е точно под „'+a[k-1][0]+'“?'}});pool.appendChild(b)})}
+  $$('#ptabs button').forEach(function(b){if(done[b.dataset.k])b.classList.add('ok');b.addEventListener('click',function(){cur=b.dataset.k;k=0;$$('#ptabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});draw()})});
+  draw();if(got.pyr)doneNote('pyrDone','И двете пирамиди вече са построени.');
+})();
+
+/* ================= 10. WRITING ================= */
+(function(){var W=[['Пише се върху папирус','h'],['Пише се върху глинени плочки','k'],['Знаците са малки рисунки','h'],['Знаците приличат на клинове','k'],['Създаден от шумерите','k'],['Създадени в Египет','h'],['Пише се с тръстикова пръчица в мокра глина','k'],['Разчетени от французина Шамполион','h'],['Помогна Розетският камък','h'],['Плочките се изпичат, за да траят','k']];
+  var chips=$('wchips'),sel=null,left=W.length,fb=$('wFb');
+  function addTo(c,t){$$('.scol[data-c="'+c+'"]')[0].insertAdjacentHTML('beforeend','<span>'+t+'</span>')}
+  if(got.write){W.forEach(function(w){addTo(w[1],w[0])});doneNote('writeDone','Писмеността вече е преговорена.')}
+  else W.forEach(function(w,i){var b=btn('chip',w[0]);b.addEventListener('click',function(){$$('.chip',chips).forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');sel=i});chips.appendChild(b)});
+  $$('.scol').forEach(function(c){c.addEventListener('click',function(){if(sel===null){if(left){fb.className='fb no';fb.textContent='Първо докосни твърдение.'}return}
+    var w=W[sel],b=chips.children[$$('.chip',chips).indexOf(chips.querySelector('.sel'))];
+    if(w[1]===c.dataset.c){addTo(w[1],w[0]);b.remove();sel=null;left--;settle(c);fb.className='fb ok';fb.textContent='Вярно!';
+      if(!left){fb.innerHTML=CHK+'Всичко е подредено.';doneNote('writeDone','Писмеността е преговорена. Камъкът е положен.');deliver('write')}}
+    else{shake(b);fb.className='fb no';fb.textContent='Не. „'+w[0]+'“ е за '+(w[1]==='h'?'йероглифите.':'клинописа.')}})});
+  /* playful wedge tablet */
+  function wedge(x,y,o){if(o===0)return '<path d="M'+x+' '+y+'l-5 0l5 7l5-7z M'+x+' '+(y+6)+'v14" />';if(o===1)return '<path d="M'+x+' '+y+'l0-5l7 5l-7 5z M'+(x+6)+' '+y+'h14"/>';return '<path d="M'+(x+12)+' '+(y-6)+'l-12 6l12 6" fill="none"/>'}
+  function tab(){var s=($('nameIn').value||'').trim().slice(0,12)||'?',w=s.length*34+20,h='';
+    for(var i=0;i<s.length;i++){var c=s.charCodeAt(i),n=1+c%3,x=14+i*34;for(var j=0;j<n;j++){var o=(c>>j)%3;h+=wedge(x+(o===1?0:8)+(j%2)*6,14+j*14,o)}}
+    $('tablet').innerHTML='<svg width="'+w+'" height="66" viewBox="0 0 '+w+' 66" role="img" aria-label="Името ти с клинови знаци"><g fill="#4A2E18" stroke="#4A2E18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+h+'</g></svg>'}
+  $('nameIn').addEventListener('input',tab);tab();
+})();
+
+/* ================= 11. HEBREWS ================= */
+(function(){var H=['Авраам отвежда своя род в Ханаан','Евреите се преселват в Египет и стават роби','Мойсей извежда евреите от Египет (Изходът)','На планината Синай Мойсей получава 10-те Божи заповеди','Цар Давид прави Ерусалим столица','Цар Соломон построява Храма в Ерусалим','Царството се разделя на Израел и Юдея','Вавилонският плен (586 г. пр. Хр.)'];
+  var cur=shuffle(H.map(function(_,i){return i})),list=$('rl'),fb=$('rlFb'),ok=!!got.jews,qs=0;
+  if(ok)cur=H.map(function(_,i){return i});
+  var UP='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',DN=UP.replace('M3 10l5-5 5 5','M3 6l5 5 5-5');
+  function draw(mark){list.innerHTML='';cur.forEach(function(h,p){var li=el('li',mark?(h===p?'ok':'bad'):(ok?'ok':''));li.innerHTML='<span class="tx">'+H[h]+'</span>';
+      if(!ok){var mv=el('div','mv'),u=btn('',UP),d=btn('',DN);u.setAttribute('aria-label','Нагоре');d.setAttribute('aria-label','Надолу');u.disabled=p===0;d.disabled=p===cur.length-1;
+        u.addEventListener('click',function(){var t=cur[p-1];cur[p-1]=cur[p];cur[p]=t;draw();list.children[p-1].querySelector('button').focus()});
+        d.addEventListener('click',function(){var t=cur[p+1];cur[p+1]=cur[p];cur[p]=t;draw();var b=list.children[p+1].querySelectorAll('button');b[b.length-1].focus()});mv.appendChild(u);mv.appendChild(d);li.appendChild(mv)}
+      list.appendChild(li)})}
+  draw();
+  $('rlChk').addEventListener('click',function(){if(ok)return;var good=cur.filter(function(h,p){return h===p}).length;
+    if(good===H.length){ok=true;draw();fb.className='fb ok';fb.innerHTML=CHK+'Целият ред е верен!';$('rlChk').disabled=true;settle(list);check()}
+    else{draw(true);fb.className='fb no';fb.textContent='На мястото си са '+good+' от '+H.length+'. Зелените са верни; премести червените.';shake(list)}});
+  if(ok){$('rlChk').disabled=true}
+  var host=$('jewsQ');
+  choice(host,'Какво отличава религията на евреите от тази на египтяните и месопотамците?',['Вярват в един Бог (единобожие)','Вярват в много богове','Почитат фараона като бог'],0,'Единобожието (монотеизмът) е голямата нова идея на евреите. От него по-късно произлизат християнството и ислямът.',function(){qs++;check()});
+  choice(host,'Как се казва свещената книга на евреите?',['Библията (Старият завет)','Книгата на мъртвите','Епосът за Гилгамеш'],0,'В Библията е записана историята на евреите.',function(){qs++;check()});
+  function check(){if(ok&&qs===2&&!got.jews){doneNote('jewsDone','Историята на евреите е преговорена. Камъкът е положен.');deliver('jews')}}
+})();
+
+/* ================= 12. TERMS (memory) ================= */
+(function(){var P=[['Зикурат','Стъпаловидна кула-храм в Месопотамия'],['Цивилизация','Градове, държава, писменост, закони'],['Религия','Вяра в богове и свръхестествени сили'],['Империя','Огромна държава с много народи и един владетел'],['Фараон','Владетелят на Египет, смятан за бог'],['Папирус','Материал за писане от растение край Нил']];
+  var cards=[];P.forEach(function(p,i){cards.push({i:i,t:p[0],term:1});cards.push({i:i,t:p[1]})});cards=shuffle(cards);
+  var box=$('mem'),open=[],found=0,lock=false;
+  var BACK='<svg class="b" viewBox="0 0 28 22" aria-hidden="true"><rect x="2" y="15" width="24" height="5" fill="#D6B676"/><rect x="6" y="9" width="16" height="5" fill="#D6B676"/><path d="M10 8h8l-4-6z" fill="#D9A82B"/></svg>';
+  cards.forEach(function(c){var b=btn('mc',BACK+'<span class="f'+(c.term?' term':'')+'">'+c.t+'</span>');b.setAttribute('aria-label','Карта');c.b=b;
+    b.addEventListener('click',function(){if(lock||b.classList.contains('open')||b.classList.contains('ok'))return;b.classList.add('open');b.setAttribute('aria-label',c.t);open.push(c);
+      if(open.length===2){var a=open[0],z=open[1];if(a.i===z.i){[a,z].forEach(function(x){x.b.classList.remove('open');x.b.classList.add('ok');x.b.disabled=true;settle(x.b)});open=[];found++;
+          if(found===P.length){doneNote('termsDone','Всички двойки са намерени. Камъкът е положен.');deliver('terms')}}
+        else{lock=true;setTimeout(function(){[a,z].forEach(function(x){x.b.classList.remove('open');x.b.setAttribute('aria-label','Карта')});open=[];lock=false},1100)}}});box.appendChild(b)});
+  if(got.terms){cards.forEach(function(c){c.b.classList.add('ok');c.b.disabled=true});doneNote('termsDone','Понятията вече са намерени.')}
+})();
+
+/* ================= 13. OPEN QUESTIONS ================= */
+(function(){var O=[['Къде се зараждат Древен Египет и държавите в Месопотамия?','Египет се заражда в Североизточна Африка, в долината и делтата на река Нил. Месопотамия (Междуречието) е между реките Тигър и Ефрат, днес в Ирак. И двете цивилизации се раждат край големи реки, защото там има вода и плодородна земя.'],
+  ['Какво е значението на река Нил за разцвета на Египет?','Всяка година Нил прелива и след това оставя плодородна черна тиня. В нея се отглеждат пшеница, ечемик и лен, затова земеделието е много развито. Нил дава вода и е главният път за лодките. Затова Херодот казва: „Египет е дар на Нил.“'],
+  ['Кои са периодите на Древен Египет?','Старо царство (ок. 2700–2200 г. пр. Хр.): строят се пирамидите. Средно царство (ок. 2050–1750 г. пр. Хр.): столица Тива, канали, търговия. Ново царство (ок. 1550–1070 г. пр. Хр.): Египет е империя, фараони Рамзес II и Тутанкамон.'],
+  ['Кой обединява Египет?','Около 3100 г. пр. Хр. Менес (Нармер), цар на Горен Египет, обединява Горен и Долен Египет. Столица става Мемфис.'],
+  ['Кои са държавите в Месопотамия?','Шумер (градове-държави Ур, Урук, Лагаш), Акад (Саргон, първата империя), Вавилонско царство (Хамурапи), Асирия (столица Ниневия), Нововавилонско царство (Навуходоносор II).'],
+  ['Какво създават обществата в Месопотамия, което използваме и днес?','Колелото и грънчарското колело, клинописа, шестдесетичната бройна система (60 минути, 60 секунди, 360° в кръга), седмицата от 7 дни, първите писани закони, напоителните канали, познания по астрономия.'],
+  ['Какви са религиозните вярвания на египтяните и месопотамците?','И двата народа вярват в много богове (многобожие). В Египет: Ра (слънцето), Озирис (отвъдния свят), Изида, Хор, Анубис; фараонът е бог на земята; вярват в задгробния живот и мумифицират мъртвите. В Месопотамия: Ану, Енлил, Енки, Шамаш, Иштар, Мардук (главният бог на Вавилон); храмът е зикуратът.'],
+  ['Какво знаеш за законите на Хамурапи?','Хамурапи е цар на Вавилон (1792–1750 г. пр. Хр.). Той записва 282 закона на каменна стела. Главното правило е „око за око, зъб за зъб“. Наказанията зависят от това дали човекът е свободен или роб. Това са първите известни писани закони.'],
+  ['Кога е разцветът на Вавилонското царство?','Първият разцвет е при Хамурапи (XVIII в. пр. Хр.), когато Вавилон става столица на цяла Месопотамия. Вторият е при Навуходоносор II (VI в. пр. Хр.): Висящите градини, портата на Ищар, зикуратът Етеменанки.'],
+  ['Опиши обществената пирамида на Египет и на Месопотамия.','Египет: фараон; жреци и благородници; писари и воини; занаятчии и търговци; селяни; роби. Месопотамия: цар; жреци и знатни; свободни хора (търговци, занаятчии, земеделци); роби.'],
+  ['Кои са първите писмености и защо са важни?','Клинописът на шумерите (върху глинени плочки) и йероглифите на египтяните (върху папирус и камък), около 3200 г. пр. Хр. С писмеността се записват закони, знания и събития и се предават на следващите поколения. С нея започва историята.'],
+  ['Какво знаеш за религията и историята на евреите?','Евреите живеят в Палестина (Ханаан). Праотец е Авраам. Мойсей ги извежда от Египет и получава 10-те Божи заповеди на Синай. Царе: Саул, Давид (Ерусалим е столица), Соломон (строи Храма). Царството се разделя на Израел и Юдея; през 586 г. пр. Хр. идва Вавилонският плен. Вярват в един Бог (единобожие); свещената книга е Библията.'],
+  ['Обясни понятията зикурат, цивилизация, религия, империя.','Зикурат: стъпаловидна кула-храм в Месопотамия. Цивилизация: общество с градове, държава, писменост и закони. Религия: вяра в богове и свръхестествени сили. Империя: голяма държава с много земи и народи под властта на един владетел.']];
+  var box=$('oqs'),marks={};
+  O.forEach(function(o,i){var d=el('div','oq'),q=btn('q1','<span class="n">'+(i+1)+'</span><span>'+o[0]+'</span>');q.setAttribute('aria-expanded','false');
+    var a=el('div','ans','<p>'+o[1]+'</p>'),s=el('div','self'),k=btn('','Знаех го'),r=btn('','Ще го повторя');k.setAttribute('aria-pressed','false');r.setAttribute('aria-pressed','false');s.appendChild(k);s.appendChild(r);a.appendChild(s);
+    q.addEventListener('click',function(){var on=d.classList.toggle('open');q.setAttribute('aria-expanded',on)});
+    function m(v){marks[i]=v;d.classList.toggle('k',v===1);d.classList.toggle('r',v===2);k.setAttribute('aria-pressed',v===1);r.setAttribute('aria-pressed',v===2);settle(q.querySelector('.n'));
+      var n=Object.keys(marks).length;if(n===O.length&&!got.open){var kn=Object.keys(marks).filter(function(x){return marks[x]===1}).length;doneNote('openDone','Мина всички '+O.length+' въпроса. Знаеше '+kn+'. Камъкът е положен.'+(kn<O.length?' Повтори червените още веднъж преди лягане.':''));deliver('open')}}
+    k.addEventListener('click',function(){m(1)});r.addEventListener('click',function(){m(2)});
+    d.appendChild(q);d.appendChild(a);box.appendChild(d)});
+  if(got.open)doneNote('openDone','Отворените въпроси вече са минати. Можеш да ги повториш пак.');
+})();
+
+/* ================= 14. MOCK TEST ================= */
+(function(){var B=[
+  ['Къде се заражда цивилизацията на Древен Египет?',['В долината на река Нил','Между Тигър и Ефрат','На Балканския полуостров'],'map'],
+  ['Месопотамия се намира между реките…',['Тигър и Ефрат','Нил и Йордан','Дунав и Марица'],'map'],
+  ['Името „Месопотамия“ означава…',['„Междуречие“','„Земя на пирамидите“','„Черна земя“'],'map'],
+  ['На територията на коя днешна държава е била главно Месопотамия?',['Ирак','Египет','Гърция'],'map'],
+  ['Какво оставят след себе си разливите на Нил?',['Плодородна тиня','Сол и пясък','Камъни'],'nile'],
+  ['Кой нарича Египет „дар на Нил“?',['Херодот','Хамурапи','Мойсей'],'nile'],
+  ['Защо земеделието край Нил, Тигър и Ефрат е развито?',['Водата и тинята правят земята плодородна','Там вали всеки ден','Там няма пустини наоколо'],'nile'],
+  ['Кой обединява Горен и Долен Египет?',['Менес','Хеопс','Навуходоносор II'],'eras'],
+  ['Кое е най-старото от трите царства на Египет?',['Старото царство','Средното царство','Новото царство'],'eras'],
+  ['Пирамидите в Гиза са построени през…',['Старото царство','Новото царство','Вавилонския плен'],'eras'],
+  ['През кое царство Египет е могъща империя със завоевания?',['Новото царство','Старото царство','Средното царство'],'eras'],
+  ['Около коя година е обединен Египет?',['ок. 3100 г. пр. Хр.','ок. 586 г. пр. Хр.','ок. 1000 г. сл. Хр.'],'eras'],
+  ['Първите градове-държави в Месопотамия (Ур, Урук) създават…',['шумерите','египтяните','евреите'],'meso'],
+  ['Кой създава първата империя в Месопотамия?',['Саргон Акадски','Хамурапи','Рамзес II'],'meso'],
+  ['Коя държава е известна с жестоката си армия и столица Ниневия?',['Асирия','Шумер','Египет'],'meso'],
+  ['Кое изобретение идва от Месопотамия?',['Колелото','Папирусът','Пирамидата'],'inv'],
+  ['Защо часът има 60 минути?',['Заради бройната система на Месопотамия, която брои по 60','Така е решил един фараон','Заради 60 закона на Хамурапи'],'inv'],
+  ['Египтяните пишат върху…',['папирус','глинени плочки','пергамент'],'write'],
+  ['Клинописът се пише…',['с тръстикова пръчица върху мокра глина','с четка върху папирус','с перо върху хартия'],'write'],
+  ['Кой разчита египетските йероглифи?',['Шамполион','Херодот','Хамурапи'],'write'],
+  ['Защо писмеността е важна за човешката цивилизация?',['Знанията, законите и събитията се записват и предават','Хората спират да говорят','Само за украса на храмовете'],'write'],
+  ['Главният бог на египтяните, бог на слънцето, е…',['Ра (Амон-Ра)','Мардук','Анубис'],'gods'],
+  ['Озирис е бог на…',['отвъдния свят','морето','войната'],'gods'],
+  ['Главният бог на Вавилон е…',['Мардук','Озирис','Хор'],'gods'],
+  ['Шамаш е бог на…',['слънцето и справедливостта','Луната','водите'],'gods'],
+  ['Египтяните и месопотамците вярват…',['в много богове (многобожие)','в един Бог','в никакви богове'],'gods'],
+  ['Законите на Хамурапи са издълбани върху…',['каменна стела','папирус','стената на пирамида'],'law'],
+  ['Главното правило в законите на Хамурапи е…',['„Око за око, зъб за зъб“','„Всички са равни“','„Прощавай на всички“'],'law'],
+  ['Колко закона записва Хамурапи?',['282','10','1000'],'law'],
+  ['Висящите градини са построени при цар…',['Навуходоносор II','Хамурапи','Менес'],'bab'],
+  ['Вавилон е за първи път в разцвет при цар…',['Хамурапи','Саргон','Давид'],'bab'],
+  ['Кой е на върха на обществената пирамида в Египет?',['Фараонът','Жреците','Писарите'],'pyr'],
+  ['Кои са най-долу в обществената пирамида?',['Робите','Писарите','Търговците'],'pyr'],
+  ['Евреите вярват…',['в един Бог (единобожие)','в много богове','в бог Ра'],'jews'],
+  ['Кой извежда евреите от Египет?',['Мойсей','Давид','Авраам'],'jews'],
+  ['Кой цар построява Храма в Ерусалим?',['Соломон','Саул','Навуходоносор II'],'jews'],
+  ['Свещената книга на евреите е…',['Библията (Старият завет)','Книгата на мъртвите','Законите на Хамурапи'],'jews'],
+  ['Зикурат е…',['стъпаловидна кула-храм в Месопотамия','гробница на фараон','египетски бог'],'terms'],
+  ['Империя е…',['голяма държава с много земи и народи под един владетел','малък град','вид писменост'],'terms'],
+  ['Цивилизация е…',['общество с градове, държава, писменост и закони','едно село','вид религия'],'terms']];
+  var box=$('exam'),LEN=15,SECS=720,set,ans,qi,left,tmr;
+  function start(){var by={};B.forEach(function(q,i){(by[q[2]]=by[q[2]]||[]).push(i)});var pick=[];Object.keys(by).forEach(function(k){pick.push(shuffle(by[k])[0])});
+    var rest=shuffle(B.map(function(_,i){return i}).filter(function(i){return pick.indexOf(i)<0}));pick=shuffle(pick.concat(rest.slice(0,LEN-pick.length)));
+    set=pick.map(function(i){var q=B[i];return {q:q[0],o:shuffle(q[1].map(function(t,j){return {t:t,c:j===0}})),topic:q[2]}});ans=[];qi=0;left=SECS;
+    clearInterval(tmr);tmr=setInterval(function(){left--;var t=$('tm');if(t)t.textContent=mm(left);if(left===30)toast('Остават 30 секунди!');if(left<=0)end(true)},1000);draw()}
+  function mm(s){s=Math.max(0,s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+  function draw(){var q=set[qi];box.innerHTML='';var bar=el('div','exbar','<span class="timer" id="tm" aria-label="Оставащо време">'+mm(left)+'</span><div class="dots">'+set.map(function(_,i){return '<i class="'+(i===qi?'c':(ans[i]!=null?'a':''))+'"></i>'}).join('')+'</div>');box.appendChild(bar);
+    var c=el('div','exq','<p class="prog">Въпрос '+(qi+1)+' от '+LEN+'</p><p class="qq">'+q.q+'</p>');var g=el('div','opts');
+    q.o.forEach(function(o,j){var b=btn('opt',o.t);b.setAttribute('aria-pressed',ans[qi]===j);b.addEventListener('click',function(){ans[qi]=j;$$('.opt',g).forEach(function(x,y){x.setAttribute('aria-pressed',y===j)});nx.disabled=false;settle(b)});g.appendChild(b)});
+    c.appendChild(g);var row=el('div','',null);row.style.cssText='display:flex;gap:10px;margin-top:16px;flex-wrap:wrap';
+    if(qi>0){var pv=btn('btn o','Назад');pv.addEventListener('click',function(){qi--;draw()});row.appendChild(pv)}
+    var nx=btn('btn',qi===LEN-1?'Предай работата':'Напред');nx.disabled=ans[qi]==null;nx.addEventListener('click',function(){if(qi===LEN-1)end(false);else{qi++;draw()}});row.appendChild(nx);c.appendChild(row);box.appendChild(c);
+    if(FX)G.fromTo(c,{opacity:0,y:12},{opacity:1,y:0,duration:.35,ease:'power3.out'})}
+  function grade(n){return n>=14?['Отличен 6','Браво! Ти си готов.']:n>=11?['Много добър 5','Почти перфектно.']:n>=8?['Добър 4','Повтори темите на грешките.']:n>=6?['Среден 3','Мини пак през темите отгоре.']:['Слаб 2','Не се отказвай: мини през темите и опитай пак.']}
+  function end(timeout){clearInterval(tmr);var n=0,miss=[];set.forEach(function(q,i){var j=ans[i];if(j!=null&&q.o[j].c)n++;else miss.push(q)});var g=grade(n);
+    box.innerHTML='<p>'+(timeout?'Времето свърши! ':'')+'Верни отговори: <b>'+n+' от '+LEN+'</b></p><p class="grade">'+g[0]+'</p><p>'+g[1]+(n>=11?' Златният връх е твой.':' За златния връх ти трябват поне 11 верни.')+'</p>';
+    if(miss.length){box.insertAdjacentHTML('beforeend','<h3 style="font-size:26px;margin:20px 0 6px">Грешките</h3>');var ul=el('ul','miss');miss.forEach(function(q){var r=q.o.filter(function(o){return o.c})[0].t,ti=idx(q.topic);ul.insertAdjacentHTML('beforeend','<li><b>'+q.q+'</b>Верният отговор: '+r+' · <a href="#'+q.topic+'">'+TIX[ti][1]+'</a></li>')});box.appendChild(ul)}
+    var again=btn('btn g','Нова пробна контролна');again.style.marginTop='16px';again.addEventListener('click',start);box.appendChild(again);
+    if(FX)G.fromTo('.grade',{y:-30,opacity:0},{y:0,opacity:1,duration:.5,ease:'power3.in',onComplete:function(){G.fromTo('.grade',{scaleY:.85},{scaleY:1,duration:.35,ease:'back.out(3)',transformOrigin:'50% 100%'})}});
+    if(n>=11)deliver('test')}
+  box.innerHTML='<div class="panel"><h3 style="font-size:28px;margin-bottom:8px">Готов ли си?</h3><p>Седни като в час. Никакви учебници! Въпросите се избират на случаен принцип от всички теми, така че всеки опит е различен. Можеш да се връщаш назад, докато не предадеш.</p></div>';
+  var s=btn('btn g','Започни пробната контролна');s.style.marginTop='16px';s.addEventListener('click',start);box.appendChild(s);
+  box.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();go($(a.getAttribute('href').slice(1)))}});
+})();
+
+/* ================= motion ================= */
+if(!FX)return;
+G.registerPlugin(ScrollTrigger);
+if(window.Lenis){lenis=new Lenis({autoRaf:false,lerp:.1});lenis.on('scroll',ScrollTrigger.update);G.ticker.add(function(t){lenis.raf(t*1000)});G.ticker.lagSmoothing(0)}
+/* hero entrance: the title is set course by course */
+G.from('.htxt h1 span',{y:40,opacity:0,stagger:.14,duration:.7,ease:'power3.out'});
+G.from('.sub,.rope-box',{y:18,opacity:0,stagger:.1,duration:.6,ease:'power3.out',delay:.3});
+G.from('#stage',{y:30,opacity:0,duration:.8,ease:'power3.out',delay:.1});
+/* each section's stone drops onto its heading when reached */
+$$('.sec .bk').forEach(function(b){G.from(b,{y:-40,opacity:0,duration:.5,ease:'power3.in',scrollTrigger:{trigger:b,start:'top 85%',once:true}})});
+G.from('.pst',{y:-20,opacity:0,stagger:{each:.05,from:'end'},duration:.4,ease:'power3.in',scrollTrigger:{trigger:'#planPyr',start:'top 80%',once:true}});
+addEventListener('load',function(){ScrollTrigger.refresh()});
+})();
+</script>
+</body>
+</html>
